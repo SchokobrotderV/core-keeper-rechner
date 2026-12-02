@@ -157,6 +157,12 @@
       // Alter Spielstand ohne Ausrüstungsplätze
       var alt = C.leseSpielstand('{"version":9,"inventory":[{"objectID":8908,"amount":1,"variation":0}],"inventoryObjectNames":["GalaxiteSword"],"skills":[{"skillID":2,"value":100}]}');
       pruefe("Alter Spielstand wird gelesen", !alt.fehler && alt.version === 9 && alt.besitz.GalaxiteSword && alt.besitz.GalaxiteSword.lv === 14, alt.besitz);
+      // Titanen-Atem: Aufbau +10 % je Strahl-Angriff, Durchschnitt über die Kanalisierdauer
+      var exLeer = { seelen: {}, skills: {}, talente: {}, essen: [], pet: null };
+      var ta1 = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { kanal: 1 }, exLeer), ta5 = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { kanal: 5 }, exLeer);
+      pruefe("Titanen-Atem: Aufbau über 5 Sek. (Ø +120 % statt +20 % bei 1 Sek.)", ta5.rampe && ta5.rampe.n === 25 && Math.abs(ta5.rampe.avg - 120) < 1e-9 && Math.abs(ta5.dps / ta1.dps - 2.2 / 1.2) < 1e-6, ta5.rampe);
+      var arc = C.berechne({ weapon: "ArcaneStaff" }, "magic", 20, { kanal: 5 }, exLeer);
+      pruefe("Arkaner Stab ohne Aufbau, Mana-Dauer wird berechnet", !arc.rampe && arc.mana && arc.mana.sek > 0 && arc.mana.sek < 60, arc.mana);
 
       lade("beispiel-spielstand.json", function (text) {
         var vorher = W.localStorage.getItem("ck-rechner");

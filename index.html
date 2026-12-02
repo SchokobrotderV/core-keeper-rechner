@@ -143,6 +143,7 @@
         <label class="nur-schaden"><input type="checkbox" data-sit="satt"> <span data-i18n="sit_satt">Du bist wohlgenährt (Hunger-Leiste voll genug)</span></label>
         <label class="nur-schaden"><input type="checkbox" data-sit="dauerkampf"> <span data-i18n="sit_dauerkampf">Dauerkampf (Stapel-Talente voll aufgeladen)</span></label>
         <label class="nur-schaden"><input type="checkbox" data-sit="tornado"> <span data-i18n="sit_tornado">Ziel bleibt im Tornado (Omoroth-Seele)</span></label>
+        <label class="nur-schaden kanal-feld"><span data-i18n="lblKanal">Kanalisierdauer bei Strahlenstäben (Sek.)</span> <input type="number" id="kanal" min="1" max="60" step="1" value="5"><span class="klein" data-i18n="kanalHinweis">Titanen-Atem wird stärker, je länger du den Strahl hältst (+10 % je Angriff, voll nach 8 Sek.). Gerechnet wird der Durchschnitt über diese Zeit.</span></label>
         <label class="nur-tempo"><input type="checkbox" data-sit="dauerlauf"> <span data-i18n="sit_dauerlauf">Du läufst schon eine Weile am Stück (Talent „Bruder, muss los“)</span></label>
         <label class="nur-tempo"><input type="checkbox" data-sit="nachAusweichen"> <span data-i18n="sit_nachAusweichen">Kurz nach dem Ausweichen (Talent „Ausweichsprinter“)</span></label>
         <label class="nur-tempo"><input type="checkbox" data-sit="nachAbbau"> <span data-i18n="sit_nachAbbau">Kurz nach dem Abbauen einer Wand (Talent „Nimm, was du kriegen kannst“, Bergmann-Set)</span></label>
@@ -401,6 +402,16 @@
         <li>Die Empfehlung sucht wie beim Schaden: Ausrüstung (mit Sets), dann Talente, Essen und Begleiter. Eine Waffe wird nicht empfohlen, weil keine Waffe das Tempo erhöht. „Empfehlung nur aus meinem Inventar“ gilt auch hier.</li>
       </ul>
 
+      <h3>14. Strahlenstäbe (Titanen-Atem, Korrosionsstab) und Mana</h3>
+      <ul>
+        <li>Strahlenstäbe greifen <b>5-mal pro Sekunde</b> an (Wiki „Staves“: Angriffsrate 5); das passt zu den 0,2 Sek. in den Spieldaten. Jeder Angriff kostet Mana (Titanen-Atem 6, Korrosionsstab 4–8).</li>
+        <li><b>Titanen-Atem</b>: Jeder Strahl-Angriff gibt +10 % Magieschaden und +10 % Manakosten, bis höchstens +400 % (nach 40 Angriffen, also nach 8 Sek. ohne Tempo-Boni). Hörst du auf, ist der Aufbau nach 2,5 Sek. weg (Wiki „Titan Breath“). Der Rechner nimmt den <b>Durchschnitt</b> über die eingestellte <b>Kanalisierdauer</b> (Standard 5 Sek. = Ø +120 %). Bei einem langen Bosskampf darfst du sie höher stellen; ab 8 Sek. nähert sich der Wert +400 %.</li>
+        <li><b>Annahme</b>: Der Aufbau zählt zum Magieschaden-Bonus und wird mit den anderen Magieschaden-Boni <b>addiert</b> (nicht extra multipliziert). Wäre er ein eigener Faktor, wäre Titanen-Atem noch stärker.</li>
+        <li><b>Mana</b>: Der Rechner zeigt, wie lange das Mana bei Dauerangriff reicht: 100 Mana + Boni, Erholung 10 Mana/Sek. + Boni, beim Zaubern nur die Hälfte (Wiki „Mana“), Rückerstattung durch „Mana-Kanalisierung“ bei kritischen Treffern. Nicht gerechnet: Tränke, der Mana-Orb des Titanen-Atems (Zweitangriff, gibt 5 % Mana alle 0,25 Sek., solange ein Gegner in der Nähe ist), Mana-Barriere. Der DPS selbst wird <b>nicht</b> durch Mana begrenzt – das gilt für alle Magiewaffen.</li>
+        <li>Mehrere Gegner werden nicht gerechnet: Titanen-Atem trifft am Strahlende in einem kleinen Bereich, der Korrosionsstab durchdringt Gegner entlang des Strahls. Alle DPS-Werte gelten für <b>ein</b> Ziel.</li>
+        <li>Der Omoroth-Tornado zählt nur für Geschosse, nicht für Strahlen. Mit dem Haken „Ziel bleibt im Tornado“ steigen deshalb Stäbe mit Geschossen (z. B. Arkaner Stab, Gelehrtenstab) stark, Titanen-Atem und Szimitar des Eiferers nicht.</li>
+      </ul>
+
       <h3>Namen</h3>
       <p>Die deutschen Namen von Gegenständen, Zutaten, Seelen, Talenten und Begleitern sowie die deutschen Effekt-Texte stammen aus der offiziellen Übersetzung in den Spieldateien (Version 1.3.1.0). <span class="locInfo"></span> Set-Namen gibt es dort nicht; sie bleiben englisch.</p>
 
@@ -511,6 +522,16 @@
         <li>Pets: only <b>supporting</b> pets give you speed (Owlux +7.6 % and the talent "Avian Run"). The "Zoomies" talent of attacking pets only makes the pet faster and doesn't count.</li>
         <li>Souls: no soul changes movement speed. Slime, slippery ground and mounts/boats are not included.</li>
         <li>The recommendation works like the damage one: equipment (with sets), then talents, food and pet. No weapon is recommended because no weapon raises movement speed. "Recommend only from my inventory" works here too.</li>
+      </ul>
+
+      <h3>14. Beam staffs (Titan Breath, Corrosion Staff) and mana</h3>
+      <ul>
+        <li>Beam staffs attack <b>5 times per second</b> (wiki "Staves": attack rate 5), matching the 0.2 s in the game data. Each attack costs mana (Titan Breath 6, Corrosion Staff 4–8).</li>
+        <li><b>Titan Breath</b>: each beam attack adds +10 % magic damage and +10 % mana cost, up to +400 % (after 40 attacks, i.e. 8 s without speed bonuses). If you stop, the build-up is gone after 2.5 s (wiki "Titan Breath"). The calculator uses the <b>average</b> over the set <b>channel time</b> (default 5 s = avg. +120 %). For a long boss fight you can set it higher; from 8 s on the value approaches +400 %.</li>
+        <li><b>Assumption</b>: the build-up counts as magic damage bonus and is <b>added</b> to the other magic damage bonuses (not multiplied separately). If it were a separate factor, Titan Breath would be even stronger.</li>
+        <li><b>Mana</b>: the calculator shows how long your mana lasts when attacking non-stop: 100 mana + bonuses, regen 10 mana/s + bonuses, halved while casting (wiki "Mana"), refunds from "Mana channeling" on crits. Not included: potions, Titan Breath's mana orb (secondary attack, 5 % mana every 0.25 s while an enemy is near), mana barrier. DPS itself is <b>not</b> limited by mana – for all magic weapons.</li>
+        <li>Multiple enemies are not counted: Titan Breath hits a small area at the beam's end, the Corrosion Staff pierces enemies along the beam. All DPS values are for <b>one</b> target.</li>
+        <li>The Omoroth tornado only counts for projectiles, not beams. With "Target stays in the tornado" ticked, projectile staffs (e.g. Arcane Staff, Scholar's Staff) rise a lot, Titan Breath and Zealot's Scimitar don't.</li>
       </ul>
 
       <h3>Names</h3>

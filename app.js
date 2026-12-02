@@ -28,6 +28,14 @@
     sit_satt: ["Du bist wohlgenährt (Hunger-Leiste voll genug)", "You are well fed (hunger bar full enough)"],
     sit_dauerkampf: ["Dauerkampf (Stapel-Talente voll aufgeladen)", "Sustained combat (stacking talents fully charged)"],
     sit_tornado: ["Ziel bleibt im Tornado (Omoroth-Seele)", "Target stays in the tornado (Omoroth soul)"],
+    lblKanal: ["Kanalisierdauer bei Strahlenstäben (Sek.)", "Channel time for beam staffs (s)"],
+    kanalHinweis: ["Titanen-Atem wird stärker, je länger du den Strahl hältst (+10 % je Angriff, voll nach 8 Sek.). Gerechnet wird der Durchschnitt über diese Zeit.", "Titan Breath gets stronger the longer you hold the beam (+10 % per attack, full after 8 s). The average over this time is used."],
+    z_rampe: ["Strahl-Aufbau (Titanen-Atem)", "Beam ramp-up (Titan Breath)"],
+    rampeText: ["Ø +{0} % Magieschaden über {1} Angriffe ({2} Sek.), zuletzt +{3} %; voll (+400 %) nach {4} Sek.", "avg. +{0} % magic damage over {1} attacks ({2} s), last +{3} %; full (+400 %) after {4} s"],
+    z_mana: ["Mana reicht bei Dauerangriff", "Mana lasts when attacking non-stop"],
+    manaSek: ["ca. {0} Sek.", "about {0} s"], manaDauerhaft: ["dauerhaft", "indefinitely"],
+    manaZuKurz: ["– kürzer als die eingestellten {0} Sek.!", "– shorter than the set {0} s!"],
+    manaInfo: ["{0} Mana je Angriff, {1} Mana, {2} Mana/Sek. Erholung beim Zaubern; ohne Tränke und Mana-Orb", "{0} mana per attack, {1} mana, {2} mana/s regen while casting; no potions or mana orb"],
     sit_ohneNachteile: ["Keine Teile mit Nachteilen empfehlen (z. B. mehr erlittener Schaden, weniger Gesundheit)", "Don't recommend pieces with drawbacks (e.g. more damage taken, less health)"],
     empfLegend: ["Empfehlung rechnet mit …", "Recommendation uses …"],
     lblEmpfSeelen: ["Seelen", "Souls"], optSeelenAlle: ["allen Seelen", "all souls"], optSeelenEigene: ["nur deinen angehakten Seelen", "only your ticked souls"],
@@ -634,6 +642,19 @@
     r.apsGrund = 1 / w.cd;
     var aps = r.apsGrund * (1 + tempoPct / 100);
     r.aps = aps;
+    // Titanen-Atem: jeder Strahl-Angriff +v % Magieschaden (und Manakosten), bis +400 %; Durchschnitt über die Kanalisierdauer.
+    // Annahme: der Aufbau zählt zum Magieschaden-Bonus (addiert sich mit den anderen Magieschaden-Boni).
+    var rampV = kat === "magic" ? g("IncreaseManaCostAndMagicDamagePercentagePerSecond") : 0;
+    if (rampV > 0) {
+      var kSek = kanalSek(sit), nA = Math.max(1, Math.round(kSek * aps)), summe = 0;
+      for (var ri = 0; ri < nA; ri++) summe += Math.min(400, rampV * ri);
+      var rAvg = summe / nA;
+      r.rampe = { v: rampV, n: nA, sek: kSek, avg: rAvg, ende: Math.min(400, rampV * (nA - 1)), vollNach: Math.ceil(400 / rampV) / aps };
+      treffer *= (1 + (katPct + rAvg) / 100) / (1 + katPct / 100);
+      r.treffer = treffer;
+      r.katPct = katPct + rAvg;
+    }
+    if (kat === "magic") r.mana = manaDauer(w, wl, aps, rampV, g, critC);
     var basis = treffer * critFaktor * triFaktor * aps;
     // Seelen-Zusatzschaden
     var S = P.seelen, pr = r.procs;
@@ -646,6 +667,25 @@
     r.seelenDps = (pr.raakar || 0) + (pr.azeos || 0) + (pr.omoroth || 0);
     r.dps = basis + r.seelenDps;
     return r;
+  }
+
+  // Kanalisierdauer für Strahlenstäbe (Einstellung, Standard 5 Sek.)
+  function kanalSek(sit) { var k = +(sit && sit.kanal); return k > 0 ? Math.min(60, k) : 5; }
+  // Wie lange reicht das Mana bei Dauerangriff? Grundwerte laut Wiki „Mana“: 100 Mana, 10 Mana/Sek., beim Zaubern halbe Erholung.
+  // Ohne Tränke, ohne Mana-Orb des Titanen-Atems, ohne Mana-Barriere. Ergebnis in Sek. (Infinity = reicht dauerhaft, ab 60 Sek.).
+  function manaDauer(w, wl, aps, rampV, g, critC) {
+    var kosten = wertBei(w.mana, wl);
+    if (!kosten || !aps) return null;
+    var maxM = 100 + g("IncreasedMaxMana");
+    var regen = (10 + g("IncreasedManaRegen")) * 0.5 * (1 + g("IncreasedManaRegenPercentageWhileCasting") / 100);
+    var rueck = Math.min(1, critC / 100 * g("GainManaCostOnCrit") / 100);
+    var m = maxM, tt = 0, n = 0, dt = 1 / aps;
+    while (tt < 60) {
+      var c = Math.round(kosten * (1 + Math.min(400, rampV * n) / 100)) * (1 - rueck);
+      if (m < c) return { sek: tt, max: maxM, regen: regen, kosten: kosten };
+      m -= c; n++; m = Math.min(maxM, m + regen * dt); tt += dt;
+    }
+    return { sek: Infinity, max: maxM, regen: regen, kosten: kosten };
   }
 
   function berechne(lo, kat, wunsch, sit, ex) {
@@ -1551,6 +1591,15 @@
     if (!istIndex) rows += zeile(t("z_aps"), A.aps ? fmt(A.aps, 2) : (A.waffe ? '<span class="unbekannt">' + t("unbekannt") + "</span>" : "–"), B.aps ? fmt(B.aps, 2) : "–", A.aps, B.aps, true, "", 2);
     else rows += zeile(t("z_anzahl"), fmt(A.anzahl), fmt(B.anzahl), A.anzahl, B.anzahl, true, "");
     rows += zeile(t("z_tempo"), pct(A.tempoPct), pct(B.tempoPct), A.tempoPct, B.tempoPct, true, pk, 1);
+    function rampeText(x) { return x.rampe ? t("rampeText", fmt(x.rampe.avg, 0), x.rampe.n, fmt(x.rampe.sek, 0), fmt(x.rampe.ende, 0), fmt(x.rampe.vollNach, 1)) : "–"; }
+    if (A.rampe || B.rampe) rows += textZeile(t("z_rampe"), rampeText(A), rampeText(B));
+    function manaText(x) {
+      if (!x.mana) return "–";
+      var s = x.mana.sek === Infinity ? t("manaDauerhaft") : t("manaSek", fmt(x.mana.sek, 1));
+      if (x.rampe && x.mana.sek < x.rampe.sek) s += ' <span class="warnung-text">' + t("manaZuKurz", fmt(x.rampe.sek, 0)) + "</span>";
+      return s + '<br><span class="klein">' + t("manaInfo", fmt(x.mana.kosten), fmt(x.mana.max), fmt(x.mana.regen, 1)) + "</span>";
+    }
+    if (A.mana || B.mana) rows += textZeile(t("z_mana"), manaText(A), manaText(B));
     rows += zeile(t("z_critC"), A.critC !== undefined ? fmt(A.critC, 1) + " %" : "–", B.critC !== undefined ? fmt(B.critC, 1) + " %" : "–", A.critC, B.critC, true, pk, 1);
     rows += zeile(t("z_critM"), A.critMult ? fmt(A.critMult, 2) + "×" : "–", B.critMult ? fmt(B.critMult, 2) + "×" : "–", A.critMult, B.critMult, true, "", 2);
     rows += zeile(t("z_kat", t("kat_" + zustand.kat)), pct(A.katPct), pct(B.katPct), A.katPct, B.katPct, true, pk, 1);
@@ -2396,6 +2445,11 @@
       var k = cb.getAttribute("data-sit");
       cb.checked = !!zustand.sit[k];
       cb.addEventListener("change", function () { zustand.sit[k] = cb.checked; speichern(); aktualisiere(true); });
+    });
+    $("kanal").value = String(kanalSek(zustand.sit));
+    $("kanal").addEventListener("change", function () {
+      var v = Math.round(+this.value); if (!(v > 0)) v = 5; v = Math.min(60, v); this.value = String(v);
+      zustand.sit.kanal = v; speichern(); aktualisiere(true);
     });
     $("empfSeelen").value = zustand.opt.seelen; $("empfStufen").value = zustand.opt.stufen; $("empfQual").value = zustand.opt.qual;
     $("empfSeelen").addEventListener("change", function () { zustand.opt.seelen = this.value; speichern(); aktualisiere(true); });
