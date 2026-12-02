@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Keeper Schadensrechner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-inner">
+    <div class="kopf-zeile">
+      <h1 data-i18n="titel">Core Keeper Schadensrechner</h1>
+      <div class="sprache" role="group" aria-label="Sprache / Language">
+        <button type="button" class="sprach-knopf" data-sprache="de">DE</button>
+        <button type="button" class="sprach-knopf" data-sprache="en">EN</button>
+      </div>
+    </div>
+    <p class="untertitel"><span data-i18n="untertitel">Vergleiche deine Ausrüstung mit der Ausrüstung, die rechnerisch den meisten Schaden pro Sekunde (DPS) macht. Spielversion</span> <span id="spielversion">–</span>.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab aktiv" data-tab="vergleich" role="tab" data-i18n="tabVergleich">Vergleich</button>
+    <button class="tab" data-tab="liste" role="tab" data-i18n="tabListe">Alle Gegenstände</button>
+    <button class="tab" data-tab="rechnung" role="tab" data-i18n="tabRechnung">So wird gerechnet</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ VERGLEICH ============ -->
+  <section id="tab-vergleich" class="tabseite aktiv">
+    <div class="karte einstellungen">
+      <div class="feld">
+        <label for="kategorie" data-i18n="lblKategorie">Schadenskategorie</label>
+        <select id="kategorie">
+          <option value="melee" data-i18n="kat_melee">Nahkampf</option>
+          <option value="range" data-i18n="kat_range">Fernkampf</option>
+          <option value="magic" data-i18n="kat_magic">Magie</option>
+          <option value="summon" data-i18n="kat_summon">Beschwörung</option>
+        </select>
+      </div>
+      <div class="feld">
+        <label for="stufe" data-i18n="lblStufe">Ausrüstungsstufe</label>
+        <select id="stufe">
+          <option value="20" data-i18n="stufe20">Stufe 20 (voll aufgewertet)</option>
+          <option value="0" data-i18n="stufe0">Grundstufe (wie gefunden/hergestellt)</option>
+          <option value="15" data-i18n="stufe15">Stufe 15</option>
+          <option value="10" data-i18n="stufe10">Stufe 10</option>
+        </select>
+      </div>
+      <fieldset class="feld situationen">
+        <legend data-i18n="sitLegend">Situation (zählt nur, wenn angehakt)</legend>
+        <label><input type="checkbox" data-sit="boss"> <span data-i18n="sit_boss">Gegner ist ein Boss</span></label>
+        <label><input type="checkbox" data-sit="vollesLeben"> <span data-i18n="sit_vollesLeben">Du hast volle Gesundheit</span></label>
+        <label><input type="checkbox" data-sit="nichtGetroffen"> <span data-i18n="sit_nichtGetroffen">Seit 5 Sek. nicht getroffen</span></label>
+        <label><input type="checkbox" data-sit="zielBrennt"> <span data-i18n="sit_zielBrennt">Gegner brennt</span></label>
+        <label><input type="checkbox" data-sit="stillstehen"> <span data-i18n="sit_stillstehen">Du stehst still (Fernkampf-Boni)</span></label>
+        <label><input type="checkbox" data-sit="selbstBrennt"> <span data-i18n="sit_selbstBrennt">Du brennst selbst</span></label>
+        <label><input type="checkbox" data-sit="satt"> <span data-i18n="sit_satt">Du bist wohlgenährt (Hunger-Leiste voll genug)</span></label>
+        <label><input type="checkbox" data-sit="dauerkampf"> <span data-i18n="sit_dauerkampf">Dauerkampf (Stapel-Talente voll aufgeladen)</span></label>
+        <label><input type="checkbox" data-sit="tornado"> <span data-i18n="sit_tornado">Ziel bleibt im Tornado (Omoroth-Seele)</span></label>
+        <label><input type="checkbox" data-sit="ohneNachteile"> <span data-i18n="sit_ohneNachteile">Keine Teile mit Nachteilen empfehlen (z. B. mehr erlittener Schaden, weniger Gesundheit)</span></label>
+      </fieldset>
+      <fieldset class="feld situationen">
+        <legend data-i18n="empfLegend">Empfehlung rechnet mit …</legend>
+        <label class="zeile-label"><span data-i18n="lblEmpfSeelen">Seelen</span>
+          <select id="empfSeelen">
+            <option value="alle" data-i18n="optSeelenAlle">allen Seelen</option>
+            <option value="eigene" data-i18n="optSeelenEigene">nur deinen angehakten Seelen</option>
+          </select></label>
+        <label class="zeile-label"><span data-i18n="lblEmpfStufen">Fähigkeitsstufen</span>
+          <select id="empfStufen">
+            <option value="eigene" data-i18n="optStufenEigene">deinen Stufen</option>
+            <option value="max" data-i18n="optStufenMax">allen Fähigkeiten auf Stufe 100</option>
+          </select></label>
+        <label class="zeile-label"><span data-i18n="lblEmpfQual">Essensqualität</span>
+          <select id="empfQual">
+            <option value="Common" data-i18n="q_Common">Gewöhnlich</option>
+            <option value="Rare" data-i18n="q_Rare">Selten</option>
+            <option value="Epic" data-i18n="q_Epic">Episch</option>
+          </select></label>
+      </fieldset>
+    </div>
+
+    <div class="vergleich-raster">
+      <div class="karte spalte">
+        <div class="spalte-kopf">
+          <h2 data-i18n="eigeneTitel">Deine Ausrüstung</h2>
+          <button id="eigeneLeeren" class="knopf leise" type="button" data-i18n="btnLeeren">Ausrüstung leeren</button>
+        </div>
+        <div id="eigeneSlots" class="slots"></div>
+      </div>
+      <div class="karte spalte empfohlen">
+        <div class="spalte-kopf">
+          <h2><span data-i18n="empfTitel">Empfohlen</span> <span class="klein" id="empfKat"></span></h2>
+          <button id="uebernehmen" class="knopf" type="button" data-i18n="btnUebernehmen">Alles in „Deine Ausrüstung“ übernehmen</button>
+        </div>
+        <div id="empfStatus" class="hinweis"></div>
+        <div id="empfSlots" class="slots"></div>
+        <div id="empfExtras" class="extras-box"></div>
+        <p class="hinweis" id="empfHinweis"></p>
+      </div>
+    </div>
+
+    <div class="karte">
+      <div class="spalte-kopf">
+        <h2 data-i18n="charTitel">Dein Charakter: Seelen, Fähigkeiten, Essen, Begleiter</h2>
+      </div>
+      <p class="hinweis" data-i18n="charHinweis">Diese Angaben zählen für „Deine Ausrüstung“. Die Empfehlung sucht ihre eigenen Talente, Gerichte und Begleiter (rechts oben stehen sie).</p>
+      <div class="char-raster">
+        <div class="kachel">
+          <h3 data-i18n="seelenTitel">Seelen</h3>
+          <div id="seelenBox"></div>
+        </div>
+        <div class="kachel">
+          <h3 data-i18n="essenTitel">Essen (Gerichte)</h3>
+          <div id="essenBox"></div>
+        </div>
+        <div class="kachel">
+          <h3 data-i18n="begleiterTitel">Begleiter (Haustier)</h3>
+          <div id="begleiterBox"></div>
+        </div>
+        <div class="kachel breit">
+          <div class="spalte-kopf">
+            <h3 data-i18n="skillsTitel">Fähigkeiten &amp; Talente</h3>
+            <span>
+              <button id="skills100" class="knopf leise" type="button" data-i18n="btnSkills100">Alle Fähigkeiten auf 100</button>
+              <button id="talLeeren" class="knopf leise" type="button" data-i18n="btnTalLeeren">Talente zurücksetzen</button>
+            </span>
+          </div>
+          <div id="skillsBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="karte">
+      <h2 data-i18n="gegenTitel">Gegenüberstellung</h2>
+      <div class="dps-banner" id="dpsBanner"></div>
+      <div class="tabelle-wrap">
+        <table class="vergleich-tabelle" id="vergleichTabelle"></table>
+      </div>
+      <p class="hinweis" data-i18n="gegenHinweis">Grün = Empfehlung ist besser, Rot = deine Ausrüstung ist besser. Bedingte Effekte (z. B. Brennschaden, Gift, Betäuben) sind nicht im DPS enthalten – sie stehen aber bei den Gegenständen.</p>
+    </div>
+  </section>
+
+  <!-- ============ LISTE ============ -->
+  <section id="tab-liste" class="tabseite">
+    <div class="karte einstellungen">
+      <div class="feld breit">
+        <label for="suche" data-i18n="lblSuche">Suche</label>
+        <input id="suche" type="search" data-i18n-ph="suchePh" placeholder="Name oder Eigenschaft, z. B. „Galaxit“ oder „Krit“">
+      </div>
+      <div class="feld">
+        <label for="filterTyp" data-i18n="lblArt">Art</label>
+        <select id="filterTyp">
+          <option value="" data-i18n="alle">Alle</option>
+          <optgroup label="Waffen" data-i18n-label="grpWaffen">
+            <option value="w:all" data-i18n="alleWaffen">Alle Waffen</option>
+            <option value="w:melee" data-i18n="kat_melee">Nahkampf</option>
+            <option value="w:range" data-i18n="kat_range">Fernkampf</option>
+            <option value="w:magic" data-i18n="kat_magic">Magie</option>
+            <option value="w:summon" data-i18n="kat_summon">Beschwörung</option>
+          </optgroup>
+          <optgroup label="Rüstung" data-i18n-label="grpRuestung">
+            <option value="s:head" data-i18n="slot_head">Helm</option>
+            <option value="s:chest" data-i18n="slot_chest">Brustrüstung</option>
+            <option value="s:legs" data-i18n="slot_legs">Hose</option>
+          </optgroup>
+          <optgroup label="Accessoires" data-i18n-label="grpAcc">
+            <option value="s:necklace" data-i18n="slot_necklace">Halskette</option>
+            <option value="s:ring" data-i18n="slot_ring">Ring</option>
+            <option value="s:offhand" data-i18n="slot_offhand">Nebenhand</option>
+            <option value="s:bag" data-i18n="slot_bag">Tasche/Beutel</option>
+            <option value="s:lantern" data-i18n="slot_lantern">Laterne</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="feld">
+        <label for="filterSelten" data-i18n="lblSelten">Seltenheit</label>
+        <select id="filterSelten"><option value="" data-i18n="alle">Alle</option></select>
+      </div>
+      <div class="feld">
+        <label for="listeStufe" data-i18n="lblWerteBei">Werte bei</label>
+        <select id="listeStufe">
+          <option value="0" data-i18n="grundstufe">Grundstufe</option>
+          <option value="20" data-i18n="stufe20kurz">Stufe 20</option>
+        </select>
+      </div>
+      <div class="feld">
+        <label><input type="checkbox" id="nurKampf" checked> <span data-i18n="nurKampf">Nur Teile mit Kampfwerten</span></label>
+        <label class="late-tip"><input type="checkbox" id="listeLate"> <span data-i18n="nurLate">Nur Lategame</span></label>
+      </div>
+    </div>
+    <div class="karte">
+      <p class="klein" id="listeAnzahl"></p>
+      <div class="tabelle-wrap">
+        <table class="liste-tabelle" id="listeTabelle"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECHNUNG ============ -->
+  <section id="tab-rechnung" class="tabseite">
+    <div class="karte text nur-de">
+      <h2>So wird gerechnet</h2>
+      <p>Die Werte der Gegenstände stammen aus den Spieldaten-Modulen des Core-Keeper-Wikis (Fandom), die Werte für jede Aufwertungsstufe enthalten. Der Grundschaden aller Waffen, die auch bei Bloxodes stehen, wurde damit abgeglichen und stimmt überein (<span class="checkZahl">–</span> Waffen). Die Talentwerte wurden zusätzlich mit den Spieldateien (Version 1.3.1.0) abgeglichen: alle 96 stimmen überein.</p>
+
+      <h3>1. Schaden pro Treffer</h3>
+      <p class="formel">Treffer = Grundschaden × (1 + Kategorie-Bonus) × (1 + allgemeiner Schadensbonus) × (1 + Boss-Bonus) × (1 + Bonus gegen brennende Ziele)</p>
+      <ul>
+        <li><b>Grundschaden</b>: Der Schadenswert der Waffe auf der gewählten Stufe. Im Spiel streut ein Treffer um ±10 % (z. B. 119–145). Für die Rechnung nehmen wir den Mittelwert.</li>
+        <li><b>Kategorie-Bonus</b>: Alle Boni der passenden Kategorie werden <b>addiert</b> (aus Ausrüstung, Fähigkeitsstufe, Talenten, Essen und Begleiter): Nahkampf = „physischer Nahkampfschaden“ + „Nahkampfschaden“, Fernkampf = „physischer Fernkampfschaden“ + „Fernkampfschaden“, Magie = „Magieschaden“, Beschwörung = „Dienerschaden“.</li>
+        <li><b>Allgemeiner Schadensbonus</b> = „+x % Schaden“ (Ausrüstung, Essen, Begleiter, Seele von Pyrdra) + die stärkste Aura + der Wohlgenährt-Bonus. Er wird mit dem Kategorie-Bonus <b>multipliziert</b>. Quelle für diese Verrechnung: ein Spieler-Guide (KosGames, Version 0.7). Für 1.x ist das nicht neu bestätigt.</li>
+        <li>Boss-Bonus und „gegen brennende Ziele“ zählen nur, wenn du oben die passende Situation anhakst.</li>
+      </ul>
+
+      <h3>2. Kritische Treffer und Dreifachschaden</h3>
+      <p class="formel">Krit-Multiplikator = 1,5 + (Summe aller Krit-Schaden-Boni)<br>Krit-Faktor = 1 + Krit-Chance × (Krit-Multiplikator − 1)<br>Dreifach-Faktor = 1 + 2 × Chance auf dreifachen Schaden</p>
+      <ul>
+        <li>Ein kritischer Treffer macht 1,5-fachen Schaden. Zusätzliche Krit-Schaden-Boni werden addiert (+50 % ergibt also 2,0-fach). Quelle: Wiki-Seite „Critical hit“, Spielversion 1.3.0.6. Das Talent „Dornige Waffen“ (Gärtnern) zählt hier mit.</li>
+        <li>Die Krit-Chance-Boni (Ausrüstung, „Wahre Sicht“, Essen, Begleiter) werden addiert und auf <b>100 % begrenzt</b>. Grund-Krit-Chance ohne Boni: 0 % (Annahme).</li>
+        <li>„Chance auf dreifachen Schaden“ (z. B. Hydrazahn, Begleiter-Talent „Dreifach-Ärger“) wird als Mittelwert eingerechnet (Annahme: wirkt auf jeden Treffer, nicht auf Diener).</li>
+      </ul>
+
+      <h3>3. Angriffstempo</h3>
+      <p class="formel">Angriffe pro Sekunde = (1 ÷ Abklingzeit der Waffe) × (1 + Summe der Tempo-Boni)</p>
+      <ul>
+        <li>Nahkampf: „Nahkampf-Angriffstempo“ + „Nah- und Fernkampf-Angriffstempo“ (inkl. Talent „Schnelle Schläge“ und „Fast Food“, Letzteres nur wenn du ein Gericht gegessen hast). Fernkampf: „Fernkampf-Angriffstempo“ + „Nah- und Fernkampf-Angriffstempo“ (inkl. „Rapid-Schuss“).</li>
+        <li>Magie: Die meisten Zauberstäbe sind im Spiel Fernkampfwaffen, deshalb zählen hier die Fernkampf-Tempo-Boni. Bei Magiewaffen vom Typ Nahkampf oder Strahl zählen die Nahkampf-Tempo-Boni. Das ist eine <b>Annahme</b>.</li>
+        <li>Das Spiel rundet Abklingzeiten auf Schritte von 0,05 Sek. Das bilden wir nicht nach. Eine Obergrenze fürs Angriffstempo ist uns nicht bekannt.</li>
+      </ul>
+
+      <h3>4. DPS</h3>
+      <p class="formel">DPS = Treffer × Krit-Faktor × Dreifach-Faktor × Angriffe pro Sekunde + Seelen-Zusatzschaden</p>
+      <p>Das ist ein <b>theoretischer</b> Wert: Er geht davon aus, dass jeder Angriff trifft. Durchbohren, Flächenschaden, Mehrfachschüsse, Nebenangriffe (Rechtsklick), Brennschaden, Gift und Betäuben sind nicht enthalten.</p>
+
+      <h3>5. Beschwörung (Diener)</h3>
+      <p class="formel">DPS-Index = Diener-Schaden × (1 + Dienerschaden-Bonus) × (1 + Diener-Boss-Bonus) × Krit-Faktor × (1 + Diener-Tempo) × Anzahl Diener</p>
+      <ul>
+        <li>Wie oft jeder Dienertyp zuschlägt, steht nicht in den Daten. Deshalb ist das ein <b>Vergleichswert</b> (Index) und keine echte DPS.</li>
+        <li>Anzahl Diener = 1 + alle „max. Anzahl Diener“-Boni (auch vom Begleiter Gruselohr). Die Mana-Reservierung wird nicht geprüft.</li>
+        <li>Diener-Krit: „Diener-Krit-Chance“ (z. B. „Kritischer Befehl“), Multiplikator 1,5 + „Diener-Krit-Schaden“. Der allgemeine Schadensbonus, Seelen und die Krit-Boni des Spielers zählen für Diener <b>nicht</b> (unbestätigt). „Tröpfchenprinzip-Arkana“ und der Grim-Set-Bonus („x % deines Magieschaden-Bonus als Dienerschaden“) werden eingerechnet.</li>
+        <li>„Herzgebundene Horde“: +0,1 % Diener-Tempo je Punkt und je 10 max. Gesundheit. Max. Gesundheit = (100 + alle „+max. Gesundheit“) × (1 + 10 % Druidra) × (1 + Wohlgenährt). Die Grundgesundheit 100 ist eine <b>Annahme</b>.</li>
+      </ul>
+
+      <h3>6. Set-Boni</h3>
+      <ul>
+        <li>Ein Set-Bonus zählt, sobald genug <b>verschiedene</b> Teile des Sets angelegt sind (z. B. 3 Teile).</li>
+        <li>Mitgerechnet werden dauerhafte Boni, Auren (nur die stärkste zählt) und Boni, die an eine angehakte Situation gebunden sind. Alles andere wird angezeigt, fließt aber nicht in den DPS ein.</li>
+      </ul>
+
+      <h3>7. Ausrüstungsstufe</h3>
+      <p>Bei „Stufe 20“ rechnen wir alle Teile auf Stufe 20 (oder auf ihrer höchsten möglichen Stufe). Bei einer niedrigeren Stufe wird kein Teil unter seine Grundstufe gesetzt. Die Verstärkung („reinforce“) ist nicht berücksichtigt.</p>
+
+      <h3>8. Seelen</h3>
+      <ul>
+        <li>Seelen haben keine Stufen. Angehakte Seelen zählen für „Deine Ausrüstung“. Die Empfehlung nimmt standardmäßig <b>alle</b> Seelen an (oben umstellbar auf „nur deine angehakten“).</li>
+        <li><b>Pyrdra</b>: +10 % Schaden, zählt zum allgemeinen Schadensbonus. <b>Druidra</b> (+10 % Gesundheit) und <b>Crydra</b> (+10 % Rüstung) erhöhen den DPS nicht (außer Druidra über „Herzgebundene Horde“).</li>
+        <li><b>Azeos</b> (nur Nahkampf): Bei einem kritischen Treffer 10 % Chance (+ Bonus vom Gottgesandten Brustpanzer) auf einen Donnerstrahl. Wir rechnen: Strahl = 50 % des Treffers (mit Boni, ohne Krit), trifft einmal. Zusatz-DPS = Angriffe/Sek. × Krit-Chance × Chance × 50 % × Treffer.</li>
+        <li><b>Ra-Akar</b> (Nah-, Fernkampf, Magie): 5 % Chance (+ Bonus von der Gottgesandten Maske) pro Treffer auf ein Geschoss mit doppeltem Schaden. Zusatz-DPS = Angriffe/Sek. × Chance × 2 × Treffer. Kettentreffer werden nicht gezählt.</li>
+        <li><b>Omoroth</b> (Fernkampf und Magie-Geschosse): 3 % Chance (+ Bonus von der Gottgesandten Hose) auf einen Tornado, der 10 Sek. lang alle 0,5 Sek. den Schaden des Angriffs macht (20 Treffer). Wie lange ein Gegner im Tornado bleibt, ist nicht bekannt. Deshalb zählt er <b>nur</b>, wenn „Ziel bleibt im Tornado“ angehakt ist; dann mit allen 20 Treffern (Annahme: mehrere Tornados addieren sich).</li>
+        <li>Annahme: Jeder Angriff trifft genau ein Ziel; Seelen-Effekte gelten nicht für Diener.</li>
+      </ul>
+
+      <h3>9. Fähigkeiten und Talente</h3>
+      <ul>
+        <li>Jede Stufe gibt den Grundbonus der Fähigkeit: Nahkampf, Fernkampf, Magie und Beschwörung je +0,5 % Schaden ihrer Kategorie pro Stufe, Vitalität +1 max. Gesundheit pro Stufe.</li>
+        <li>Talentpunkte: 1 Punkt je 5 Stufen, dazu 5 Punkte bei Stufe 100 (also 25). Höchstens 5 Punkte pro Talent.</li>
+        <li><b>Freischaltung</b>: Ein Talent wird frei, sobald <i>irgendein</i> verbundenes Talent darüber gefüllt ist (nicht alle): Ebene 2 braucht das erste Talent; links braucht links, rechts braucht rechts, die Mitte von Ebene 3 braucht links <i>oder</i> rechts; Ebene 4 links braucht Ebene 3 links oder Mitte, rechts braucht Mitte oder rechts. Diese Verbindungen und die „irgendein“-Regel sind durch ein Bildschirmfoto des Nahkampf-Talentbaums aus dem Spiel <b>bestätigt</b> (dort ist die Mitte von Ebene 3 gefüllt, obwohl Ebene 2 links leer ist). <b>Annahme</b> bleibt, dass das Talent darüber dafür 5 Punkte braucht (nicht nur 1). Nicht freigeschaltete Punkte zählen nicht.</li>
+        <li>Eingerechnet werden: Schnelle Schläge, Steigende Wut und Hartnäckig (Letztere nur bei „Dauerkampf“: Wut mit vollen Stapeln = 2 Stapel je Punkt × 2 %), Macht der Alten (Boss), Rapid-Schuss, Artillerist (Dauerkampf), Fokustreffer (Stillstehen), Perfekte Präzision, Wahre Sicht, Wilde Kreaturen, Kritischer Befehl, Tröpfchenprinzip-Arkana, Herzgebundene Horde, Gesund und kräftig (volle Gesundheit), Fast Food, Duftende Gerichte (Aura), Gesunde Ernährung, Dornige Waffen, Die Kraft von Omega-3! (Boss + Fischgericht).</li>
+        <li>Nicht eingerechnet (zu situationsabhängig oder kein direkter Schaden), aber auswählbar: z. B. Arkaner Rausch, Der beste Angriff, Voll geladen, Fuchtelschwung, Schwachpunkt-Erkennung, Tempo halten, Zahlenmäßige Überlegenheit, Muskelschmalz, Trainiertes Zielen.</li>
+        <li>Empfehlung: Für jede Fähigkeit werden alle gültigen Verteilungen der verfügbaren Punkte durchprobiert (volle Talente plus ein Rest), abwechselnd für alle Fähigkeiten, bis sich nichts mehr verbessert.</li>
+      </ul>
+
+      <h3>10. Essen</h3>
+      <ul>
+        <li>Ein Gericht besteht aus 2 Zutaten. Kommt ein Effekt doppelt vor, zählt nur der höhere Wert. Werte laut Wiki-Datenmodul.</li>
+        <li>Qualität: Selten +25 %, Episch +50 % auf alle zeitlich begrenzten Effekte. Eine goldene Zutat (oder Sternenlicht-Nautilus) garantiert mindestens „Selten“; zwei davon geben weitere +15 %. Gerundet wird „auf die gerade Zahl“ wie im Spiel.</li>
+        <li>Mehrere Gerichte: Verschiedene Essens-Effekte laufen gleichzeitig, aber von jedem Effekt zählt nur eine Kopie (der höchste Wert). Wir erlauben bis zu 3 Gerichte. Bei Auren zählt nur die stärkste (auch zwischen Essen, Talent und Set).</li>
+        <li><b>Wohlgenährt</b> (Haken „wohlgenährt“): +5 % Schaden, verstärkt durch „Gesunde Ernährung“ und die Topf-Set-Boni; gerundet auf 0,1 %.</li>
+        <li>Nicht eingerechnet: Heilung über Zeit, dauerhafte Gesundheits-Boni, Leuchten, Immunitäten, „Schaden des Haustiers“ (zählt nur beim Begleiter-Schaden).</li>
+        <li>Empfehlung: bis zu 3 Gerichte nacheinander, jeweils die beste Zutaten-Kombination aus allen Zutaten mit Kampfwerten sowie den goldenen Zutaten und Fischen, mit der oben gewählten Qualität.</li>
+      </ul>
+
+      <h3>11. Begleiter</h3>
+      <ul>
+        <li><b>Unterstützende Begleiter</b> (Eulux, Pheromotte, Arkaner Symbiont, Gruselohr) geben dir ihre Grundwerte und die „Buff“-Werte ihrer Talente. Diese zählen in deinen DPS. Annahme: Die Grundwerte hängen nicht von der Begleiter-Stufe ab.</li>
+        <li><b>Angreifende Begleiter</b> machen eigenen Schaden. Er wird <b>getrennt</b> angezeigt: Schaden pro Angriff = abrunden(Stufe<sup>1,7</sup> × Faktor) mit Faktor 11,5 (Nahkampf), 10 (Fernkampf, Momo), 5 (Dave), dann × eigene Talent-Boni × Krit × Dreifach × Essen „Schaden des Haustiers“. Cattiva greift mit 5 Treffern an (zusammen ein Angriff). Deine Boni gelten nicht für den Begleiter.</li>
+        <li><b>Begleiter-DPS</b> = Ø Schaden pro Angriff × Angriffe pro Sekunde. Wie oft ein Begleiter angreift, steht in keiner Datenquelle. Wir rechnen deshalb mit <b>1 Angriff alle 2 Sekunden (0,5 pro Sek.)</b>. Das ist eine <b>Annahme des Besitzers</b>, kein Spielwert. Das Begleiter-Talent „Sprungangriff“ (+30 % Nahkampf- bzw. Fernkampf-Angriffstempo für den Begleiter) erhöht diesen Wert. Ein Essen, das das Angriffstempo des Begleiters ändert, gibt es in den Daten nicht. Unterstützende Begleiter greifen nicht an und haben keine DPS.</li>
+        <li><b>DPS gesamt</b> = dein DPS + Begleiter-DPS. Er steht oben in der Gegenüberstellung, und die Empfehlung wählt Essen und Begleiter danach. Bei <b>Beschwörung</b> bleibt der Diener-Index unverändert; die Begleiter-DPS steht dort nur als eigene Zeile, weil sich ein Vergleichswert und echte DPS nicht addieren lassen.</li>
+        <li>Talente: 1 Talent je 2 Stufen (max. 5 bei Stufe 10). Im Spiel werden die Talente zufällig ausgewürfelt; du wählst sie hier aus der Liste des Begleiters.</li>
+        <li>Empfehlung: Begleiter auf Stufe 10 mit 5 verschiedenen Talenten, gewählt nach dem DPS gesamt (bei Beschwörung nach dem Diener-Index, bei Gleichstand nach der Begleiter-DPS).</li>
+      </ul>
+
+      <h3>12. Wie die Empfehlung gefunden wird</h3>
+      <p>Zuerst die Ausrüstung (für jede gute Waffe: Start mit jedem passenden Set, dann einzelne Teile tauschen, bis nichts mehr hilft), dann die Talente, dann das Essen, dann der Begleiter – und das Ganze zweimal, damit sich alles aufeinander abstimmt. Das ist nicht garantiert das absolute Optimum, liegt in der Praxis aber sehr nah dran.</p>
+
+      <h3>Namen</h3>
+      <p>Die deutschen Namen von Gegenständen, Zutaten, Seelen, Talenten und Begleitern sowie die deutschen Effekt-Texte stammen aus der offiziellen Übersetzung in den Spieldateien (Version 1.3.1.0). <span class="locInfo"></span> Set-Namen gibt es dort nicht; sie bleiben englisch.</p>
+
+      <h3>Quellen</h3>
+      <ul class="quellenListe"></ul>
+    </div>
+
+    <div class="karte text nur-en">
+      <h2>How it is calculated</h2>
+      <p>Item values come from the game-data modules of the Core Keeper Wiki (Fandom), which contain values for every upgrade level. Base damage of every weapon that is also listed on Bloxodes was cross-checked and matches (<span class="checkZahl">–</span> weapons). Talent values were additionally checked against the game files (version 1.3.1.0): all 96 match.</p>
+
+      <h3>1. Damage per hit</h3>
+      <p class="formel">Hit = base damage × (1 + category bonus) × (1 + general damage bonus) × (1 + boss bonus) × (1 + bonus vs. burning targets)</p>
+      <ul>
+        <li><b>Base damage</b>: the weapon's damage at the chosen level. In game a hit varies by ±10 % (e.g. 119–145); we use the average.</li>
+        <li><b>Category bonus</b>: all bonuses of the matching category are <b>added</b> (gear, skill level, talents, food, pet): melee = "physical melee damage" + "melee damage", range = "physical range damage" + "range damage", magic = "magic damage", summoning = "minion damage".</li>
+        <li><b>General damage bonus</b> = "+x % damage" (gear, food, pet, Soul of Pyrdra) + the strongest aura + the well-fed bonus. It is <b>multiplied</b> with the category bonus. Source for this: a player guide (KosGames, version 0.7); not re-confirmed for 1.x.</li>
+        <li>Boss bonus and "vs. burning" only count when you tick the matching situation.</li>
+      </ul>
+
+      <h3>2. Critical hits and triple damage</h3>
+      <p class="formel">Crit multiplier = 1.5 + (sum of all crit damage bonuses)<br>Crit factor = 1 + crit chance × (crit multiplier − 1)<br>Triple factor = 1 + 2 × chance to deal triple damage</p>
+      <ul>
+        <li>A critical hit deals 1.5× damage; extra crit damage bonuses are added (+50 % gives 2.0×). Source: wiki page "Critical hit", game version 1.3.0.6. The talent "Thorny weapons" (Gardening) counts here.</li>
+        <li>Crit chance bonuses (gear, "True sight", food, pet) are added and <b>capped at 100 %</b>. Base crit chance without bonuses: 0 % (assumption).</li>
+        <li>"Chance to deal triple damage" (e.g. Hydra Tooth, pet talent "Triple Trouble") is counted as an average (assumption: applies to every hit, not to minions).</li>
+      </ul>
+
+      <h3>3. Attack speed</h3>
+      <p class="formel">Attacks per second = (1 ÷ weapon cooldown) × (1 + sum of speed bonuses)</p>
+      <ul>
+        <li>Melee: "melee attack speed" + "melee and range attack speed" (incl. talents "Quick strikes" and "Fast food", the latter only if you ate a dish). Range: "range attack speed" + "melee and range attack speed" (incl. "Rapid shots").</li>
+        <li>Magic: most staffs are ranged weapons in game, so range speed bonuses apply; for melee- or beam-type magic weapons the melee speed bonuses apply. This is an <b>assumption</b>.</li>
+        <li>The game rounds cooldowns to 0.05 s steps; we don't. We know of no attack speed cap.</li>
+      </ul>
+
+      <h3>4. DPS</h3>
+      <p class="formel">DPS = hit × crit factor × triple factor × attacks per second + soul bonus damage</p>
+      <p>This is a <b>theoretical</b> value assuming every attack hits. Piercing, area damage, multi-shots, secondary attacks (right click), burning, poison and stun are not included.</p>
+
+      <h3>5. Summoning (minions)</h3>
+      <p class="formel">DPS index = minion damage × (1 + minion damage bonus) × (1 + minion boss bonus) × crit factor × (1 + minion speed) × minion count</p>
+      <ul>
+        <li>How often each minion type attacks is not in the data, so this is a <b>comparison value</b> (index), not real DPS.</li>
+        <li>Minion count = 1 + all "max minions" bonuses (also from the pet Earie). Mana reservation is not checked.</li>
+        <li>Minion crit: "minion crit chance" (e.g. "Critical command"), multiplier 1.5 + "minion crit damage". General damage bonus, souls and player crit bonuses do <b>not</b> count for minions (unconfirmed). "Trickle down arcana" and the Grim set bonus ("x % of your magic damage bonus as minion damage") are included.</li>
+        <li>"Heartbound horde": +0.1 % minion attack speed per point per 10 max health. Max health = (100 + all "+max health") × (1 + 10 % Druidra) × (1 + well fed). Base health 100 is an <b>assumption</b>.</li>
+      </ul>
+
+      <h3>6. Set bonuses</h3>
+      <ul>
+        <li>A set bonus counts once enough <b>different</b> pieces of the set are worn.</li>
+        <li>Included: permanent bonuses, auras (only the strongest counts) and bonuses bound to a ticked situation. Everything else is shown but not counted.</li>
+      </ul>
+
+      <h3>7. Equipment level</h3>
+      <p>With "Level 20" all pieces are counted at level 20 (or their highest possible level). A lower level never puts a piece below its base level. Reinforcement is not included.</p>
+
+      <h3>8. Souls</h3>
+      <ul>
+        <li>Souls have no levels. Ticked souls count for "Your equipment". The recommendation assumes <b>all</b> souls by default (switchable to "only your ticked ones").</li>
+        <li><b>Pyrdra</b>: +10 % damage, part of the general damage bonus. <b>Druidra</b> (+10 % health) and <b>Crydra</b> (+10 % armor) don't raise DPS (except Druidra via "Heartbound horde").</li>
+        <li><b>Azeos</b> (melee only): on a critical hit, 10 % chance (+ bonus from the Godsent chest piece) for a thunder beam. We count: beam = 50 % of the hit (with bonuses, no crit), hits once. Extra DPS = attacks/s × crit chance × chance × 50 % × hit.</li>
+        <li><b>Ra-Akar</b> (melee, range, magic): 5 % chance (+ bonus from the Godsent mask) per hit for a projectile dealing double damage. Extra DPS = attacks/s × chance × 2 × hit. Chain hits are not counted.</li>
+        <li><b>Omoroth</b> (range and magic projectiles): 3 % chance (+ bonus from the Godsent pants) for a tornado dealing the attack's damage every 0.5 s for 10 s (20 hits). How long an enemy stays in it is unknown, so it counts <b>only</b> when "Target stays in the tornado" is ticked, then with all 20 hits (assumption: tornados stack).</li>
+        <li>Assumption: each attack hits exactly one target; soul effects don't apply to minions.</li>
+      </ul>
+
+      <h3>9. Skills and talents</h3>
+      <ul>
+        <li>Each level gives the skill's base bonus: Melee, Range, Magic and Summoning +0.5 % damage of their category per level, Vitality +1 max health per level.</li>
+        <li>Talent points: 1 per 5 levels plus 5 at level 100 (25 total). At most 5 points per talent.</li>
+        <li><b>Unlocking</b>: a talent unlocks as soon as <i>any</i> connected talent above it is filled (not all): tier 2 needs the first talent; left needs left, right needs right, the middle of tier 3 needs left <i>or</i> right; tier 4 left needs tier 3 left or middle, right needs middle or right. These connections and the "any" rule are <b>confirmed</b> by an in-game screenshot of the melee talent tree (tier 3 middle is filled while tier 2 left is empty). Still an <b>assumption</b>: the talent above needs 5 points for this (not just 1). Locked points don't count.</li>
+        <li>Included: Quick strikes, Building anger and Stubborn fighter (the latter two only with "Sustained combat": anger at full stacks = 2 stacks per point × 2 %), Strength of the Ancients (boss), Rapid shots, Keeping momentum (sustained combat), Focused accuracy (standing still), Amplified precision, True sight, Ferocious creatures, Critical command, Trickle down arcana, Heartbound horde, Strong and healthy (full health), Fast food, The smell of food (aura), Healthy diet, Thorny weapons, Power of Omega-3! (boss + fish dish).</li>
+        <li>Not included (too situational or not direct damage) but selectable: e.g. Arcane frenzy, The best offense, Fully charged, Flailing swing, Weak spot detection, Keeping pace, Numbers advantage, Elbow grease, Trained aim.</li>
+        <li>Recommendation: for each skill all valid distributions of the available points are tried (full talents plus a remainder), alternating between skills until nothing improves.</li>
+      </ul>
+
+      <h3>10. Food</h3>
+      <ul>
+        <li>A dish has 2 ingredients. If an effect appears twice, only the higher value counts. Values from the wiki data module.</li>
+        <li>Quality: Rare +25 %, Epic +50 % on all timed effects. A golden ingredient (or Starlight Nautilus) guarantees at least Rare; two of them add another +15 %. Rounded half to even like the game.</li>
+        <li>Several dishes: different food effects run at the same time, but only one copy of each effect counts (the highest value). Up to 3 dishes. For auras only the strongest counts (also between food, talent and set).</li>
+        <li><b>Well fed</b> (tick "well fed"): +5 % damage, strengthened by "Healthy diet" and the Pot set bonuses; rounded to 0.1 %.</li>
+        <li>Not included: healing over time, permanent health bonuses, glow, immunities, "pet damage" (only counted for the pet's damage).</li>
+        <li>Recommendation: up to 3 dishes one after another, each the best ingredient pair from all ingredients with combat stats plus golden ingredients and fish, at the quality chosen above.</li>
+      </ul>
+
+      <h3>11. Pets</h3>
+      <ul>
+        <li><b>Supporting pets</b> (Owlux, Pheromoth, Arcane Symbiote, Earie) give you their base stats and the "buff" values of their talents. These count in your DPS. Assumption: base stats don't depend on the pet level.</li>
+        <li><b>Attacking pets</b> deal their own damage, shown <b>separately</b>: damage per attack = floor(level<sup>1.7</sup> × factor) with factor 11.5 (melee), 10 (range, Momo), 5 (Dave), then × own talent bonuses × crit × triple × food "pet damage". Cattiva attacks with 5 hits; together they count as one attack. Your bonuses don't apply to the pet.</li>
+        <li><b>Pet DPS</b> = avg. damage per attack × attacks per second. How often a pet attacks is not in any data source, so we use <b>1 attack every 2 seconds (0.5 per second)</b>. This is an <b>assumption provided by the owner</b>, not a game value. The pet talent "Leap Attack" (+30 % melee or range attack speed for the pet) raises it. No food in the data changes pet attack speed. Supporting pets don't attack and have no DPS.</li>
+        <li><b>Total DPS</b> = your DPS + pet DPS. It is shown at the top of the comparison, and the recommendation picks food and pet by it. For <b>summoning</b> the minion index stays unchanged; pet DPS is only shown as its own row there, because a comparison value and real DPS can't be added.</li>
+        <li>Talents: 1 talent per 2 levels (max 5 at level 10). In game talents are rolled randomly; here you pick them from the pet's list.</li>
+        <li>Recommendation: pet at level 10 with 5 different talents, chosen by total DPS (for summoning by the minion index, on a tie by pet DPS).</li>
+      </ul>
+
+      <h3>12. How the recommendation is found</h3>
+      <p>First the equipment (for each good weapon: start with every fitting set, then swap single pieces until nothing helps), then talents, then food, then the pet – all of it twice so everything fits together. Not guaranteed to be the absolute optimum, but very close in practice.</p>
+
+      <h3>Names</h3>
+      <p>Item, ingredient, soul, talent and pet names and the effect texts come from the official localization in the game files (version 1.3.1.0). <span class="locInfo"></span> Set names are not in it; they stay English.</p>
+
+      <h3>Sources</h3>
+      <ul class="quellenListe"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss" data-i18n="fuss">Fan-Projekt, nicht offiziell. Daten: Core Keeper Wiki (Fandom), Bloxodes, wikiwiki.jp und die Spieldateien (Namen, Talente). Nach einem Patch lassen sich die Daten in data/items.js neu erzeugen.</footer>
+
+<script src="data/items.js"></script>
+<script src="data/bilder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
