@@ -159,10 +159,27 @@
       pruefe("Alter Spielstand wird gelesen", !alt.fehler && alt.version === 9 && alt.besitz.GalaxiteSword && alt.besitz.GalaxiteSword.lv === 14, alt.besitz);
       // Titanen-Atem: Aufbau +10 % je Strahl-Angriff, Durchschnitt über die Kanalisierdauer
       var exLeer = { seelen: {}, skills: {}, talente: {}, essen: [], pet: null };
-      var ta1 = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { kanal: 1 }, exLeer), ta5 = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { kanal: 5 }, exLeer);
-      pruefe("Titanen-Atem: Aufbau über 5 Sek. (Ø +120 % statt +20 % bei 1 Sek.)", ta5.rampe && ta5.rampe.n === 25 && Math.abs(ta5.rampe.avg - 120) < 1e-9 && Math.abs(ta5.dps / ta1.dps - 2.2 / 1.2) < 1e-6, ta5.rampe);
-      var arc = C.berechne({ weapon: "ArcaneStaff" }, "magic", 20, { kanal: 5 }, exLeer);
+      var ta1 = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { dauer: 1, manaFrei: true }, exLeer), ta5 = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { dauer: 5, manaFrei: true }, exLeer);
+      pruefe("Titanen-Atem: Aufbau über 5 Sek. (Ø +120 % statt +20 % bei 1 Sek.)", ta5.rampe && Math.abs(ta5.rampe.avg - 120) < 1e-9 && Math.abs(ta1.rampe.avg - 20) < 1e-9 && Math.abs(ta5.dps / ta1.dps - 2.2 / 1.2) < 1e-6, [ta1.rampe, ta5.rampe]);
+      var ta5m = C.berechne({ weapon: "LegendaryStaff" }, "magic", 20, { dauer: 5 }, exLeer);
+      pruefe("Mana geht aus: weniger Angriffe und weniger DPS", ta5m.sim.leer !== null && ta5m.apsEff < ta5m.aps && ta5m.dps < ta5.dps, { leer: ta5m.sim.leer, apsEff: ta5m.apsEff, aps: ta5m.aps });
+      var arc = C.berechne({ weapon: "ArcaneStaff" }, "magic", 20, { dauer: 5 }, exLeer);
       pruefe("Arkaner Stab ohne Aufbau, Mana-Dauer wird berechnet", !arc.rampe && arc.mana && arc.mana.sek > 0 && arc.mana.sek < 60, arc.mana);
+      // Kampfdauer: Steigende Wut baut sich auf (5 Punkte = 10 Stapel = +20 %), Hartnäckig ab dem 4. Angriff
+      var exWut = { seelen: {}, skills: { Melee: 100 }, talente: { Melee: [5, 5, 0, 0, 5, 0, 0, 0] }, essen: [], pet: null };
+      var w1 = C.berechne({ weapon: "GalaxiteSword" }, "melee", 20, { dauer: 1 }, exWut), w30 = C.berechne({ weapon: "GalaxiteSword" }, "melee", 20, { dauer: 30 }, exWut);
+      var wut30 = (w30.zeit.filter(function (e) { return e[0] === "wut"; })[0] || [])[2], wut1 = (w1.zeit.filter(function (e) { return e[0] === "wut"; })[0] || [])[2];
+      pruefe("Steigende Wut: kurz wenig, lang fast voll", wut1 < 10 && wut30 > 18 && wut30 < 20 && w30.dps > w1.dps, { wut1: wut1, wut30: wut30 });
+      // Gegnergruppe: Chakram prallt ab (bis 5), Bogen trifft 1, Omoroth-Tornado trifft alle
+      var ch = C.berechne({ weapon: "GalaxiteChakram" }, "range", 20, { gruppe: true, gegner: 3 }, exLeer), ch1 = C.berechne({ weapon: "GalaxiteChakram" }, "range", 20, {}, exLeer);
+      var bo = C.berechne({ weapon: "OctarineBow" }, "range", 20, { gruppe: true, gegner: 3 }, exLeer);
+      pruefe("Gruppe: Chakram trifft 3 von 3, Bogen 1, DPS pro Gegner", ch.ziele.k === 3 && bo.ziele.k === 1 && Math.abs(ch.dps / ch1.dps - 3) < 1e-6 && Math.abs(ch.proZiel - ch1.dps) < 1e-6, { ch: ch.ziele, bo: bo.ziele });
+      var omo1 = C.berechne({ weapon: "OctarineBow" }, "range", 20, { tornado: true, dauer: 10 }, { seelen: { omoroth: true }, skills: {}, talente: {}, essen: [], pet: null });
+      var omo3 = C.berechne({ weapon: "OctarineBow" }, "range", 20, { tornado: true, dauer: 10, gruppe: true, gegner: 3 }, { seelen: { omoroth: true }, skills: {}, talente: {}, essen: [], pet: null });
+      pruefe("Omoroth: 10 Treffer je Tornado bei 10 Sek., Gruppe ×3", Math.abs(omo1.procs.omorothTreffer - 10) < 1e-9 && Math.abs(omo3.procs.omoroth / omo1.procs.omoroth - 3) < 1e-6, [omo1.procs, omo3.procs]);
+      // Brennen: Lava-Axt brennt (erster Tick nach 1 Sek., dann alle 2 Sek.)
+      var lava = C.berechne({ weapon: "LavaAxe" }, "melee", 20, { dauer: 10 }, exLeer);
+      pruefe("Brennen der Lava-Axt zählt (5 Ticks in 10 Sek.)", lava.dot.brand > 0 && Math.abs(lava.dot.brand - 66 * 5 / 10) < 1e-6 && lava.eigenBrand, lava.dot);
 
       lade("beispiel-spielstand.json", function (text) {
         var vorher = W.localStorage.getItem("ck-rechner");

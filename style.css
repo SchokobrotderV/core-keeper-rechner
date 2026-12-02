@@ -364,6 +364,6 @@ body:not(.ziel-tempo) .nur-tempo { display: none !important; }
 .char-liste .knopf.aktiv { background: var(--akzent); color: var(--akzent-text); }
 /* Kanalisierdauer */
 .kanal-feld { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.kanal-feld input { width: 4.5em; }
+.kanal-feld input[type="number"] { width: 4.5em; }
 .kanal-feld .klein { flex-basis: 100%; color: var(--leise); }
 .warnung-text { color: var(--schlecht); font-weight: 600; }

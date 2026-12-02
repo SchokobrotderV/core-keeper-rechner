@@ -26,15 +26,29 @@
     sit_nichtGetroffen: ["Seit 5 Sek. nicht getroffen", "Not hit for 5 s"], sit_zielBrennt: ["Gegner brennt", "Enemy is burning"],
     sit_stillstehen: ["Du stehst still (Fernkampf-Boni)", "You stand still (range bonuses)"], sit_selbstBrennt: ["Du brennst selbst", "You are burning yourself"],
     sit_satt: ["Du bist wohlgenährt (Hunger-Leiste voll genug)", "You are well fed (hunger bar full enough)"],
-    sit_dauerkampf: ["Dauerkampf (Stapel-Talente voll aufgeladen)", "Sustained combat (stacking talents fully charged)"],
     sit_tornado: ["Ziel bleibt im Tornado (Omoroth-Seele)", "Target stays in the tornado (Omoroth soul)"],
-    lblKanal: ["Kanalisierdauer bei Strahlenstäben (Sek.)", "Channel time for beam staffs (s)"],
-    kanalHinweis: ["Titanen-Atem wird stärker, je länger du den Strahl hältst (+10 % je Angriff, voll nach 8 Sek.). Gerechnet wird der Durchschnitt über diese Zeit.", "Titan Breath gets stronger the longer you hold the beam (+10 % per attack, full after 8 s). The average over this time is used."],
-    z_rampe: ["Strahl-Aufbau (Titanen-Atem)", "Beam ramp-up (Titan Breath)"],
-    rampeText: ["Ø +{0} % Magieschaden über {1} Angriffe ({2} Sek.), zuletzt +{3} %; voll (+400 %) nach {4} Sek.", "avg. +{0} % magic damage over {1} attacks ({2} s), last +{3} %; full (+400 %) after {4} s"],
+    lblDauer: ["Kampfdauer", "Fight duration"], dauer1: ["1 Sekunde", "1 second"], dauer5: ["5 Sekunden", "5 seconds"], dauer10: ["10 Sekunden", "10 seconds"], dauer30: ["30 Sekunden", "30 seconds"],
+    dauerHinweis: ["Gerechnet wird der Durchschnitt über diese Zeit: Stapel-Talente bauen sich auf, Titanen-Atem lädt auf, Mana kann ausgehen, Tornados und Brennen brauchen Zeit.", "The average over this time is used: stacking talents build up, Titan Breath charges, mana can run out, tornados and burning need time."],
+    sit_gruppe: ["Gegnergruppe – Anzahl Gegner:", "Group of enemies – number of enemies:"],
+    gruppeHinweis: ["Zählt Treffer auf mehrere Gegner (Durchdringen, Abprallen, Flächen, Schlagbogen, Tornado). DPS = Schaden an allen Gegnern zusammen.", "Counts hits on several enemies (piercing, bouncing, areas, swing arcs, tornado). DPS = damage to all enemies together."],
+    sit_manaFrei: ["Mana unbegrenzt (Tränke, Mana-Orb)", "Unlimited mana (potions, mana orb)"],
+    z_apsEff: ["Angriffe pro Sekunde (Ø mit Mana)", "Attacks per second (avg. with mana)"],
+    z_ziele: ["Getroffene Gegner pro Angriff", "Enemies hit per attack"], zieleText: ["{0} von {1}", "{0} of {1}"], annahme: ["Annahme", "assumption"],
+    z_zeit: ["Zeit-Effekte (Ø über {0} Sek.)", "Time effects (avg. over {0} s)"],
+    zt_rampe: ["Titanen-Atem-Aufbau Ø +{0} % (voll nach {1} Sek.)", "Titan Breath build-up avg. +{0} % (full after {1} s)"],
+    zt_ff: ["Fuchtelschwung aktiv {0} der Zeit (+50 % Tempo)", "Fast and furious active {0} of the time (+50 % speed)"],
+    zt_wd: ["Schwachpunkt-Erkennung aktiv {0} der Zeit (+50 % Krit-Chance)", "Weakness detection active {0} of the time (+50 % crit chance)"],
+    zt_ar: ["Arkaner Rausch aktiv {0} der Zeit (Ø +{1} % Magieschaden)", "Arcane frenzy active {0} of the time (avg. +{1} % magic damage)"],
+    zt_gift: ["Ziel vergiftet {0} der Zeit (Ø +{1} % Schaden)", "Target poisoned {0} of the time (avg. +{1} % damage)"],
+    zt_wut: ["Steigende Wut Ø +{0} %", "Building anger avg. +{0} %"], zt_art: ["Artillerist Ø +{0} %", "Keeping momentum avg. +{0} %"],
+    zt_stur: ["Hartnäckig Ø +{0} %", "Stubborn fighter avg. +{0} %"],
+    zt_brennt: ["eigener Brand: „Gegner brennt“-Boni zählen", "own burn: “target burning” bonuses count"],
+    z_dot: ["Schaden über Zeit (Brennen, Strahlung)", "Damage over time (burning, radiation)"],
+    z_proZiel: ["DPS pro Gegner", "DPS per enemy"],
+    manaLeer: ["– leer nach {0} Sek., danach nur so oft, wie Mana nachkommt ({1} % der Angriffe)", "– empty after {0} s, then only as often as mana regenerates ({1} % of attacks)"],
+    manaFreiAn: ["Mana unbegrenzt angehakt", "unlimited mana ticked"],
     z_mana: ["Mana reicht bei Dauerangriff", "Mana lasts when attacking non-stop"],
     manaSek: ["ca. {0} Sek.", "about {0} s"], manaDauerhaft: ["dauerhaft", "indefinitely"],
-    manaZuKurz: ["– kürzer als die eingestellten {0} Sek.!", "– shorter than the set {0} s!"],
     manaInfo: ["{0} Mana je Angriff, {1} Mana, {2} Mana/Sek. Erholung beim Zaubern; ohne Tränke und Mana-Orb", "{0} mana per attack, {1} mana, {2} mana/s regen while casting; no potions or mana orb"],
     sit_ohneNachteile: ["Keine Teile mit Nachteilen empfehlen (z. B. mehr erlittener Schaden, weniger Gesundheit)", "Don't recommend pieces with drawbacks (e.g. more damage taken, less health)"],
     empfLegend: ["Empfehlung rechnet mit …", "Recommendation uses …"],
@@ -92,7 +106,7 @@
     z_seelenListe: ["Aktive Seelen", "Active souls"], z_talente: ["Talente (eingerechnete Punkte)", "Talents (points counted)"], z_essen: ["Essen", "Food"],
     z_pet: ["Begleiter", "Pet"], z_petDmg: ["Begleiter: Ø Schaden pro Angriff", "Pet: avg. damage per attack"],
     z_sets: ["Aktive Set-Boni", "Active set bonuses"],
-    tornadoAus: ["Omoroth nicht gezählt (Haken „Ziel bleibt im Tornado“ fehlt)", "Omoroth not counted (tick “Target stays in the tornado”)"],
+    tornadoAus: ["Omoroth-Tornado nicht gezählt (Haken „Ziel bleibt im Tornado“ fehlt)", "Omoroth tornado not counted (tick “Target stays in the tornado”)"],
     // Seelen
     seele_azeos: ["Nahkampf: Bei kritischem Treffer 10 % Chance auf einen Donnerstrahl.", "Melee: 10 % chance on a critical hit to call a thunder beam."],
     seele_omoroth: ["Fernkampf/Magie-Geschosse: 3 % Chance pro Treffer auf einen Seelen-Tornado.", "Range/magic projectiles: 3 % chance per hit for a soul tornado."],
@@ -277,15 +291,23 @@
    "GainMeleeDamageAsLongAsNotTakenDamage", "DamageIncreaseIfBurning", "AuraApplyDamageIncrease",
    "IncreasedMagicDamageToMinionDamage", "GainCriticalHitChanceFromStandingStill", "GainRangeDamageIncreaseFromStandingStill",
    "CritDamageIncreaseAgainstBurning", "ChanceToDealTripleDamage", "StrongerWellFedBuffs",
-   "AdditionalChanceOnCritToSpawnThunderBeam", "AdditionalChanceOnHitToSpawnScarabBossProjectile", "AdditionalChanceOnRangeHitToSpawnOctopusBossProjectile"
+   "AdditionalChanceOnCritToSpawnThunderBeam", "AdditionalChanceOnHitToSpawnScarabBossProjectile", "AdditionalChanceOnRangeHitToSpawnOctopusBossProjectile",
+   "ChanceOnHitToGainMeleeAttackSpeed", "ChanceOnShotToGainCriticalHitChance", "GainMagicDamagePercentageBoostAfterCrit",
+   "ChanceToApplyPoisoned", "DamageIncreaseAgainstPoisoned", "ApplyBurning", "ApplyBurningIfBurning", "AuraApplyBurning",
+   "AuraApplyRadioactiveDamageOverTime", "IncreasedBurningDamagePercentage", "PiercingProjectiles"
   ].forEach(function (k) { KAMPF_IDS[k] = true; });
+  // Für Magie zählt zusätzlich alles rund um Mana (die Kampfdauer kann das Mana aufbrauchen)
+  var KAMPF_MAGIE = {};
+  Object.keys(KAMPF_IDS).concat(["IncreasedMaxMana", "IncreasedManaRegen", "IncreasedManaRegenPercentageWhileCasting", "GainManaCostOnCrit"]).forEach(function (k) { KAMPF_MAGIE[k] = true; });
   // Talent-Effekte, die in die Rechnung eingehen
   var RECHNET_TAL = {};
   ["MeleeAttackSpeedIncrease", "GainMeleeDamageFromHitting", "GainMeleeDamageIncreaseFromHittingSameTarget", "IncreasedDamageAgainstBosses",
    "RangeAttackSpeedIncrease", "GainRangeDamageFromShooting", "GainRangeDamageIncreaseFromStandingStill", "CriticalDamagePercentageIncreaseFromRange",
    "CritChance", "IncreasedMinionAttackSpeed", "IncreasedMinionCritChance", "IncreasedMagicDamageToMinionDamage",
    "IncreasedMinionAttackSpeedPerOwnerHealth", "GainDamageIncreaseAtMaxHealth", "GainMeleeAttackSpeedFromCookedFood",
-   "AuraApplyDamageIncrease", "StrongerWellFedBuffs", "CriticalDamagePercentageIncreaseFromGardening", "GainIncreasedBossDamageFromEatingFish"
+   "AuraApplyDamageIncrease", "StrongerWellFedBuffs", "CriticalDamagePercentageIncreaseFromGardening", "GainIncreasedBossDamageFromEatingFish",
+   "ChanceOnHitToGainMeleeAttackSpeed", "ChanceOnShotToGainCriticalHitChance", "GainMagicDamagePercentageBoostAfterCrit", "ChanceToApplyPoisoned",
+   "DamageIncreaseAgainstPoisoned", "IncreasedBurningDamagePercentage", "GainManaCostOnCrit", "IncreasedManaRegenPercentageWhileCasting"
   ].forEach(function (k) { RECHNET_TAL[k] = true; });
   // Essens-Effekte, die schadensrelevant sind
   var ESSEN_REL = {};
@@ -588,22 +610,23 @@
     kat = w.c; // gerechnet wird immer mit der Kategorie der gewählten Waffe
 
     var katPct = 0, allPct, tempoPct = 0, critC, critD, anzahl = 1;
+    var brandX = g("ApplyBurning") + (sit.selbstBrennt ? g("ApplyBurningIfBurning") : 0), brandAura = g("AuraApplyBurning");
+    var zielBrennt = !!sit.zielBrennt || brandX > 0 || brandAura > 0;   // eigener Brand: Gegner brennt ab dem ersten Treffer
+    r.eigenBrand = !sit.zielBrennt && zielBrennt;
     allPct = g("AllDamageIncrease") + aura + satt;
     if (sit.vollesLeben) allPct += g("GainDamageIncreaseAtMaxHealth");
     if (sit.selbstBrennt) allPct += g("DamageIncreaseIfBurning");
     var bossPct = sit.boss ? g("IncreasedDamageAgainstBosses") + (P.fisch ? P.omega : 0) : 0;
-    var brennPct = sit.zielBrennt ? g("DamageIncreaseAgainstBurning") : 0;
+    var brennPct = zielBrennt ? g("DamageIncreaseAgainstBurning") : 0;
     critC = g("CritChance") + (sit.stillstehen ? g("GainCriticalHitChanceFromStandingStill") : 0);
-    critD = g("CriticalDamagePercentageIncrease") + (sit.zielBrennt ? g("CritDamageIncreaseAgainstBurning") : 0);
+    critD = g("CriticalDamagePercentageIncrease") + (zielBrennt ? g("CritDamageIncreaseAgainstBurning") : 0);
     var meleeTempo = g("MeleeAttackSpeedIncrease") + g("AttackSpeed") + (P.essenAktiv ? P.fastFood : 0);
     var rangeTempo = g("RangeAttackSpeedIncrease") + g("AttackSpeed");
     if (kat === "melee") {
-      katPct = g("PhysicalMeleeDamageIncrease") + g("MeleeDamageIncrease") + (sit.nichtGetroffen ? g("GainMeleeDamageAsLongAsNotTakenDamage") : 0) +
-        (sit.dauerkampf ? P.stapelNah + P.stur : 0);
+      katPct = g("PhysicalMeleeDamageIncrease") + g("MeleeDamageIncrease") + (sit.nichtGetroffen ? g("GainMeleeDamageAsLongAsNotTakenDamage") : 0);
       tempoPct = meleeTempo;
     } else if (kat === "range") {
-      katPct = g("PhysicalRangeDamageIncrease") + g("RangeDamageIncrease") + (sit.stillstehen ? g("GainRangeDamageIncreaseFromStandingStill") : 0) +
-        (sit.dauerkampf ? P.stapelFern : 0);
+      katPct = g("PhysicalRangeDamageIncrease") + g("RangeDamageIncrease") + (sit.stillstehen ? g("GainRangeDamageIncreaseFromStandingStill") : 0);
       tempoPct = rangeTempo;
       critC += g("CriticalHitChanceFromShot");
       critD += g("CriticalDamagePercentageIncreaseFromRange");
@@ -639,38 +662,174 @@
       return r;
     }
     if (!w.cd) { r.unbekannt.push("Angriffstempo"); r.dps = null; return r; }
+    var T = kampfSek(sit), N = gegnerZahl(sit);
+    r.T = T; r.N = N;
+    var istStrahl = w.wt === "BeamWeapon", istGeschoss = w.wt === "RangeWeapon";
+    var nahAngriff = kat === "melee" || w.wt === "MeleeWeapon";        // Nahkampf-Talente (auch Szimitar, Nahkampf-Strahlen)
+    var fernTreffer = kat === "range" || (kat === "magic" && w.wt !== "MeleeWeapon"); // Fernkampf-/Magie-Treffer
+    var ziel = zieleProAngriff(w, N, istGeschoss ? g("PiercingProjectiles") : 0);
+    var k = ziel.k;
+    r.ziele = ziel;
     r.apsGrund = 1 / w.cd;
+    var aps0 = r.apsGrund * (1 + tempoPct / 100);
+    var zeit = r.zeit = [];
+    // „Fuchtelschwung“ / Runenlied: Chance je Nahkampf-Angriff auf +50 % Nahkampf-Angriffstempo für 2 Sek., erst nach Ablauf erneut.
+    var pFF = nahAngriff ? Math.min(100, g("ChanceOnHitToGainMeleeAttackSpeed")) / 100 : 0;
+    if (pFF > 0) {
+      var lFF = aps0 * pFF, uFF = lFF * 2 / (1 + lFF * 2) * Math.max(0, 1 - 1 / (lFF * T));
+      tempoPct += 50 * uFF; r.tempoPct = tempoPct;
+      zeit.push(["ff", uFF]);
+    }
     var aps = r.apsGrund * (1 + tempoPct / 100);
     r.aps = aps;
-    // Titanen-Atem: jeder Strahl-Angriff +v % Magieschaden (und Manakosten), bis +400 %; Durchschnitt über die Kanalisierdauer.
-    // Annahme: der Aufbau zählt zum Magieschaden-Bonus (addiert sich mit den anderen Magieschaden-Boni).
-    var rampV = kat === "magic" ? g("IncreaseManaCostAndMagicDamagePercentagePerSecond") : 0;
-    if (rampV > 0) {
-      var kSek = kanalSek(sit), nA = Math.max(1, Math.round(kSek * aps)), summe = 0;
-      for (var ri = 0; ri < nA; ri++) summe += Math.min(400, rampV * ri);
-      var rAvg = summe / nA;
-      r.rampe = { v: rampV, n: nA, sek: kSek, avg: rAvg, ende: Math.min(400, rampV * (nA - 1)), vollNach: Math.ceil(400 / rampV) / aps };
-      treffer *= (1 + (katPct + rAvg) / 100) / (1 + katPct / 100);
-      r.treffer = treffer;
-      r.katPct = katPct + rAvg;
+    // „Schwachpunkt-Erkennung“: Chance je Fernkampf-/Magie-Treffer auf +50 % Krit-Chance für 3 Sek. (Strahlen: 2 Würfe je Treffer)
+    var pWD = fernTreffer ? g("ChanceOnShotToGainCriticalHitChance") / 100 : 0;
+    if (pWD > 0) {
+      var uWD = laufzeitAnteil(aps * k * pWD * (istStrahl ? 2 : 1), 3, T);
+      critC = (1 - uWD) * critC + uWD * Math.min(100, critC + 50);
+      critFaktor = 1 + critC / 100 * (critMult - 1);
+      r.critC = critC; r.critFaktor = critFaktor;
+      zeit.push(["wd", uWD]);
     }
-    if (kat === "magic") r.mana = manaDauer(w, wl, aps, rampV, g, critC);
-    var basis = treffer * critFaktor * triFaktor * aps;
-    // Seelen-Zusatzschaden
+    // „Arkaner Rausch“ (+ Schwebe-Set): kritischer Treffer gibt +x % Magieschaden für 6 Sek. (nur für Magiewaffen wirksam)
+    var vAR = kat === "magic" ? g("GainMagicDamagePercentageBoostAfterCrit") : 0;
+    var extraKat = 0;
+    if (vAR > 0) {
+      var uAR = laufzeitAnteil(aps * k * critC / 100, 6, T);
+      extraKat += vAR * uAR;
+      zeit.push(["ar", uAR, vAR * uAR]);
+    }
+    // Gift: Ziel bleibt 15 Sek. vergiftet; „Potentes Gift“ / Hydra-Ring geben dann mehr Schaden
+    var pGift = Math.min(100, g("ChanceToApplyPoisoned")) / 100, vGift = g("DamageIncreaseAgainstPoisoned"), giftFaktor = 1;
+    if (pGift > 0 && vGift > 0) {
+      var uGift = laufzeitAnteil(aps * pGift, 15, T);
+      giftFaktor = 1 + vGift * uGift / 100;
+      zeit.push(["gift", uGift, vGift * uGift]);
+    }
+    // Zeitlicher Ablauf: Mana, Titanen-Atem-Aufbau, Stapel-Talente (Durchschnitt über die Kampfdauer)
+    var rampV = kat === "magic" ? g("IncreaseManaCostAndMagicDamagePercentagePerSecond") : 0;
+    var kosten = kat === "magic" ? wertBei(w.mana, wl) : 0;
+    var maxM = 100 + g("IncreasedMaxMana");
+    var regen = (10 + g("IncreasedManaRegen")) * 0.5 * (1 + g("IncreasedManaRegenPercentageWhileCasting") / 100);
+    var rueck = Math.min(1, critC / 100 * g("GainManaCostOnCrit") / 100);
+    var nahMax = kat === "melee" ? Math.round(P.stapelNah / 2) : 0;          // „Steigende Wut“: 1 Stapel je Angriff, je Stapel +2 %
+    var fernMax = kat === "range" ? Math.round(P.stapelFern / 2) : 0;        // „Artillerist“: 1 Stapel je Treffer (Strahl: 2), je Stapel +2 %
+    var sturV = kat === "melee" ? P.stur : 0;                                 // „Hartnäckig“: ab dem 4. Angriff in Folge
+    var sim = zeitSim({ aps: aps, T: T, kosten: sit.manaFrei ? 0 : (kosten || 0), rampV: rampV, maxM: maxM, regen: regen, rueck: rueck,
+      nahMax: nahMax, fernMax: fernMax, fernJe: istStrahl ? 2 : 1, sturV: sturV });
+    r.sim = sim;
+    if (kat === "magic") { r.mana = manaDauer(w, wl, aps, rampV, g, critC); if (r.mana) r.mana.frei = !!sit.manaFrei; }
+    if (rampV > 0) r.rampe = { v: rampV, avg: sim.rampe, sek: T, vollNach: Math.ceil(400 / rampV) / aps };
+    if (nahMax) zeit.push(["wut", sim.nah / (2 * nahMax), sim.nah]);
+    if (fernMax) zeit.push(["art", sim.fern / (2 * fernMax), sim.fern]);
+    if (sturV) zeit.push(["stur", sim.stur / sturV, sim.stur]);
+    extraKat += sim.rampe + sim.nah + sim.fern + sim.stur;
+    treffer = treffer * (1 + (katPct + extraKat) / 100) / (1 + katPct / 100);
+    var trefferGrund = treffer;          // Schadenswert des Angriffs für Seelen-Effekte (ohne Gift-Bonus)
+    treffer = treffer * giftFaktor;
+    r.treffer = treffer; r.katPct = katPct + extraKat;
+    var apsEff = sim.angriffe / T;     // tatsächliche Angriffe pro Sekunde (weniger, wenn das Mana ausgeht)
+    r.apsEff = apsEff;
+    var basis = treffer * critFaktor * triFaktor * apsEff * k;
+    r.direktDps = basis;
+    // Seelen: Ra-Akar (Urzeit-Geschoss, 2× Schaden, kann sich selbst und Omoroth auslösen), Azeos (Donnerstrahl), Omoroth (Tornado)
     var S = P.seelen, pr = r.procs;
-    if (S.raakar) pr.raakar = aps * Math.min(100, 5 + g("AdditionalChanceOnHitToSpawnScarabBossProjectile")) / 100 * 2 * treffer;
-    if (S.azeos && kat === "melee") pr.azeos = aps * critC / 100 * Math.min(100, 10 + g("AdditionalChanceOnCritToSpawnThunderBeam")) / 100 * 0.5 * treffer;
-    if (S.omoroth && (kat === "range" || (kat === "magic" && w.wt === "RangeWeapon"))) {
-      if (sit.tornado) pr.omoroth = aps * Math.min(100, 3 + g("AdditionalChanceOnRangeHitToSpawnOctopusBossProjectile")) / 100 * 20 * treffer;
-      else pr.omorothOffen = true;
+    var trefferRate = apsEff * k;                                   // Treffer pro Sekunde (jeder Strahl-Tick zählt)
+    var cRA = S.raakar ? Math.min(100, 5 + g("AdditionalChanceOnHitToSpawnScarabBossProjectile")) / 100 : 0;
+    var cOM = S.omoroth ? Math.min(100, 3 + g("AdditionalChanceOnRangeHitToSpawnOctopusBossProjectile")) / 100 : 0;
+    var omHits = sit.tornado ? tornadoTreffer(T) * N : 0;           // Treffer je Tornado in der Kampfdauer (zieht Gegner in 3 Feldern an)
+    var omDirekt = cOM && (kat === "range" || (kat === "magic" && istGeschoss)) ? trefferRate * cOM : 0;
+    var raRate = 0, omRate = omDirekt, raDmg = 0, omDmg = 0;
+    for (var it = 0; it < 12 && (cRA || cOM); it++) {               // gegenseitiges Auslösen bis zur Ruhe rechnen
+      var tornadoHitRate = omRate * omHits;
+      raRate = (trefferRate + tornadoHitRate) * cRA / Math.max(0.05, 1 - cRA);
+      omRate = omDirekt + raRate * cOM;
+    }
+    if (cRA) { pr.raakar = (trefferRate * cRA * 2 * trefferGrund + omRate * omHits * cRA * 2 * trefferGrund) / Math.max(0.05, 1 - 2 * cRA); pr.raakarRate = raRate; }
+    if (cOM) {
+      if (sit.tornado) { pr.omoroth = (omDirekt * omHits * trefferGrund) + (raRate * cOM * omHits * 2 * trefferGrund); pr.omorothTreffer = omHits; }
+      else if (omDirekt || cRA) pr.omorothOffen = true;
+    }
+    if (S.azeos && kat === "melee") {
+      var cAZ = Math.min(100, 10 + g("AdditionalChanceOnCritToSpawnThunderBeam")) / 100;
+      var azRate = Math.min(10, trefferRate * critC / 100 * cAZ);   // 0,1 Sek. Abklingzeit
+      pr.azeos = azRate * 0.5 * trefferGrund * Math.min(N, 2);
     }
     r.seelenDps = (pr.raakar || 0) + (pr.azeos || 0) + (pr.omoroth || 0);
-    r.dps = basis + r.seelenDps;
+    // Schaden über Zeit: Brennen (ein Brand je Ziel, erster Tick nach 1 Sek., dann alle 2 Sek.), Brand-Aura, Strahlungs-Aura
+    var dot = r.dot = {};
+    var brandPct = 1 + g("IncreasedBurningDamagePercentage") / 100;
+    var bTicks = T >= 1 ? Math.floor((T - 1) / 2) + 1 : 0;
+    if (brandX > 0 || brandAura > 0) {
+      var zBrand = brandAura > 0 ? N : k;
+      dot.brand = (Math.max(brandX, brandAura) * Math.min(k, zBrand) + brandAura * Math.max(0, zBrand - k)) * brandPct * bTicks / T;
+    }
+    var strahl = g("AuraApplyRadioactiveDamageOverTime");
+    if (strahl > 0) dot.strahlung = strahl * N * Math.floor(T / 2) / T;
+    r.dotDps = (dot.brand || 0) + (dot.strahlung || 0);
+    r.dps = basis + r.seelenDps + r.dotDps;
+    r.proZiel = N > 1 ? r.dps / N : null;
     return r;
   }
 
-  // Kanalisierdauer für Strahlenstäbe (Einstellung, Standard 5 Sek.)
-  function kanalSek(sit) { var k = +(sit && sit.kanal); return k > 0 ? Math.min(60, k) : 5; }
+  // Kampfdauer (Einstellung: 1, 5, 10 oder 30 Sek.; Standard 10)
+  function kampfSek(sit) { var k = +(sit && sit.dauer); return k > 0 ? Math.min(60, k) : 10; }
+  // Gegnergruppe: Anzahl Gegner (sonst 1)
+  function gegnerZahl(sit) { if (!sit || !sit.gruppe) return 1; var n = Math.round(+sit.gegner); return n >= 2 ? Math.min(20, n) : 3; }
+  // Wie viele Gegner ein Angriff trifft, wenn N Gegner nah beieinander stehen. q: "wiki" = Spieldaten/Wiki, "annahme" = geschätzt.
+  var ZIELE_FEST = { GalaxiteChakram: [5, "wiki"], ThrowingDaggers: [11, "wiki"], Burnzooka: [99, "wiki"], LightningGun: [4, "wiki"] };
+  function zieleProAngriff(w, N, pierce) {
+    if (N <= 1) return { k: 1, q: "", z: 1 };
+    var f = ZIELE_FEST[w.k], z, q, flaeche = false;
+    if (f) { z = f[0]; q = f[1]; }
+    else if (/Mortar|zooka|MeteorStaff|SunStaff|VoidOrbGun/.test(w.k)) { z = 3; q = "annahme"; flaeche = true; }
+    else if (w.wt === "MeleeWeapon") { z = /Spear|Dagger|Whip/.test(w.k) ? 2 : 3; q = "annahme"; }
+    else if (w.wt === "BeamWeapon") { z = 3; q = "annahme"; }
+    else { z = 1; q = "wiki"; }
+    if (w.wt === "RangeWeapon" && pierce > 0 && !flaeche && !f) { z += pierce; q = q === "wiki" ? "wiki" : q; }
+    return { k: Math.min(N, z), q: q, z: z };
+  }
+  // Anteil der Kampfdauer, in dem ein auffrischbarer Effekt (Dauer d) aktiv ist, bei Auslöse-Rate lam pro Sek. (Start ohne Effekt)
+  function laufzeitAnteil(lam, d, T) {
+    if (!(lam > 0) || !(T > 0)) return 0;
+    var e = function (x) { return (1 - Math.exp(-lam * x)) / lam; };
+    if (T <= d) return 1 - e(T) / T;
+    return (d - e(d) + (T - d) * (1 - Math.exp(-lam * d))) / T;
+  }
+  // Treffer eines Omoroth-Tornados, die noch in die Kampfdauer fallen (10 Sek., alle 0,5 Sek.; Entstehung gleichmäßig verteilt)
+  function tornadoTreffer(T) { return T <= 10 ? T : (100 + 20 * (T - 10)) / T; }
+  // Angriff für Angriff über die Kampfdauer: Mana (beim Zaubern halbe Erholung, nach 1 Sek. Pause volle), Titanen-Atem-Aufbau
+  // (+v % je Angriff bis 400 %, nach 2,5 Sek. Pause weg), Stapel-Talente (8 Sek.). Jeder Angriff zählt anteilig, bis die Zeit um ist.
+  function zeitSim(o) {
+    var t = 0, m = o.maxM, letzte = -99, serie = 0, stapel = 0, folge = 0, dt = 1 / o.aps;
+    var w = 0, sR = 0, sN = 0, sF = 0, sS = 0, leer = null, schritte = 0;
+    var einfach = !o.kosten && !o.rampV && !o.nahMax && !o.fernMax && !o.sturV;
+    if (einfach) return { angriffe: o.T * o.aps, rampe: 0, nah: 0, fern: 0, stur: 0, leer: null };
+    while (t < o.T && schritte++ < 5000) {
+      var ramp = Math.min(400, o.rampV * serie);
+      var c = o.kosten ? Math.round(o.kosten * (1 + ramp / 100)) * (1 - o.rueck) : 0;
+      if (c > m + 1e-9) {
+        if (leer === null) leer = t;
+        var halb = o.regen, voll = o.regen * 2, rest1 = Math.max(0, 1 - (t - letzte)), need = c - m, wz;
+        if (!(halb > 0)) break;
+        wz = need <= rest1 * halb ? need / halb : rest1 + (need - rest1 * halb) / voll;
+        t += wz; m = c;
+        if (t - letzte > 2.5) serie = 0;
+        if (t - letzte > 8) stapel = 0;
+        continue;
+      }
+      var gew = Math.min(1, (o.T - t) / dt);
+      w += gew;
+      sR += gew * ramp;
+      sN += gew * Math.min(o.nahMax, stapel) * 2;
+      sF += gew * Math.min(o.fernMax, stapel * o.fernJe) * 2;
+      sS += gew * (folge >= 3 ? o.sturV : 0);
+      serie++; stapel++; folge++;
+      m -= c; letzte = t; t += dt; m = Math.min(o.maxM, m + o.regen * dt);
+    }
+    var d = w || 1;
+    return { angriffe: w, rampe: sR / d, nah: sN / d, fern: sF / d, stur: sS / d, leer: leer };
+  }
   // Wie lange reicht das Mana bei Dauerangriff? Grundwerte laut Wiki „Mana“: 100 Mana, 10 Mana/Sek., beim Zaubern halbe Erholung.
   // Ohne Tränke, ohne Mana-Orb des Titanen-Atems, ohne Mana-Barriere. Ergebnis in Sek. (Infinity = reicht dauerhaft, ab 60 Sek.).
   function manaDauer(w, wl, aps, rampV, g, critC) {
@@ -746,7 +905,7 @@
   function empfehleGear(kat, wunsch, sit, P, inv, ziel) {
     // inv: nur Gegenstände aus dem geladenen Spielstand, jeweils mit ihrer Stufe im Besitz
     var B = inv && importiert ? importiert.besitz : null;
-    var tempo = ziel === "tempo", REL = tempo ? TEMPO_IDS : KAMPF_IDS;
+    var tempo = ziel === "tempo", REL = tempo ? TEMPO_IDS : (kat === "magic" ? KAMPF_MAGIE : KAMPF_IDS);
     function stufeVon(it) { return B ? B[it.k].lv : wunsch; }
     var waffen = tempo ? [] : alleWaffen.filter(function (w) { return w.c === kat && w.dmg && (w.cd || kat === "summon") && !w.hinweis && (!B || B[w.k]) && !(sit.ohneNachteile && hatNachteil(w, stufeVon(w))); });
     if (!waffen.length && !tempo) return null;
@@ -959,6 +1118,7 @@
       zustand.kat = gesp.kat || zustand.kat;
       zustand.stufe = gesp.stufe !== undefined ? gesp.stufe : 20;
       zustand.sit = gesp.sit || {};
+      if (zustand.sit.dauerkampf) { if (!zustand.sit.dauer) zustand.sit.dauer = 30; } delete zustand.sit.dauerkampf; delete zustand.sit.kanal;
       if (zustand.sit.satt === undefined) zustand.sit.satt = true;
       zustand.eigene = gesp.eigene || {}; delete zustand.eigene._lv; delete zustand.eigene._inv;
       if (gesp.ex) {
@@ -1591,12 +1751,34 @@
     if (!istIndex) rows += zeile(t("z_aps"), A.aps ? fmt(A.aps, 2) : (A.waffe ? '<span class="unbekannt">' + t("unbekannt") + "</span>" : "–"), B.aps ? fmt(B.aps, 2) : "–", A.aps, B.aps, true, "", 2);
     else rows += zeile(t("z_anzahl"), fmt(A.anzahl), fmt(B.anzahl), A.anzahl, B.anzahl, true, "");
     rows += zeile(t("z_tempo"), pct(A.tempoPct), pct(B.tempoPct), A.tempoPct, B.tempoPct, true, pk, 1);
-    function rampeText(x) { return x.rampe ? t("rampeText", fmt(x.rampe.avg, 0), x.rampe.n, fmt(x.rampe.sek, 0), fmt(x.rampe.ende, 0), fmt(x.rampe.vollNach, 1)) : "–"; }
-    if (A.rampe || B.rampe) rows += textZeile(t("z_rampe"), rampeText(A), rampeText(B));
+    if (A.apsEff !== undefined && (Math.abs(A.apsEff - A.aps) > 1e-6 || (B.apsEff !== undefined && Math.abs(B.apsEff - B.aps) > 1e-6)))
+      rows += zeile(t("z_apsEff"), fmt(A.apsEff, 2), B.apsEff !== undefined ? fmt(B.apsEff, 2) : "–", A.apsEff, B.apsEff, true, "", 2);
+    function zieleText(x) { return x.ziele ? t("zieleText", x.ziele.k, x.N) + (x.ziele.q === "annahme" ? ' <span class="klein">(' + t("annahme") + ")</span>" : "") : "–"; }
+    if ((A.N || 1) > 1) rows += textZeile(t("z_ziele"), zieleText(A), zieleText(B));
+    function zeitText(x) {
+      var z = [];
+      if (x.rampe) z.push(t("zt_rampe", fmt(x.rampe.avg, 0), fmt(x.rampe.vollNach, 1)));
+      (x.zeit || []).forEach(function (e) {
+        var u = fmt(e[1] * 100, 0) + " %";
+        if (e[0] === "ff") z.push(t("zt_ff", u));
+        else if (e[0] === "wd") z.push(t("zt_wd", u));
+        else if (e[0] === "ar") z.push(t("zt_ar", u, fmt(e[2], 1)));
+        else if (e[0] === "gift") z.push(t("zt_gift", u, fmt(e[2], 1)));
+        else if (e[0] === "wut") z.push(t("zt_wut", fmt(e[2], 1)));
+        else if (e[0] === "art") z.push(t("zt_art", fmt(e[2], 1)));
+        else if (e[0] === "stur") z.push(t("zt_stur", fmt(e[2], 1)));
+      });
+      if (x.eigenBrand) z.push(t("zt_brennt"));
+      return z.join("<br>") || "–";
+    }
+    if ((A.zeit && (A.zeit.length || A.rampe)) || (B.zeit && (B.zeit.length || B.rampe)) || A.eigenBrand || B.eigenBrand)
+      rows += textZeile(t("z_zeit", fmt(kampfSek(zustand.sit), 0)), zeitText(A), zeitText(B));
+    if (A.dotDps || B.dotDps) rows += zeile(t("z_dot"), fmt(A.dotDps || 0), fmt(B.dotDps || 0), A.dotDps || 0, B.dotDps || 0, true, "rel");
     function manaText(x) {
       if (!x.mana) return "–";
       var s = x.mana.sek === Infinity ? t("manaDauerhaft") : t("manaSek", fmt(x.mana.sek, 1));
-      if (x.rampe && x.mana.sek < x.rampe.sek) s += ' <span class="warnung-text">' + t("manaZuKurz", fmt(x.rampe.sek, 0)) + "</span>";
+      if (x.mana.frei) s += ' <span class="klein">(' + t("manaFreiAn") + ")</span>";
+      else if (x.sim && x.sim.leer !== null) s += ' <span class="warnung-text">' + t("manaLeer", fmt(x.sim.leer, 1), fmt(x.apsEff / x.aps * 100, 0)) + "</span>";
       return s + '<br><span class="klein">' + t("manaInfo", fmt(x.mana.kosten), fmt(x.mana.max), fmt(x.mana.regen, 1)) + "</span>";
     }
     if (A.mana || B.mana) rows += textZeile(t("z_mana"), manaText(A), manaText(B));
@@ -1615,6 +1797,7 @@
       var omoA = A.procs && A.procs.omorothOffen ? "<br><span class='klein'>" + t("tornadoAus") + "</span>" : "";
       var omoB = B.procs && B.procs.omorothOffen ? "<br><span class='klein'>" + t("tornadoAus") + "</span>" : "";
       rows += zeile(t("z_seelen"), fmt(A.seelenDps) + omoA, fmt(B.seelenDps) + omoB, A.seelenDps, B.seelenDps, true, "rel");
+      if ((A.N || 1) > 1) rows += zeile(t("z_proZiel"), A.proZiel ? fmt(A.proZiel) : "–", B.proZiel ? fmt(B.proZiel) : "–", A.proZiel, B.proZiel, true, "rel");
     }
     rows += textZeile(t("z_seelenListe"), seelenZusammenfassung(zustand.ex.seelen), E ? seelenZusammenfassung(E.ex.seelen) : "–");
     var opt = empfOptionen();
@@ -2446,10 +2629,13 @@
       cb.checked = !!zustand.sit[k];
       cb.addEventListener("change", function () { zustand.sit[k] = cb.checked; speichern(); aktualisiere(true); });
     });
-    $("kanal").value = String(kanalSek(zustand.sit));
-    $("kanal").addEventListener("change", function () {
-      var v = Math.round(+this.value); if (!(v > 0)) v = 5; v = Math.min(60, v); this.value = String(v);
-      zustand.sit.kanal = v; speichern(); aktualisiere(true);
+    $("kampfdauer").value = String(kampfSek(zustand.sit));
+    $("kampfdauer").addEventListener("change", function () { zustand.sit.dauer = +this.value; speichern(); aktualisiere(true); });
+    $("gegnerAnzahl").value = String(zustand.sit.gegner >= 2 ? zustand.sit.gegner : 3);
+    $("gegnerAnzahl").addEventListener("change", function () {
+      var v = Math.round(+this.value); if (!(v >= 2)) v = 3; v = Math.min(20, v); this.value = String(v);
+      zustand.sit.gegner = v; if (!zustand.sit.gruppe) { zustand.sit.gruppe = true; var cb = document.querySelector('[data-sit="gruppe"]'); if (cb) cb.checked = true; }
+      speichern(); aktualisiere(true);
     });
     $("empfSeelen").value = zustand.opt.seelen; $("empfStufen").value = zustand.opt.stufen; $("empfQual").value = zustand.opt.qual;
     $("empfSeelen").addEventListener("change", function () { zustand.opt.seelen = this.value; speichern(); aktualisiere(true); });
