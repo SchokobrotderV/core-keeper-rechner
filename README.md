@@ -13,9 +13,19 @@ Oben rechts schaltest du die Sprache um (DE/EN). Der Browser merkt sich die Wahl
 
 Deine Eingaben merkt sich der Browser (lokal auf diesem Rechner).
 
+## Spielstand laden
+Mit „Spielstand laden“ (oder indem du die Datei auf die Seite ziehst) liest die Seite deine Charakterdatei ein:
+`%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\Steam\<id>\saves\<n>.json` (der Ordner AppData ist versteckt).
+Die Datei wird nur im Browser gelesen, nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg (kein Speichern im Browser).
+
+Übernommen werden: angelegte Ausrüstung mit Aufwertungsstufe (Set 1 bis 3 umschaltbar), die stärkste Waffe aus der Schnellleiste, Fähigkeitsstufen, Talentpunkte, gesammelte Seelen (ohne abgeschaltete), der Begleiter mit Stufe und aktive Essens-Effekte, soweit ein passendes Gericht im Inventar liegt. Begleiter-Talente lassen sich nicht zuordnen. Mit „Empfehlung nur aus meinem Inventar“ empfiehlt der Rechner nur Teile, Begleiter und Gerichte, die du schon hast; solche Teile tragen die Markierung „im Besitz“.
+
+Test: `werkzeuge/test/test.html` mit dem erfundenen Beispiel `werkzeuge/test/beispiel-spielstand.json` (Startbefehl steht in der Datei).
+
 ## Dateien
 - `index.html`, `style.css`, `app.js`: die Webseite
 - `data/items.js`: alle Spieldaten (Gegenstände, Fähigkeiten, Talente, Zutaten, Begleiter, Seelen, deutsche Namen)
+- `data/spielstand.js`: Zuordnungstabellen für den Spielstand-Import (erzeugt von `werkzeuge/spielstand-ids.pl`)
 - `data/bilder.js` und `assets/icons/`: Bilder der Gegenstände. Sie stammen von den Dateiseiten des Core-Keeper-Wikis (Fandom) und gehören dem Spielentwickler (Pugstorm / Fireshine Games).
 - `werkzeuge/`: Skripte, die die Daten nach einem Spiel-Patch neu erzeugen
 - `screenshot.png`: Bildschirmfoto der Seite

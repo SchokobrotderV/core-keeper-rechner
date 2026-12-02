@@ -31,6 +31,8 @@ else
   echo "Spiel nicht gefunden unter $SPIEL – deutsche Namen fehlen diesmal (Pfad mit SPIEL=... angeben)."
 fi
 perl gen.pl tmp bloxodes_raw.json ../data/items.js tmp/lokalisierung.tsv
+# Zuordnungstabellen für den Spielstand-Import (Objekt-, Fähigkeits- und Effekt-IDs)
+perl spielstand-ids.pl tmp ../data/items.js ../data/spielstand.js
 # Bilder (nur fehlende werden geladen)
 (cd .. && perl werkzeuge/bilder.pl)
 echo "Fertig: data/items.js wurde neu erzeugt."

@@ -131,6 +131,54 @@
     listeGrund: [" – Werte bei Grundstufe", " – values at base level"], listeLate: [" – nur Lategame", " – late game only"],
     th_name: ["Name", "Name"], th_art: ["Art", "Type"], th_selten: ["Seltenheit", "Rarity"], th_grundstufe: ["Grundstufe", "Base level"],
     th_schaden: ["Schaden", "Damage"], th_aps: ["Angriffe/Sek.", "Attacks/s"], th_werte: ["Werte", "Stats"],
+    // Spielstand-Import
+    btnImport: ["Spielstand laden", "Load save"],
+    impDatenschutz: ["Die Datei wird nur hier im Browser gelesen. Nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg.", "The file is only read here in your browser. Nothing is uploaded, and it is gone once you reload the page."],
+    impPfadLbl: ["Deine Charakterdatei liegt meist hier:", "Your character file is usually here:"],
+    impVersteckt: ["Der Ordner AppData ist versteckt: Pfad in die Adresszeile des Explorers kopieren oder „Ausgeblendete Elemente“ einschalten. Du kannst die Datei auch einfach auf die Seite ziehen.", "The AppData folder is hidden: paste the path into the Explorer address bar or turn on “Hidden items”. You can also just drag the file onto the page."],
+    impZiehen: ["Spielstand hier loslassen", "Drop your save here"],
+    impKeinJson: ["Das ist keine Core-Keeper-Charakterdatei (kein lesbares JSON). Nimm die Datei …\saves\<Nummer>.json – nicht die Welt (…\worlds\…).", "This is not a Core Keeper character file (no readable JSON). Use …\saves\<number>.json – not the world (…\worlds\…)."],
+    impKeinChar: ["Die Datei ist lesbar, aber kein Core-Keeper-Charakter: Inventar und Fähigkeiten fehlen. Nimm die Datei …\saves\<Nummer>.json.", "The file is readable but not a Core Keeper character: inventory and skills are missing. Use …\saves\<number>.json."],
+    impKeineTabelle: ["Die Datei data/spielstand.js fehlt, deshalb kann der Spielstand nicht zugeordnet werden.", "data/spielstand.js is missing, so the save can't be mapped."],
+    impLeer: ["Der Spielstand enthält weder Gegenstände noch Fähigkeiten (leerer oder sehr alter Charakter?).", "The save contains neither items nor skills (empty or very old character?)."],
+    impZuGross: ["Die Datei ist zu groß für eine Charakterdatei (über 20 MB).", "The file is too large for a character file (over 20 MB)."],
+    impLesefehler: ["Die Datei konnte nicht gelesen werden.", "The file could not be read."],
+    impGeladen: ["Spielstand geladen: {0}", "Save loaded: {0}"], impEntfernen: ["Spielstand entfernen", "Remove save"],
+    impAlt: ["Älterer Spielstand (Version {0}, getestet mit Version {1}). Einige Angaben können fehlen oder falsch zugeordnet sein.", "Older save (version {0}, tested with version {1}). Some data may be missing or mapped wrongly."],
+    impNeu: ["Neuerer Spielstand (Version {0}, getestet mit Version {1}). Bitte das Ergebnis prüfen.", "Newer save (version {0}, tested with version {1}). Please check the result."],
+    impOhneVersion: ["Der Spielstand hat keine Versionsnummer (getestet mit Version {0}). Bitte das Ergebnis prüfen.", "The save has no version number (tested with version {0}). Please check the result."],
+    impKurzesInventar: ["Das Inventar ist kürzer als erwartet – die Ausrüstungsplätze fehlen vermutlich (alter Spielstand).", "The inventory is shorter than expected – the equipment slots are probably missing (old save)."],
+    impAusr: ["Ausrüstung", "Equipment"], impSatz: ["Set {0}", "Set {0}"],
+    impSatzHinweis: ["Set 1 = angelegt, 2 und 3 = gespeicherte Ausrüstungs-Sets. Das Spiel speichert nicht, welches du gerade trägst – stimmt es nicht, wechsle hier.", "Set 1 = equipped, 2 and 3 = saved equipment sets. The game doesn't store which one you are wearing – switch here if it's wrong."],
+    impWaffeSchnell: ["Waffe: die stärkste passende aus deiner Schnellleiste (welche du in der Hand hast, steht nicht im Spielstand).", "Weapon: the strongest fitting one from your hotbar (which one you hold is not in the save)."],
+    impWaffeInv: ["Waffe: keine in der Schnellleiste, deshalb die stärkste aus dem Inventar.", "Weapon: none on the hotbar, so the strongest from the inventory."],
+    impKatGewechselt: ["Schadenskategorie auf {0} umgestellt, passend zur Waffe.", "Damage category switched to {0} to match the weapon."],
+    impKeineWaffe: ["Keine bekannte Waffe gefunden.", "No known weapon found."],
+    impSkills: ["Fähigkeiten ({0})", "Skills ({0})"], impTalente: ["Talentpunkte ({0} Bäume)", "Talent points ({0} trees)"],
+    impSeelen: ["Seelen ({0} von {1} aktiv)", "Souls ({0} of {1} active)"], impSeelenAus: ["abgeschaltet: {0}", "switched off: {0}"],
+    impEssen: ["Essen", "Food"],
+    impKeinEssen: ["kein aktiver Essens-Effekt im Spielstand", "no active food effect in the save"],
+    impEssenNichtGefunden: ["aktive Essens-Effekte gefunden, aber kein passendes Gericht im Inventar", "active food effects found, but no matching dish in the inventory"],
+    impPet: ["Begleiter", "Pet"], impKeinPet: ["kein Begleiter angelegt", "no pet equipped"],
+    impPetTalente: ["– Talente bitte unten selbst wählen", "– please pick its talents below"],
+    impInventar: ["Inventar", "Inventory"],
+    impInventarText: ["{0} verschiedene Waffen/Ausrüstungsteile/Begleiter des Rechners, {1} verschiedene Gerichte; {2} weitere Gegenstände (Blöcke, Material, Werkzeuge …) spielen für den Schaden keine Rolle.", "{0} different weapons/equipment/pets known to the calculator, {1} different dishes; {2} other items (blocks, materials, tools …) don't matter for damage."],
+    impNichtZugeordnet: ["Nicht übernommen", "Not imported"],
+    impTeilUnbek: ["angelegt, aber nicht in den Daten: {0}", "equipped but not in the data: {0}"],
+    impPetUnbek: ["unbekannter Begleiter: {0}", "unknown pet: {0}"],
+    impSkillUnbek: ["unbekannte Fähigkeit Nr. {0}", "unknown skill no. {0}"], impBaumUnbek: ["unbekannter Talentbaum Nr. {0}", "unknown talent tree no. {0}"],
+    impSeeleUnbek: ["unbekannte Seele Nr. {0}", "unknown soul no. {0}"],
+    impEssenOffen: ["aktive Essens-Effekte ohne passendes Gericht im Inventar: {0}", "active food effects without a matching dish in the inventory: {0}"],
+    impPetTalenteFehlt: ["Begleiter-Talente (das Spiel speichert sie nur als interne Kennungen)", "pet talents (the game only stores them as internal IDs)"],
+    impNichtGespeichert: ["Solange ein Spielstand geladen ist, speichert die Seite Ausrüstung und Charakter nicht. Nach dem Neuladen oder mit „Spielstand entfernen“ ist dein vorheriger Stand wieder da.", "While a save is loaded, the page doesn't store equipment or character. After a reload or “Remove save”, your previous setup is back."],
+    imBesitz: ["im Besitz", "owned"], imBesitzTip: ["{0}× im Spielstand, höchste Stufe {1}", "{0}× in the save, highest level {1}"],
+    ausSpielstand: ["Stufe aus dem Spielstand", "level from your save"], nurBesitz: ["Nur im Besitz", "Owned only"],
+    z_besitz: ["Im Besitz", "Owned"], besitzZeile: ["{0} von {1} empfohlenen Teilen hast du schon", "you already own {0} of {1} recommended pieces"],
+    besitzFehlt: ["fehlt noch: {0}", "still missing: {0}"],
+    lblEmpfInv: ["Empfehlung nur aus meinem Inventar", "Recommend only from my inventory"],
+    empfInvAn: ["Nur Waffen, Ausrüstung, Begleiter und Gerichte aus dem Spielstand – jeweils mit ihrer Stufe dort.", "Only weapons, equipment, pets and dishes from the save – each at its level there."],
+    empfInvOhne: ["Wirkt erst, wenn ein Spielstand geladen ist.", "Only takes effect once a save is loaded."],
+    keineWaffeInv: ["In deinem Inventar gibt es keine Waffe dieser Kategorie.", "There is no weapon of this category in your inventory."],
     locInfo: ["Deutsche Namen gefunden: {0} von {1}; ohne offiziellen deutschen Namen (englisch angezeigt): {2}.", "German names found: {0} of {1}; without an official German name (shown in English): {2}."]
   };
   function t(k) {
@@ -378,30 +426,40 @@
   // Berechnung
   // =====================================================================
   // Summe aller Werte der Ausrüstung inkl. Set-Boni
+  // Stufe eines Teils: aus dem Spielstand (lo._lv je Platz), bei „nur aus meinem Inventar“ die Stufe im Besitz, sonst die gewählte Ausrüstungsstufe
+  function slotStufe(lo, sid, k, wunsch) {
+    if (lo && lo._lv && lo._lv[sid]) return lo._lv[sid];
+    if (lo && lo._inv && importiert && importiert.besitz[k]) return importiert.besitz[k].lv;
+    return wunsch;
+  }
   function gearSumme(lo, wunsch) {
     var sum = {}, teile = [];
-    SLOTS.forEach(function (s) { var k = lo[s.id]; if (k && nachKey[k]) teile.push(nachKey[k]); });
-    teile.forEach(function (it) {
-      (it.st || []).forEach(function (s) { var v = wertBei(s[1], wunsch); if (v !== null) sum[s[0]] = (sum[s[0]] || 0) + v; });
+    SLOTS.forEach(function (s) { var k = lo[s.id]; if (k && nachKey[k]) teile.push({ it: nachKey[k], lv: slotStufe(lo, s.id, k, wunsch) }); });
+    teile.forEach(function (x) {
+      (x.it.st || []).forEach(function (s) { var v = wertBei(s[1], x.lv); if (v !== null) sum[s[0]] = (sum[s[0]] || 0) + v; });
     });
-    var setZaehler = {}, gesehen = {};
-    teile.forEach(function (it) {
+    var setZaehler = {}, setStufe = {}, gesehen = {};
+    teile.forEach(function (x) {
+      var it = x.it;
       if (gesehen[it.k]) return; gesehen[it.k] = true;
-      (it.set || []).forEach(function (sk) { setZaehler[sk] = (setZaehler[sk] || 0) + 1; });
+      (it.set || []).forEach(function (sk) {
+        setZaehler[sk] = (setZaehler[sk] || 0) + 1;
+        setStufe[sk] = setStufe[sk] === undefined ? x.lv : Math.min(setStufe[sk], x.lv); // Set-Bonus nach dem niedrigsten Teil
+      });
     });
     var sets = [], aura = 0;
     Object.keys(setZaehler).forEach(function (sk) {
       var set = D.sets[sk]; if (!set) return;
       set.bonuses.forEach(function (b) {
         if (setZaehler[sk] < b.n) return;
-        var v = typeof b.v === "number" ? b.v : wertBei(b.v, wunsch);
+        var v = typeof b.v === "number" ? b.v : wertBei(b.v, setStufe[sk]);
         sets.push({ sk: sk, n: b.n, id: b.id, v: v });
         if (v === null) return;
         if (b.id === "AuraApplyDamageIncrease") aura = Math.max(aura, v);
         else sum[b.id] = (sum[b.id] || 0) + v;
       });
     });
-    return { waffe: lo.weapon ? nachKey[lo.weapon] : null, sum: sum, sets: sets, aura: aura };
+    return { waffe: lo.weapon ? nachKey[lo.weapon] : null, wStufe: lo.weapon ? slotStufe(lo, "weapon", lo.weapon, wunsch) : wunsch, sum: sum, sets: sets, aura: aura };
   }
 
   // Extras (Seelen, Fähigkeiten, Talente, Essen, Begleiter) zu Boni zusammenfassen
@@ -465,8 +523,9 @@
     r.dreifach = Math.min(100, g("ChanceToDealTripleDamage") + P.dreifach);
     r.seelenDps = 0; r.procs = {};
     if (!w) { r.dps = 0; r.leer = true; return r; }
-    var base = wertBei(w.dmg, wunsch);
-    r.stufe = itemStufe(w, wunsch);
+    var wl = G.wStufe !== undefined ? G.wStufe : wunsch;
+    var base = wertBei(w.dmg, wl);
+    r.stufe = itemStufe(w, wl);
     r.grund = base;
     if (base !== null) { var dev = Math.max(1, Math.floor(Math.abs(base) * 0.1)); r.grundMin = Math.max(1, base - dev); r.grundMax = base + dev; }
     r.falscheKat = w.c !== kat;
@@ -563,15 +622,19 @@
   // =====================================================================
   // Empfehlung
   // =====================================================================
-  function empfehleGear(kat, wunsch, sit, P) {
-    var waffen = alleWaffen.filter(function (w) { return w.c === kat && w.dmg && (w.cd || kat === "summon") && !w.hinweis && !(sit.ohneNachteile && hatNachteil(w, wunsch)); });
+  function empfehleGear(kat, wunsch, sit, P, inv) {
+    // inv: nur Gegenstände aus dem geladenen Spielstand, jeweils mit ihrer Stufe im Besitz
+    var B = inv && importiert ? importiert.besitz : null;
+    function stufeVon(it) { return B ? B[it.k].lv : wunsch; }
+    var waffen = alleWaffen.filter(function (w) { return w.c === kat && w.dmg && (w.cd || kat === "summon") && !w.hinweis && (!B || B[w.k]) && !(sit.ohneNachteile && hatNachteil(w, stufeVon(w))); });
     if (!waffen.length) return null;
     var kand = {};
     GEAR_SLOTS.forEach(function (s) {
       var art = s.art || s.id;
       kand[s.id] = [null].concat(alleTeile.filter(function (it) {
         if (it.s !== art) return false;
-        if (sit.ohneNachteile && hatNachteil(it, wunsch)) return false;
+        if (B && !B[it.k]) return false;
+        if (sit.ohneNachteile && hatNachteil(it, stufeVon(it))) return false;
         var kampf = (it.st || []).some(function (x) { return KAMPF_IDS[x[0]]; });
         return kampf || (it.set && it.set.length);
       }).map(function (it) { return it.k; }));
@@ -584,6 +647,7 @@
         for (var i = 0; i < GEAR_SLOTS.length; i++) {
           var sid = GEAR_SLOTS[i].id, bestK = lo[sid], liste = kand[sid];
           for (var j = 0; j < liste.length; j++) {
+            if (B && liste[j] && GEAR_SLOTS[i].art === "ring" && liste[j] === lo[sid === "ring1" ? "ring2" : "ring1"] && B[liste[j]].n < 2) continue; // nur ein Exemplar im Besitz
             lo[sid] = liste[j];
             var d = dps(lo);
             if (d > best + 1e-9) { best = d; bestK = liste[j]; besser = true; }
@@ -594,16 +658,18 @@
       }
       return best;
     }
-    var vor = waffen.map(function (w) { return { w: w, d: dps({ weapon: w.k }) }; })
+    function startLo(k) { var lo = { weapon: k }; if (B) lo._inv = true; return lo; }
+    var vor = waffen.map(function (w) { return { w: w, d: dps(startLo(w.k)) }; })
       .sort(function (a, b) { return b.d - a.d; }).slice(0, 6);
     var setStarts = Object.keys(D.sets).filter(function (sk) { return D.sets[sk].bonuses.some(function (b) { return KAMPF_IDS[b.id]; }); });
     var bestLo = null, bestD = -1;
     vor.forEach(function (v) {
-      var starts = [{ weapon: v.w.k }];
+      var starts = [startLo(v.w.k)];
       setStarts.forEach(function (sk) {
-        var lo = { weapon: v.w.k }, ok = true;
+        var lo = startLo(v.w.k), ok = true;
         D.sets[sk].pieces.forEach(function (pk) {
           var p = nachKey[pk]; if (!p || !p.s) return;
+          if (B && !B[pk]) { ok = false; return; }
           var slot = p.s === "ring" ? (lo.ring1 ? "ring2" : "ring1") : p.s;
           if (lo[slot]) ok = false; else lo[slot] = pk;
         });
@@ -668,7 +734,7 @@
     var ps = begleiterSchaden(ex.pet, P, sit);
     return d + (ps ? ps.dps : 0);
   }
-  function optEssen(G, ex, kat, wunsch, sit, qual) {
+  function optEssen(G, ex, kat, wunsch, sit, qual, eigeneGerichte) {
     ex = kopie(ex);
     var kand = (D.zutaten || []).filter(function (z) {
       if (/\(old\)/i.test(z.n)) return false;
@@ -677,6 +743,18 @@
     function bewerte() { return gesamtWert(G, ex, kat, wunsch, sit); }
     ex.essen = [];
     var aktuell = bewerte();
+    if (eigeneGerichte) { // nur Gerichte, die im Spielstand liegen (fertig gekocht, mit ihrer Qualität)
+      for (var m = 0; m < 3; m++) {
+        var bg = null, bd = aktuell;
+        eigeneGerichte.forEach(function (g) {
+          ex.essen.push(g); var d = bewerte(); ex.essen.pop();
+          if (d > bd + 1e-9) { bd = d; bg = g; }
+        });
+        if (!bg) break;
+        ex.essen.push({ a: bg.a, b: bg.b, q: bg.q }); aktuell = bd;
+      }
+      return ex.essen;
+    }
     for (var n = 0; n < 3; n++) {
       var bestG = null, bestD = aktuell;
       for (var i = 0; i < kand.length; i++) for (var j = i; j < kand.length; j++) {
@@ -692,7 +770,7 @@
     return ex.essen;
   }
 
-  function optPet(G, ex, kat, wunsch, sit) {
+  function optPet(G, ex, kat, wunsch, sit, besitz) {
     ex = kopie(ex);
     function wert(pe) {
       ex.pet = pe;
@@ -705,13 +783,15 @@
     function besser(a, b) { return a.d > b.d + 1e-9 || (Math.abs(a.d - b.d) <= 1e-9 && a.p > b.p + 1e-9); }
     var best = null, bestW = { d: -1, p: -1 };
     (D.begleiter || []).forEach(function (pet) {
-      var pe = { k: pet.k, lv: 10, tal: [] };
+      if (besitz && !besitz[pet.k]) return;
+      var plv = besitz ? besitz[pet.k].lv : 10;
+      var pe = { k: pet.k, lv: plv, tal: [] };
       var w = wert(pe);
       for (var n = 0; n < 5; n++) {
         var bt = null, bw = w;
         pet.tal.forEach(function (tk) {
           if (pe.tal.indexOf(tk) >= 0 || !D.begleiterTalente[tk]) return;
-          var pe2 = { k: pet.k, lv: 10, tal: pe.tal.concat([tk]) };
+          var pe2 = { k: pet.k, lv: plv, tal: pe.tal.concat([tk]) };
           var w2 = wert(pe2);
           if (besser(w2, bw)) { bw = w2; bt = tk; }
         });
@@ -725,14 +805,15 @@
 
   function empfehleAlles(kat, wunsch, sit, opt) {
     var ex = { seelen: opt.seelen, skills: opt.skills, talente: {}, essen: [], pet: null };
+    var inv = !!(opt.inv && importiert);
     var lo = null;
     for (var runde = 0; runde < 2; runde++) {
-      lo = empfehleGear(kat, wunsch, sit, vorbereiten(ex));
+      lo = empfehleGear(kat, wunsch, sit, vorbereiten(ex), inv);
       if (!lo) return null;
       var G = gearSumme(lo, wunsch);
       ex.talente = optTalente(G, ex, kat, wunsch, sit);
-      ex.essen = optEssen(G, ex, kat, wunsch, sit, opt.qual);
-      ex.pet = optPet(G, ex, kat, wunsch, sit);
+      ex.essen = optEssen(G, ex, kat, wunsch, sit, opt.qual, inv ? importiert.gerichte : null);
+      ex.pet = optPet(G, ex, kat, wunsch, sit, inv ? importiert.besitz : null);
     }
     return { lo: lo, ex: ex };
   }
@@ -743,7 +824,7 @@
   function leereExtras() {
     return { seelen: {}, skills: {}, talente: {}, essen: [{ q: "Common" }, { q: "Common" }, { q: "Common" }], pet: { k: "", lv: 10, tal: [] } };
   }
-  var zustand = { kat: "melee", stufe: 20, sit: { satt: true }, eigene: {}, ex: leereExtras(), opt: { seelen: "alle", stufen: "eigene", qual: "Rare" }, nurLate: true, empf: null };
+  var zustand = { kat: "melee", stufe: 20, sit: { satt: true }, eigene: {}, ex: leereExtras(), opt: { seelen: "alle", stufen: "eigene", qual: "Rare", nurInv: false }, nurLate: true, empf: null };
   try {
     var gesp = JSON.parse(localStorage.getItem("ck-rechner") || "null");
     if (gesp) {
@@ -751,19 +832,23 @@
       zustand.stufe = gesp.stufe !== undefined ? gesp.stufe : 20;
       zustand.sit = gesp.sit || {};
       if (zustand.sit.satt === undefined) zustand.sit.satt = true;
-      zustand.eigene = gesp.eigene || {};
+      zustand.eigene = gesp.eigene || {}; delete zustand.eigene._lv; delete zustand.eigene._inv;
       if (gesp.ex) {
         var lx = leereExtras();
         zustand.ex = { seelen: gesp.ex.seelen || {}, skills: gesp.ex.skills || {}, talente: gesp.ex.talente || {},
           essen: (gesp.ex.essen && gesp.ex.essen.length === 3) ? gesp.ex.essen : lx.essen, pet: gesp.ex.pet || lx.pet };
       }
-      if (gesp.opt) zustand.opt = { seelen: gesp.opt.seelen || "alle", stufen: gesp.opt.stufen || "eigene", qual: gesp.opt.qual || "Rare" };
+      if (gesp.opt) zustand.opt = { seelen: gesp.opt.seelen || "alle", stufen: gesp.opt.stufen || "eigene", qual: gesp.opt.qual || "Rare", nurInv: !!gesp.opt.nurInv };
       if (gesp.nurLate !== undefined) zustand.nurLate = !!gesp.nurLate;
     }
   } catch (e) { /* kein Speicher verfügbar */ }
+  // Geladener Spielstand: lebt nur im Arbeitsspeicher dieser Seite (kein localStorage, kein Upload)
+  var importiert = null, vorImport = null, importZaehler = 0;
   function speichern() {
     try {
-      localStorage.setItem("ck-rechner", JSON.stringify({ kat: zustand.kat, stufe: zustand.stufe, sit: zustand.sit, eigene: zustand.eigene, ex: zustand.ex, opt: zustand.opt, nurLate: zustand.nurLate }));
+      // Solange ein Spielstand geladen ist, bleiben Ausrüstung und Charakter von vorher gespeichert: Inhalte des Spielstands landen nie im Browser-Speicher.
+      var basis = vorImport || zustand;
+      localStorage.setItem("ck-rechner", JSON.stringify({ kat: zustand.kat, stufe: zustand.stufe, sit: zustand.sit, eigene: basis.eigene, ex: basis.ex, opt: zustand.opt, nurLate: zustand.nurLate }));
     } catch (e) { }
   }
   function empfOptionen() {
@@ -771,7 +856,7 @@
     SEELEN.forEach(function (s) { seelen[s.k] = zustand.opt.seelen === "alle" ? true : !!zustand.ex.seelen[s.k]; });
     var skills = {};
     (D.faehigkeiten || []).forEach(function (s) { skills[s.k] = zustand.opt.stufen === "max" ? 100 : (zustand.ex.skills[s.k] || 0); });
-    return { seelen: seelen, skills: skills, qual: zustand.opt.qual };
+    return { seelen: seelen, skills: skills, qual: zustand.opt.qual, inv: zustand.opt.nurInv && importiert ? importiert.nr : 0 };
   }
 
   // =====================================================================
@@ -820,11 +905,13 @@
     if (it.hinweis) teile.push('<span class="unbekannt">' + esc(it.hinweis) + "</span>");
     return t("stufeX", itemStufe(it, wunsch)) + " · " + teile.join(" · ");
   }
-  function pickKnopfHtml(k) {
+  function besitzt(k) { return !!(importiert && k && importiert.besitz[k]); }
+  function besitzBadge(k) { return besitzt(k) ? ' <span class="besitz-badge" title="' + esc(t("imBesitzTip", importiert.besitz[k].n, importiert.besitz[k].lv)) + '">' + t("imBesitz") + "</span>" : ""; }
+  function pickKnopfHtml(k, mitBesitz) {
     var it = k ? nachKey[k] : null;
     if (!it) return '<span class="icon leer"></span><span class="pk-text"><span class="pk-name klein">' + t("keine") + "</span></span>";
-    return icon(it.k) + '<span class="pk-text"><span class="pk-name selten-' + esc(it.r) + '">' + esc(name(it)) + '</span><span class="pk-info">' +
-      t("stufeX", it.l) + " · " + esc(seltenName(it.r)) + (it.c ? " · " + t("kat_" + it.c) : "") + "</span></span>";
+    return icon(it.k) + '<span class="pk-text"><span class="pk-name selten-' + esc(it.r) + '">' + esc(name(it)) + "</span>" + (mitBesitz ? besitzBadge(k) : "") + '<span class="pk-info">' +
+      t("gruppeStufe", it.l) + " · " + esc(seltenName(it.r)) + (it.c ? " · " + t("kat_" + it.c) : "") + "</span></span>";
   }
   function baueEigeneSlots() {
     var box = $("eigeneSlots");
@@ -842,12 +929,17 @@
     SLOTS.forEach(function (s) {
       var k = zustand.eigene[s.id];
       $("pick-" + s.id).innerHTML = pickKnopfHtml(k);
-      $("det-" + s.id).innerHTML = k ? detailsText(k, zustand.stufe) : "";
+      $("det-" + s.id).innerHTML = k ? detailsText(k, slotStufe(zustand.eigene, s.id, k, zustand.stufe)) + (zustand.eigene._lv && zustand.eigene._lv[s.id] ? ' <span class="besitz-badge">' + t("ausSpielstand") + "</span>" : "") : "";
     });
   }
 
   // ---------- Auswahlfenster ----------
-  var picker = { slot: null, sort: "stufe", katAlle: false };
+  var picker = { slot: null, sort: "stufe", katAlle: false, nurBesitz: false };
+  // Beim Wählen eines Teils: liegt es im Spielstand, zählt seine Stufe von dort, sonst die gewählte Ausrüstungsstufe
+  function setzeBesitzStufe(lo, sid, k) {
+    if (lo._lv) delete lo._lv[sid];
+    if (k && besitzt(k)) { lo._lv = lo._lv || {}; lo._lv[sid] = importiert.besitz[k].lv; }
+  }
   function bauePickerDom() {
     var d = document.createElement("div");
     d.id = "picker"; d.className = "picker-hinter"; d.hidden = true;
@@ -856,20 +948,24 @@
       '<div class="picker-filter"><input type="search" id="pickerSuche">' +
       '<div class="umschalter late-tip" id="pickerLate"><button type="button" data-late="1"></button><button type="button" data-late="0"></button></div>' +
       '<div class="umschalter" id="pickerKat"><button type="button" data-kat="0"></button><button type="button" data-kat="1"></button></div>' +
-      '<select id="pickerSort"><option value="stufe"></option><option value="dps"></option><option value="name"></option></select></div>' +
+      '<select id="pickerSort"><option value="stufe"></option><option value="dps"></option><option value="name"></option></select>' +
+      '<label class="picker-besitz" id="pickerBesitzLbl"><input type="checkbox" id="pickerBesitz"> <span></span></label></div>' +
       '<div class="picker-liste" id="pickerListe"></div></div>';
     document.body.appendChild(d);
     d.addEventListener("click", function (e) { if (e.target === d) schliessePicker(); });
     $("pickerZu").addEventListener("click", schliessePicker);
     $("pickerSuche").addEventListener("input", zeigePickerListe);
     $("pickerSort").addEventListener("change", function () { picker.sort = this.value; zeigePickerListe(); });
+    $("pickerBesitz").addEventListener("change", function () { picker.nurBesitz = this.checked; zeigePickerListe(); });
     alle("#pickerLate button").forEach(function (b) { b.addEventListener("click", function () { zustand.nurLate = b.getAttribute("data-late") === "1"; speichern(); zeigePickerListe(); syncListeLate(); }); });
     alle("#pickerKat button").forEach(function (b) { b.addEventListener("click", function () { picker.katAlle = b.getAttribute("data-kat") === "1"; zeigePickerListe(); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("picker").hidden) schliessePicker(); });
     $("pickerListe").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest(".item-karte") : null;
       if (!b || !picker.slot) return;
-      zustand.eigene[picker.slot.id] = b.getAttribute("data-k") || null;
+      var neuK = b.getAttribute("data-k") || null;
+      zustand.eigene[picker.slot.id] = neuK;
+      setzeBesitzStufe(zustand.eigene, picker.slot.id, neuK);
       speichern(); schliessePicker(); zeigeEigeneSlots(); aktualisiere(false);
     });
   }
@@ -904,13 +1000,18 @@
     var so = $("pickerSort").options;
     so[0].textContent = t("sortStufe"); so[1].textContent = t("sortDps"); so[2].textContent = t("sortName");
     $("pickerSort").value = picker.sort;
+    $("pickerBesitzLbl").hidden = !importiert;
+    $("pickerBesitzLbl").querySelector("span").textContent = t("nurBesitz");
+    $("pickerBesitz").checked = !!picker.nurBesitz;
+    var nurBesitz = !!(importiert && picker.nurBesitz);
 
     var art = s.art || s.id;
     var aktuellK = zustand.eigene[s.id] || null;
     var q = $("pickerSuche").value.trim().toLowerCase();
     var liste = (istWaffe ? alleWaffen : alleTeile.filter(function (it) { return it.s === art; })).filter(function (it) {
       if (it.k === aktuellK) return true;
-      if (zustand.nurLate && !istLate(it)) return false;
+      if (nurBesitz && !besitzt(it.k)) return false;
+      if (zustand.nurLate && !istLate(it) && !nurBesitz) return false;
       if (istWaffe && !picker.katAlle && it.c !== zustand.kat) return false;
       if (q) {
         var txt = (it.n + " " + (it.de || "") + " " + kurzWerte(it, zustand.stufe, 9)).toLowerCase();
@@ -925,7 +1026,7 @@
     var basisDps = kern(gearSumme(basisLo, zustand.stufe), P, zustand.kat, zustand.stufe, zustand.sit).dps || 0;
     var gewinn = {};
     liste.forEach(function (it) {
-      var lo = kopie(zustand.eigene); lo[s.id] = it.k;
+      var lo = kopie(zustand.eigene); lo[s.id] = it.k; if (it.k !== aktuellK) setzeBesitzStufe(lo, s.id, it.k);
       var d = kern(gearSumme(lo, zustand.stufe), P, zustand.kat, zustand.stufe, zustand.sit).dps;
       gewinn[it.k] = { d: d, rel: (basisDps > 0 && d !== null) ? (d - basisDps) / basisDps * 100 : null };
     });
@@ -947,8 +1048,8 @@
       else if (gw.rel !== null && Math.abs(gw.rel) >= 0.05) badge = '<span class="ik-dps ' + (gw.rel > 0 ? "gut" : "schlecht") + '">' + (gw.rel > 0 ? "+" : "") + fmt(gw.rel, 1) + " %</span>";
       else if (istWaffe && gw.d) badge = '<span class="ik-dps klein">' + t("dpsX", fmt(gw.d)) + "</span>";
       h += '<button type="button" class="item-karte' + (it.k === aktuellK ? " gewaehlt" : "") + '" data-k="' + esc(it.k) + '">' + icon(it.k) +
-        '<span class="ik-text"><span class="ik-name selten-' + esc(it.r) + '">' + esc(name(it)) + '</span><span class="ik-info">' +
-        t("stufeX", it.l) + " · " + esc(seltenName(it.r)) + (it.c ? " · " + t("kat_" + it.c) : "") + (it.miss ? " · " + t("werteUnvollst") : "") + (it.ks ? " · " + t("keineKampf") : "") +
+        '<span class="ik-text"><span class="ik-name selten-' + esc(it.r) + '">' + esc(name(it)) + "</span>" + besitzBadge(it.k) + '<span class="ik-info">' +
+        t("gruppeStufe", it.l) + " · " + esc(seltenName(it.r)) + (it.c ? " · " + t("kat_" + it.c) : "") + (it.miss ? " · " + t("werteUnvollst") : "") + (it.ks ? " · " + t("keineKampf") : "") +
         '</span><span class="ik-werte">' + esc(kurzWerte(it, zustand.stufe, 3)) + "</span></span>" + badge + "</button>";
     });
     if (!liste.length) h += '<p class="klein">' + t("keineTreffer") + "</p>";
@@ -1184,8 +1285,8 @@
       var div = document.createElement("div");
       div.className = "slot";
       div.innerHTML = '<div class="slot-name">' + slotName(s.id) + '</div><div class="slot-wert">' +
-        (it ? '<span class="pick-anzeige">' + pickKnopfHtml(k) + "</span>" : '<span class="klein">' + t("frei") + "</span>") + "</div>" +
-        (it ? '<div class="slot-details">' + detailsText(k, zustand.stufe) + "</div>" : "");
+        (it ? '<span class="pick-anzeige">' + pickKnopfHtml(k, true) + "</span>" : '<span class="klein">' + t("frei") + "</span>") + "</div>" +
+        (it ? '<div class="slot-details">' + detailsText(k, slotStufe(lo, s.id, k, zustand.stufe)) + "</div>" : "");
       box.appendChild(div);
     });
     var h = "";
@@ -1242,7 +1343,12 @@
     var rows = "<thead><tr><th>" + t("th_wert") + '</th><th class="zahl">' + t("th_deine") + '</th><th class="zahl">' + t("th_empf") + '</th><th class="zahl">' + t("th_diff") + "</th></tr></thead><tbody>";
     if (!istIndex) rows += zeile("<b>" + t("z_gesamt") + "</b>", A.gesamt === undefined || a.leer ? "–" : A.gesamt === null ? '<span class="unbekannt">' + t("unbekannt") + "</span>" : fmt(A.gesamt), B.gesamt !== undefined && B.gesamt !== null ? fmt(B.gesamt) : "–", a.leer ? null : A.gesamt, B.gesamt, true, "rel");
     rows += zeile(istIndex ? "<b>" + dpsName + "</b>" : t("z_eigenDps"), A.dps === undefined ? "–" : A.dps === null ? '<span class="unbekannt">' + t("unbekannt") + "</span>" : fmt(A.dps), B.dps !== undefined && B.dps !== null ? fmt(B.dps) : "–", A.dps, B.dps, true, "rel");
-    rows += zeile(t("z_waffe"), A.waffe ? esc(name(A.waffe)) + " (" + t("stK", A.stufe) + ")" : "–", B.waffe ? esc(name(B.waffe)) + " (" + t("stK", B.stufe) + ")" : "–", null, null, true);
+    rows += zeile(t("z_waffe"), A.waffe ? esc(name(A.waffe)) + " (" + t("stK", A.stufe) + ")" : "–", B.waffe ? esc(name(B.waffe)) + " (" + t("stK", B.stufe) + ")" + besitzBadge(B.waffe.k) : "–", null, null, true);
+    if (importiert && E) {
+      var fehltEmpf = SLOTS.filter(function (s) { return E.lo[s.id] && !besitzt(E.lo[s.id]); }).map(function (s) { return esc(name(nachKey[E.lo[s.id]])); });
+      var hatEmpf = SLOTS.filter(function (s) { return E.lo[s.id] && besitzt(E.lo[s.id]); }).length;
+      rows += textZeile(t("z_besitz"), "", t("besitzZeile", hatEmpf, SLOTS.filter(function (s) { return E.lo[s.id]; }).length) + (fehltEmpf.length ? "<br>" + t("besitzFehlt", fehltEmpf.join(", ")) : ""));
+    }
     rows += zeile(t("z_grund"), A.grund !== undefined ? (A.grund === null ? '<span class="unbekannt">' + t("unbekannt") + "</span>" : fmt(A.grundMin) + "–" + fmt(A.grundMax)) : "–",
       B.grund !== undefined && B.grund !== null ? fmt(B.grundMin) + "–" + fmt(B.grundMax) : "–", A.grund, B.grund, true, "rel");
     rows += zeile(t("z_treffer"), fmt(A.treffer), fmt(B.treffer), A.treffer, B.treffer, true, "rel");
@@ -1284,6 +1390,330 @@
     $("vergleichTabelle").innerHTML = rows;
   }
 
+  // ---------- Spielstand-Import ----------
+  // Die Datei wird nur hier im Browser gelesen (FileReader). Nichts wird hochgeladen, nichts davon in den Browser-Speicher geschrieben.
+  // Aufbau der Charakterdatei (…\Core Keeper\Steam\<id>\saves\<n>.json, Version 18):
+  //   inventory[i] = { objectID, amount, variation }, inventoryObjectNames[i] = interner Name (= Schlüssel in items.js)
+  //   Plätze 0–9 Schnellleiste, 10–49 Inventar, 50–85 Ausrüstung, ab 86 Beutel mit ihrem Inhalt.
+  //   Ausrüstung: 51–57 angelegt (Helm, Halskette, Brust, Hose, Ring, Ring, Nebenhand), 58 Tasche, 69–75 und 76–82 die zwei
+  //   gespeicherten Ausrüstungs-Sets, 83 Begleiter, 84 Laterne. Welches Set getragen wird, steht nicht in der Datei.
+  //   variation = Aufwertungsstufe (bei Gerichten: zwei Zutaten-IDs), amount bei Begleitern = Erfahrung.
+  var SP = window.CK_SPIELSTAND || null;
+  var SPV_GETESTET = 18;
+  var IMP_SAETZE = [[50, 58], [69, 75], [76, 82]];
+  var IMP_AUSR = [50, 85];
+  var IMP_SCHNELL = [0, 9];
+  var IMP_MAX_BYTES = 20 * 1024 * 1024;
+
+  function bereinigeJson(text) {
+    // Das Spiel schreibt Infinity/NaN (kein gültiges JSON) – für den Import reicht null
+    return String(text).replace(/^﻿/, "").replace(/([:\[,]\s*)-?(?:Infinity|NaN)(?=\s*[,\]}])/g, "$1null");
+  }
+  function stufeAusVariation(it, v) {
+    var ref = it.dmg || null;
+    if (!ref) (it.st || []).some(function (s) { if (s[1] && typeof s[1] === "object" && !Array.isArray(s[1])) { ref = s[1]; return true; } return false; });
+    if (!ref || !ref.v) return it.l || 0;
+    var min = ref.b, max = ref.b + ref.v.length - 1;
+    if (typeof v !== "number" || !isFinite(v) || v <= 0) return min;
+    return Math.max(min, Math.min(max, Math.round(v)));
+  }
+  // Stufe aus gesammelter Erfahrung (Kurve aus den Wiki-Daten, je Stufe abgerundet)
+  function stufeAusEp(ep, grund, faktor, max) {
+    var summe = 0, lv = 0;
+    for (var n = 0; n < max; n++) { summe += Math.floor(grund * Math.pow(faktor, n)); if (ep >= summe) lv++; else break; }
+    return lv;
+  }
+  function petStufeAusEp(ep) {
+    var k = (SP && SP.begleiterStufen) || [200, 1.993, 10];
+    return 1 + stufeAusEp(+ep || 0, k[0], k[1], k[2] - 1);
+  }
+  function gerichtAusVariation(nm, v) {
+    if (!SP || typeof v !== "number" || v <= 0) return null;
+    var a = SP.objekte[v & 0xFFFF], b = SP.objekte[(v >>> 16) & 0xFFFF];
+    if (!zutatNachKey[a] && !zutatNachKey[b]) return null;
+    return { a: zutatNachKey[a] ? a : null, b: zutatNachKey[b] ? b : null, q: /Epic$/.test(nm) ? "Epic" : /Rare$/.test(nm) ? "Rare" : "Common" };
+  }
+
+  // Liest den Text einer Charakterdatei. Ergebnis: { fehler: Textschlüssel } oder die Daten für den Rechner.
+  function leseSpielstand(text) {
+    var d;
+    try { d = JSON.parse(bereinigeJson(text)); } catch (e) { return { fehler: "impKeinJson" }; }
+    if (!d || typeof d !== "object" || Array.isArray(d)) return { fehler: "impKeinChar" };
+    var inv = Array.isArray(d.inventory) ? d.inventory : null;
+    if (!inv && !Array.isArray(d.skills)) return { fehler: "impKeinChar" };
+    if (!SP) return { fehler: "impKeineTabelle" };
+    inv = inv || [];
+    var namen = Array.isArray(d.inventoryObjectNames) ? d.inventoryObjectNames : [];
+    var R = { version: typeof d.version === "number" ? d.version : null, besitz: {}, saetze: [{}, {}, {}], saetzeFremd: [[], [], []], gemeinsam: {},
+      schnell: [], alleWaffen: [], pet: null, skills: {}, talente: {}, seelen: {}, seelenAus: [], seelenAnzahl: 0, essen: [], essenOffen: [], aktivEssen: 0,
+      gerichte: [], fehlt: [], anzahl: 0, ignoriert: 0, invLaenge: inv.length };
+    function schluessel(i, e) {
+      var n = typeof namen[i] === "string" ? namen[i] : "";
+      if (n && (nachKey[n] || petNachKey[n] || zutatNachKey[n])) return n;
+      var k = SP.objekte[e.objectID]; if (k) return k;
+      if (SP.gekocht[e.objectID]) return SP.gekocht[e.objectID];
+      return n || "#" + e.objectID;
+    }
+    function lesbar(k) { return String(k).replace(/([a-z])([A-Z])/g, "$1 $2"); }
+    var eintraege = [], gerichtGesehen = {};
+    inv.forEach(function (e, i) {
+      if (!e || typeof e !== "object" || !e.objectID) return;
+      var k = schluessel(i, e), it = nachKey[k];
+      var ent = { i: i, k: k };
+      eintraege.push(ent);
+      R.anzahl++;
+      if (it) {
+        ent.lv = stufeAusVariation(it, e.variation);
+        var b = R.besitz[k] || (R.besitz[k] = { n: 0, lv: 0 });
+        b.n++; b.lv = Math.max(b.lv, ent.lv);
+        if (it.c) R.alleWaffen.push({ k: k, lv: ent.lv, i: i });
+      } else if (petNachKey[k]) {
+        ent.lv = petStufeAusEp(e.amount);
+        var bp = R.besitz[k] || (R.besitz[k] = { n: 0, lv: 0 });
+        bp.n++; bp.lv = Math.max(bp.lv, ent.lv);
+      } else if (/^Cooked/.test(k)) {
+        var g = gerichtAusVariation(k, e.variation);
+        if (g) { var gk = g.a + "|" + g.b + "|" + g.q; if (!gerichtGesehen[gk]) { gerichtGesehen[gk] = true; R.gerichte.push(g); } }
+      } else R.ignoriert++;
+    });
+    function imBereich(ent, ber) { return ent.i >= ber[0] && ent.i <= ber[1]; }
+    // Ausrüstungs-Sets: Teile nach ihrer Art auf die Plätze verteilen
+    IMP_SAETZE.forEach(function (ber, si) {
+      var satz = R.saetze[si];
+      eintraege.forEach(function (ent) {
+        if (!imBereich(ent, ber)) return;
+        var it = nachKey[ent.k];
+        if (!it) { if (!petNachKey[ent.k]) R.saetzeFremd[si].push(lesbar(ent.k)); return; }
+        if (!it.s || it.s === "bag" || it.s === "lantern") return;
+        var slot = it.s === "ring" ? (satz.ring1 ? "ring2" : "ring1") : it.s;
+        if (!satz[slot]) satz[slot] = { k: ent.k, lv: ent.lv };
+      });
+    });
+    eintraege.forEach(function (ent) {
+      if (!imBereich(ent, IMP_AUSR)) return;
+      var it = nachKey[ent.k];
+      if (it && (it.s === "bag" || it.s === "lantern") && !R.gemeinsam[it.s]) R.gemeinsam[it.s] = { k: ent.k, lv: ent.lv };
+      else if (petNachKey[ent.k] && !R.pet) R.pet = { k: ent.k, lv: ent.lv };
+      else if (!it && !petNachKey[ent.k] && /^Pet/.test(ent.k) && !R.pet) R.fehlt.push(["impPetUnbek", lesbar(ent.k)]);
+    });
+    R.schnell = R.alleWaffen.filter(function (w) { return imBereich(w, IMP_SCHNELL); });
+    // Fähigkeiten und Talente
+    (Array.isArray(d.skills) ? d.skills : []).forEach(function (s) {
+      var def = s && SP.skills[s.skillID];
+      if (!def || !skillNachKey[def[0]]) { R.fehlt.push(["impSkillUnbek", s ? s.skillID : "?"]); return; }
+      R.skills[def[0]] = stufeAusEp(+s.value || 0, def[1], def[2], def[3]);
+    });
+    (Array.isArray(d.skillTalentTreeDatas) ? d.skillTalentTreeDatas : []).forEach(function (tr) {
+      var def = tr && SP.skills[tr.skillTreeID];
+      if (!def || !skillNachKey[def[0]] || !Array.isArray(tr.points)) { R.fehlt.push(["impBaumUnbek", tr ? tr.skillTreeID : "?"]); return; }
+      var arr = [0, 0, 0, 0, 0, 0, 0, 0];
+      tr.points.forEach(function (p, i) { if (i < 8) arr[i] = Math.max(0, Math.min(5, Math.round(+p || 0))); });
+      R.talente[def[0]] = arr;
+    });
+    // Seelen (abgeschaltete Seelenkräfte zählen nicht)
+    var aus = {};
+    (Array.isArray(d.disabledSoulPowers) ? d.disabledSoulPowers : []).forEach(function (n) { aus[n] = true; });
+    (Array.isArray(d.collectedSouls) ? d.collectedSouls : []).forEach(function (n) {
+      var s = SEELEN.filter(function (x) { return x.nr === n; })[0];
+      if (!s) { R.fehlt.push(["impSeeleUnbek", n]); return; }
+      R.seelenAnzahl++;
+      if (aus[n]) R.seelenAus.push(s.k); else R.seelen[s.k] = true;
+    });
+    // Aktive Essens-Effekte: zeitlich begrenzte Effekte in conditionsList, die ein Gericht geben kann.
+    // Welches Gericht sie gab, steht nicht in der Datei – wir suchen passende Gerichte im Inventar.
+    var essensEffekt = {};
+    (D.zutaten || []).forEach(function (z) { z.cc.forEach(function (c) { if (c[2]) essensEffekt[c[0]] = true; }); });
+    var offen = {};
+    (Array.isArray(d.conditionsList) ? d.conditionsList : []).forEach(function (c) {
+      var nm = c && SP.bedingungen[c.Id];
+      if (!nm || !essensEffekt[nm]) return;
+      if (!(typeof c.Duration === "number" && c.Duration > 0)) return; // 0/-1 = dauerhaft, kein Essen
+      offen[nm] = true; R.aktivEssen++;
+    });
+    for (var r = 0; r < 3 && Object.keys(offen).length; r++) {
+      var best = null, bestN = 0;
+      R.gerichte.forEach(function (g) {
+        var w = gerichtWirkung(g); if (!w) return;
+        var n = Object.keys(w.eff).filter(function (id) { return offen[id]; }).length;
+        if (n > bestN) { bestN = n; best = g; }
+      });
+      if (!best) break;
+      R.essen.push({ a: best.a, b: best.b, q: best.q });
+      Object.keys(gerichtWirkung(best).eff).forEach(function (id) { delete offen[id]; });
+    }
+    R.essenOffen = Object.keys(offen);
+    if (!R.anzahl && !Object.keys(R.skills).length) return { fehler: "impLeer" };
+    return R;
+  }
+
+  // Beste Waffe aus der Schnellleiste (das Spiel speichert nicht, welche gerade in der Hand ist)
+  function waehleImportWaffe(R, lo) {
+    var liste = R.schnell.length ? R.schnell : R.alleWaffen;
+    if (!liste.length) return null;
+    var P = vorbereiten(zustand.ex);
+    function dps(w) { var l = kopie(lo); l.weapon = w.k; l._lv = l._lv || {}; l._lv.weapon = w.lv; return kern(gearSumme(l, zustand.stufe), P, nachKey[w.k].c, zustand.stufe, zustand.sit).dps || 0; }
+    var passend = liste.filter(function (w) { return nachKey[w.k].c === zustand.kat; });
+    var aus = passend.length ? passend : liste;
+    var best = null, bestD = -1;
+    aus.forEach(function (w) { var d = dps(w); if (d > bestD) { bestD = d; best = w; } });
+    return best;
+  }
+
+  function wendeSatzAn(si) {
+    var R = importiert; if (!R) return;
+    R.satzNr = si;
+    var lo = { _lv: {} };
+    var satz = R.saetze[si] || {};
+    GEAR_SLOTS.forEach(function (s) {
+      var e = (s.id === "bag" || s.id === "lantern") ? R.gemeinsam[s.id] : satz[s.id];
+      if (e) { lo[s.id] = e.k; lo._lv[s.id] = e.lv; }
+    });
+    var w = waehleImportWaffe(R, lo);
+    R.waffeKatGewechselt = false;
+    if (w) {
+      lo.weapon = w.k; lo._lv.weapon = w.lv;
+      var c = nachKey[w.k].c;
+      if (c && c !== zustand.kat) { zustand.kat = c; $("kategorie").value = c; R.waffeKatGewechselt = true; }
+    }
+    R.waffe = w;
+    zustand.eigene = lo;
+  }
+
+  function wendeImportAn(R, dateiName) {
+    if (!importiert) vorImport = { eigene: kopie(zustand.eigene), ex: kopie(zustand.ex) };
+    importZaehler++;
+    R.nr = importZaehler;
+    R.datei = dateiName || "";
+    importiert = R;
+    var ex = leereExtras();
+    (D.faehigkeiten || []).forEach(function (s) { ex.skills[s.k] = R.skills[s.k] || 0; });
+    ex.talente = R.talente;
+    ex.seelen = R.seelen;
+    var es = R.essen.slice(0, 3); while (es.length < 3) es.push({ q: "Common" });
+    ex.essen = es;
+    ex.pet = R.pet ? { k: R.pet.k, lv: R.pet.lv, tal: [] } : { k: "", lv: 10, tal: [] };
+    zustand.ex = ex;
+    var satzNr = 0;
+    if (!Object.keys(R.saetze[0]).length) { for (var i = 1; i < R.saetze.length; i++) if (Object.keys(R.saetze[i]).length) { satzNr = i; break; } }
+    wendeSatzAn(satzNr);
+    empfCache = {};
+    renderAlles();
+    aktualisiere(true);
+  }
+
+  function entferneImport() {
+    if (!importiert) return;
+    if (vorImport) { zustand.eigene = vorImport.eigene; zustand.ex = vorImport.ex; }
+    importiert = null; vorImport = null; empfCache = {};
+    picker.nurBesitz = false;
+    $("importMeldung").innerHTML = "";
+    renderAlles();
+    aktualisiere(true);
+  }
+
+  function effektName(id) {
+    var c = D.bedingungen[id]; if (!c) return id;
+    var txt = (sprache === "de" && c.td) ? c.td : c.t;
+    return String(txt || id).replace(/%s\s*%%|%s\s*%|%s/g, "").replace(/\s+/g, " ").trim() || id;
+  }
+  function zeigeImportFehler(schl, extra) {
+    $("importMeldung").innerHTML = '<div class="import-fehler" role="alert">' + esc(t(schl)) + (extra ? " " + esc(extra) : "") + "</div>";
+  }
+
+  function ladeDatei(datei) {
+    if (!datei) return;
+    if (datei.size > IMP_MAX_BYTES) { zeigeImportFehler("impZuGross"); return; }
+    var fr = new FileReader();
+    fr.onerror = function () { zeigeImportFehler("impLesefehler"); };
+    fr.onload = function () {
+      var R;
+      try { R = leseSpielstand(fr.result); } catch (e) { R = { fehler: "impKeinChar" }; }
+      if (R.fehler) { zeigeImportFehler(R.fehler); return; }
+      wendeImportAn(R, datei.name);
+    };
+    fr.readAsText(datei);
+  }
+
+  function importZusammenfassung() {
+    var R = importiert, box = $("importMeldung");
+    if (!box) return;
+    if (!R) { if (!box.querySelector(".import-fehler")) box.innerHTML = ""; return; }
+    var h = '<div class="import-box">';
+    h += '<div class="import-kopf"><b>' + t("impGeladen", esc(R.datei)) + "</b>" +
+      '<button type="button" class="knopf leise" id="importWeg">' + t("impEntfernen") + "</button></div>";
+    if (R.version !== null && R.version !== SPV_GETESTET) h += '<p class="warnung">' + t(R.version < SPV_GETESTET ? "impAlt" : "impNeu", R.version, SPV_GETESTET) + "</p>";
+    if (R.version === null) h += '<p class="warnung">' + t("impOhneVersion", SPV_GETESTET) + "</p>";
+    if (R.invLaenge && R.invLaenge <= IMP_AUSR[1]) h += '<p class="warnung">' + t("impKurzesInventar") + "</p>";
+    var z = [];
+    // Ausrüstung
+    var teile = SLOTS.filter(function (s) { return zustand.eigene[s.id]; }).map(function (s) {
+      var k = zustand.eigene[s.id]; return esc(name(nachKey[k])) + " (" + t("stK", (zustand.eigene._lv && zustand.eigene._lv[s.id]) || itemStufe(nachKey[k], zustand.stufe)) + ")";
+    });
+    var satzKnoepfe = R.saetze.map(function (s, i) {
+      var leer = !Object.keys(s).length;
+      return '<button type="button" class="' + (i === R.satzNr ? "aktiv" : "") + '" data-imp-satz="' + i + '"' + (leer ? " disabled" : "") + ">" + t("impSatz", i + 1) + "</button>";
+    }).join("");
+    z.push("<li><b>" + t("impAusr") + ":</b> " + (teile.join(", ") || "–") +
+      '<div class="import-saetze"><span class="umschalter">' + satzKnoepfe + '</span> <span class="klein">' + t("impSatzHinweis") + "</span></div>" +
+      (R.waffe ? '<span class="klein">' + t(R.schnell.length ? "impWaffeSchnell" : "impWaffeInv") + (R.waffeKatGewechselt ? " " + t("impKatGewechselt", t("kat_" + zustand.kat)) : "") + "</span>" : '<span class="klein">' + t("impKeineWaffe") + "</span>") + "</li>");
+    // Fähigkeiten und Talente
+    var sk = (D.faehigkeiten || []).filter(function (s) { return R.skills[s.k] !== undefined; });
+    z.push("<li><b>" + t("impSkills", sk.length) + ":</b> " + sk.map(function (s) { return esc(name(s)) + " " + R.skills[s.k]; }).join(", ") + "</li>");
+    var tb = (D.faehigkeiten || []).filter(function (s) { return R.talente[s.k]; }).map(function (s) {
+      return esc(name(s)) + " " + R.talente[s.k].reduce(function (a, b) { return a + b; }, 0);
+    });
+    z.push("<li><b>" + t("impTalente", tb.length) + ":</b> " + (tb.join(", ") || "–") + "</li>");
+    // Seelen
+    var sAn = SEELEN.filter(function (s) { return R.seelen[s.k]; }).map(function (s) { return esc(name(s)); });
+    z.push("<li><b>" + t("impSeelen", sAn.length, SEELEN.length) + ":</b> " + (sAn.join(", ") || t("keineSeele")) +
+      (R.seelenAus.length ? ' <span class="klein">' + t("impSeelenAus", R.seelenAus.map(function (k) { return esc(name(SEELEN.filter(function (s) { return s.k === k; })[0])); }).join(", ")) + "</span>" : "") + "</li>");
+    // Essen
+    var ez = essenZusammenfassung(R.essen);
+    z.push("<li><b>" + t("impEssen") + ":</b> " + (ez.length ? ez.join("; ") : '<span class="klein">' + t(R.aktivEssen ? "impEssenNichtGefunden" : "impKeinEssen") + "</span>") + "</li>");
+    // Begleiter
+    var pet = R.pet && petNachKey[R.pet.k];
+    z.push("<li><b>" + t("impPet") + ":</b> " + (pet ? esc(name(pet)) + " (" + t("stK", R.pet.lv) + ') <span class="klein">' + t("impPetTalente") + "</span>" : '<span class="klein">' + t("impKeinPet") + "</span>") + "</li>");
+    // Inventar
+    var nBesitz = Object.keys(R.besitz).filter(function (k) { return nachKey[k]; }).length;
+    z.push("<li><b>" + t("impInventar") + ":</b> " + t("impInventarText", nBesitz, R.gerichte.length, R.ignoriert) + "</li>");
+    h += "<ul class='import-liste'>" + z.join("") + "</ul>";
+    // Nicht zugeordnet
+    var fehlt = R.fehlt.map(function (f) { return esc(t.apply(null, f)); });
+    (R.saetzeFremd[R.satzNr] || []).forEach(function (n) { fehlt.push(esc(t("impTeilUnbek", n))); });
+    if (R.essenOffen.length) fehlt.push(esc(t("impEssenOffen", R.essenOffen.map(effektName).join(", "))));
+    fehlt.push(esc(t("impPetTalenteFehlt")));
+    h += '<p class="klein"><b>' + t("impNichtZugeordnet") + ":</b> " + fehlt.join(" · ") + "</p>";
+    h += '<p class="klein">' + t("impNichtGespeichert") + "</p>";
+    h += "</div>";
+    box.innerHTML = h;
+    $("importWeg").addEventListener("click", entferneImport);
+    alle("[data-imp-satz]").forEach(function (b) {
+      b.addEventListener("click", function () { wendeSatzAn(+b.getAttribute("data-imp-satz")); renderAlles(); aktualisiere(false); });
+    });
+  }
+
+  function importEvents() {
+    $("importKnopf").addEventListener("click", function () { $("importDatei").click(); });
+    $("importDatei").addEventListener("change", function () { ladeDatei(this.files && this.files[0]); this.value = ""; });
+    var tiefe = 0;
+    function istDatei(e) { var ty = e.dataTransfer && e.dataTransfer.types; return ty && Array.prototype.indexOf.call(ty, "Files") >= 0; }
+    document.addEventListener("dragenter", function (e) { if (!istDatei(e)) return; e.preventDefault(); tiefe++; document.body.classList.add("ziehen"); });
+    document.addEventListener("dragover", function (e) { if (!istDatei(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+    document.addEventListener("dragleave", function (e) { if (!istDatei(e)) return; tiefe = Math.max(0, tiefe - 1); if (!tiefe) document.body.classList.remove("ziehen"); });
+    document.addEventListener("drop", function (e) {
+      if (!istDatei(e)) return;
+      e.preventDefault(); tiefe = 0; document.body.classList.remove("ziehen");
+      var f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) ladeDatei(f);
+    });
+    $("empfInv").checked = !!zustand.opt.nurInv;
+    $("empfInv").addEventListener("change", function () { zustand.opt.nurInv = this.checked; speichern(); zeigeInvHinweis(); aktualisiere(true); });
+  }
+  function zeigeInvHinweis() {
+    var el = $("empfInvHinweis"); if (!el) return;
+    el.textContent = zustand.opt.nurInv ? (importiert ? t("empfInvAn") : t("empfInvOhne")) : "";
+  }
+
   // ---------- Aktualisieren ----------
   var empfCache = {};
   var rechnetGerade = false, nochmal = false;
@@ -1313,7 +1743,7 @@
         var o = empfOptionen();
         empfCache[sk] = empfehleAlles(zustand.kat, zustand.stufe, zustand.sit, o);
         zustand.empf = empfCache[sk];
-        $("empfStatus").textContent = zustand.empf ? "" : t("keineWaffeKat");
+        $("empfStatus").textContent = zustand.empf ? "" : t(o.inv ? "keineWaffeInv" : "keineWaffeKat");
       } finally {
         rechnetGerade = false;
         document.body.classList.remove("rechnet");
@@ -1384,7 +1814,7 @@
       if (it.ks) werte.push('<span class="klein">' + t("keineKampfLang") + "</span>");
       if (it.hinweis) werte.push('<span class="unbekannt">' + esc(it.hinweis) + "</span>");
       var zweitname = (sprache === "de" && it.de && it.de !== it.n) ? '<br><span class="klein">' + esc(it.n) + "</span>" : "";
-      h += '<tr><td class="name"><span class="name-zelle">' + icon(it.k) + '<span><span class="selten-' + esc(it.r) + '">' + esc(name(it)) + "</span>" + (it.up === false ? ' <span class="klein">' + t("nichtAufwertbar") + "</span>" : "") + zweitname + "</span></span></td><td>" + art + "</td><td>" + seltenHtml(it.r) +
+      h += '<tr><td class="name"><span class="name-zelle">' + icon(it.k) + '<span><span class="selten-' + esc(it.r) + '">' + esc(name(it)) + "</span>" + besitzBadge(it.k) + (it.up === false ? ' <span class="klein">' + t("nichtAufwertbar") + "</span>" : "") + zweitname + "</span></span></td><td>" + art + "</td><td>" + seltenHtml(it.r) +
         '</td><td class="zahl">' + it.l + '</td><td class="zahl">' + dmg + '</td><td class="zahl">' + aps + '</td><td class="werte">' + (werte.join("<br>") || "–") + "</td></tr>";
     });
     h += "</tbody>";
@@ -1435,6 +1865,8 @@
     baueSkills();
     baueEssen();
     baueBegleiter();
+    importZusammenfassung();
+    zeigeInvHinweis();
     if (!$("picker").hidden) zeigePickerListe();
     if ($("tab-liste").classList.contains("aktiv")) baueListe();
     zeigeAlles();
@@ -1470,6 +1902,8 @@
     $("uebernehmen").addEventListener("click", function () {
       var E = zustand.empf; if (!E) return;
       SLOTS.forEach(function (s) { zustand.eigene[s.id] = E.lo[s.id] || null; });
+      delete zustand.eigene._lv;
+      SLOTS.forEach(function (s) { if (E.lo[s.id]) setzeBesitzStufe(zustand.eigene, s.id, E.lo[s.id]); });
       var ex = kopie(E.ex);
       zustand.ex.seelen = ex.seelen;
       zustand.ex.talente = ex.talente;
@@ -1482,7 +1916,7 @@
     $("eigeneLeeren").addEventListener("click", function () { zustand.eigene = {}; speichern(); zeigeEigeneSlots(); aktualisiere(false); });
     $("skills100").addEventListener("click", function () { (D.faehigkeiten || []).forEach(function (s) { zustand.ex.skills[s.k] = 100; }); speichern(); baueSkills(); aktualisiere(zustand.opt.stufen === "eigene"); });
     $("talLeeren").addEventListener("click", function () { zustand.ex.talente = {}; speichern(); baueSkills(); aktualisiere(false); });
-    skillsEvents(); essenEvents(); begleiterEvents();
+    skillsEvents(); essenEvents(); begleiterEvents(); importEvents();
     ["suche", "filterTyp", "filterSelten", "listeStufe", "nurKampf"].forEach(function (id) { $(id).addEventListener(id === "suche" ? "input" : "change", baueListe); });
     $("listeLate").checked = zustand.nurLate;
     $("listeLate").addEventListener("change", function () { zustand.nurLate = this.checked; speichern(); baueListe(); });
@@ -1491,6 +1925,8 @@
   }
 
   // Für Tests von außen erreichbar
-  window.CK_RECHNER = { berechne: berechne, empfehleAlles: empfehleAlles, gerichtWirkung: gerichtWirkung, vorbereiten: vorbereiten, kern: kern, gearSumme: gearSumme, begleiterSchaden: begleiterSchaden, zustand: zustand, setzeSprache: setzeSprache };
+  window.CK_RECHNER = { berechne: berechne, empfehleAlles: empfehleAlles, gerichtWirkung: gerichtWirkung, vorbereiten: vorbereiten, kern: kern, gearSumme: gearSumme, begleiterSchaden: begleiterSchaden, zustand: zustand, setzeSprache: setzeSprache,
+    leseSpielstand: leseSpielstand, importiereText: function (text, nm) { var R = leseSpielstand(text); if (R.fehler) zeigeImportFehler(R.fehler); else wendeImportAn(R, nm); return R; },
+    importiert: function () { return importiert; }, entferneImport: entferneImport };
   start();
 })();

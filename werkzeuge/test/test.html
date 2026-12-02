@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Test Spielstand-Import</title>
+<style>body{font:14px system-ui;margin:16px} .ok{color:#1e7b3a} .fehler{color:#b3261e;font-weight:700} iframe{width:1300px;height:900px;border:1px solid #ccc}</style>
+</head>
+<body>
+<!--
+  Prüft den Spielstand-Import mit dem erfundenen Beispiel (beispiel-spielstand.json).
+  Start (Git Bash, im Projektordner):
+    "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --allow-file-access-from-files \
+      --user-data-dir="$TEMP/ck-test" --virtual-time-budget=60000 --dump-dom "file:///$(pwd -W)/werkzeuge/test/test.html" | grep -o 'ERGEBNIS.*'
+  Oder die Datei im Browser öffnen (Chrome braucht dafür --allow-file-access-from-files).
+-->
+<h1>Test Spielstand-Import</h1>
+<pre id="ergebnis">läuft …</pre>
+<iframe id="seite" src="../../index.html"></iframe>
+<script>
+(function () {
+  var log = [], fehler = 0;
+  function pruefe(name, ok, info) { log.push((ok ? "OK    " : "FEHLER") + "  " + name + (info !== undefined ? "  → " + JSON.stringify(info) : "")); if (!ok) fehler++; }
+  function fertig() {
+    log.push("");
+    log.push("ERGEBNIS: " + (fehler ? fehler + " Fehler" : "alle Prüfungen bestanden") + " (" + log.filter(function (l) { return /^(OK|FEHLER)/.test(l); }).length + " Prüfungen)");
+    var el = document.getElementById("ergebnis"); el.textContent = log.join("\n"); el.className = fehler ? "fehler" : "ok";
+  }
+  function warte(bed, dann, n) {
+    n = n || 0;
+    if (bed()) return dann();
+    if (n > 600) { pruefe("Zeitüberschreitung", false); return fertig(); }
+    setTimeout(function () { warte(bed, dann, n + 1); }, 100);
+  }
+  function lade(url, cb) {
+    var x = new XMLHttpRequest(); x.open("GET", url); x.overrideMimeType("text/plain; charset=utf-8");
+    x.onload = function () { cb(x.responseText); }; x.onerror = function () { pruefe("Beispieldatei laden", false); fertig(); }; x.send();
+  }
+  var f = document.getElementById("seite");
+  f.addEventListener("load", function () {
+    var W = f.contentWindow, doc = f.contentDocument, C = W.CK_RECHNER;
+    try { W.localStorage.clear(); } catch (e) { }
+    if (!C) { pruefe("Seite geladen", false); return fertig(); }
+    var Z = C.zustand;
+    var rechnetFertig = function () { return Z.empf && !doc.body.classList.contains("rechnet"); };
+    warte(rechnetFertig, function () {
+      // --- Fehlerfälle ---
+      pruefe("Kein JSON wird erkannt", C.leseSpielstand("\u001f\u008b binär …").fehler === "impKeinJson");
+      pruefe("Fremdes JSON wird erkannt", C.leseSpielstand('{"foo":1}').fehler === "impKeinChar");
+      pruefe("JSON-Liste wird erkannt", C.leseSpielstand("[1,2,3]").fehler === "impKeinChar");
+      pruefe("Leerer Charakter wird erkannt", C.leseSpielstand('{"version":18,"inventory":[],"skills":[]}').fehler === "impLeer");
+      C.importiereText("kaputt", "kaputt.json");
+      pruefe("Fehlermeldung wird angezeigt", !!doc.querySelector("#importMeldung .import-fehler"));
+      // Alter Spielstand ohne Ausrüstungsplätze
+      var alt = C.leseSpielstand('{"version":9,"inventory":[{"objectID":8908,"amount":1,"variation":0}],"inventoryObjectNames":["GalaxiteSword"],"skills":[{"skillID":2,"value":100}]}');
+      pruefe("Alter Spielstand wird gelesen", !alt.fehler && alt.version === 9 && alt.besitz.GalaxiteSword && alt.besitz.GalaxiteSword.lv === 14, alt.besitz);
+
+      lade("beispiel-spielstand.json", function (text) {
+        var vorher = W.localStorage.getItem("ck-rechner");
+        var R = C.importiereText(text, "beispiel-spielstand.json");
+        pruefe("Beispiel wird gelesen (Infinity im JSON)", !R.fehler, R.fehler);
+        var E = Z.eigene;
+        pruefe("Waffe aus der Schnellleiste (Nahkampf)", E.weapon === "GalaxiteSword" && E._lv.weapon === 18, [E.weapon, E._lv.weapon]);
+        pruefe("Helm mit Stufe", E.head === "AlienTechHelm" && E._lv.head === 20, [E.head, E._lv.head]);
+        pruefe("Brust über Objekt-ID (ohne Namen)", E.chest === "AlienTechBreastArmor", E.chest);
+        pruefe("Hose Stufe 18", E.legs === "AlienTechPantsArmor" && E._lv.legs === 18);
+        pruefe("Halskette", E.necklace === "AtlantianWormNecklace" && E._lv.necklace === 19);
+        pruefe("Ringe", E.ring1 === "AtlantianWormRing" && E.ring2 === "BlackRing" && E._lv.ring1 === 20 && E._lv.ring2 === 15, [E.ring1, E.ring2]);
+        pruefe("Nebenhand, Tasche, Laterne", E.offhand === "HydraBoneShield" && E.bag === "ScholarBag" && E.lantern === "Lantern", [E.offhand, E.bag, E.lantern]);
+        var S = Z.ex.skills;
+        pruefe("Fähigkeitsstufen", S.Melee === 100 && S.Mining === 100 && S.Range > 0 && S.Range < 100 && S.Summoning === 0, S);
+        pruefe("Talentpunkte", JSON.stringify(Z.ex.talente.Melee) === "[5,5,5,0,5,0,5,0]" && Z.ex.talente.Range[0] === 3, Z.ex.talente);
+        var Se = Z.ex.seelen;
+        pruefe("Seelen ohne abgeschaltete", Se.azeos && Se.raakar && Se.pyrdra && !Se.omoroth && !Se.druidra, Se);
+        pruefe("Begleiter mit Stufe aus Erfahrung", Z.ex.pet.k === "PetDog" && Z.ex.pet.lv === 6, Z.ex.pet);
+        var g = Z.ex.essen[0];
+        pruefe("Aktives Essen aus dem Inventar zugeordnet", g && g.q === "Rare" && [g.a, g.b].sort().join() === "Meat,MoldShark", Z.ex.essen);
+        pruefe("Nicht zuordenbarer Essens-Effekt gemeldet", R.essenOffen.join() === "CritChance", R.essenOffen);
+        pruefe("Unbekannte Fähigkeit gemeldet", R.fehlt.some(function (x) { return x[0] === "impSkillUnbek" && x[1] === 42; }));
+        pruefe("Besitz inkl. Beutel und Stufen", R.besitz.GalaxiteChakram.lv === 14 && R.besitz.AtlantianWormRing.n === 2 && R.besitz.HydraBoneSword.lv === 16, R.besitz.AtlantianWormRing);
+        pruefe("Unbekannte Gegenstände ignoriert", R.ignoriert >= 2, R.ignoriert);
+        pruefe("Zusammenfassung sichtbar", !!doc.querySelector("#importMeldung .import-box"));
+        pruefe("Kein Spielstand-Inhalt im localStorage", W.localStorage.getItem("ck-rechner") === vorher || !/AlienTech|PetDog|MoldShark/.test(W.localStorage.getItem("ck-rechner") || ""), W.localStorage.getItem("ck-rechner"));
+        var dps = C.berechne(Z.eigene, Z.kat, Z.stufe, Z.sit, Z.ex);
+        var lo20 = JSON.parse(JSON.stringify(Z.eigene)); delete lo20._lv;
+        var dps20 = C.berechne(lo20, Z.kat, 20, Z.sit, Z.ex);
+        pruefe("Stufen aus dem Spielstand gehen in den DPS ein", dps.stufe === 18 && dps.dps > 0 && dps.dps < dps20.dps, [dps.stufe, Math.round(dps.dps), Math.round(dps20.dps)]);
+        // Set 2
+        var knopf = doc.querySelector('[data-imp-satz="1"]');
+        knopf.click();
+        pruefe("Set 2 umschalten", Z.eigene.head === "ArcaneMonkHelm" && Z.eigene.offhand === "CoreEye" && Z.eigene.bag === "ScholarBag", [Z.eigene.head, Z.eigene.offhand]);
+        pruefe("Unbekanntes Teil in Set 2 gemeldet", /Fake Necklace/.test(doc.getElementById("importMeldung").textContent));
+        doc.querySelector('[data-imp-satz="0"]').click();
+        // Nur aus meinem Inventar
+        var cb = doc.getElementById("empfInv"); cb.checked = true; cb.dispatchEvent(new W.Event("change"));
+        warte(function () { return rechnetFertig() && Z.empf && Z.empf.lo._inv; }, function () {
+          var lo = Z.empf.lo, alleBesitz = true, fremd = [];
+          ["weapon", "head", "chest", "legs", "necklace", "ring1", "ring2", "offhand", "bag", "lantern"].forEach(function (s) { if (lo[s] && !R.besitz[lo[s]]) { alleBesitz = false; fremd.push(lo[s]); } });
+          pruefe("Empfehlung nur aus dem Inventar", alleBesitz, { lo: lo, fremd: fremd });
+          var gesp = W.localStorage.getItem("ck-rechner") || "";
+          pruefe("Gespeichert wird nur die Einstellung, kein Spielstand-Inhalt", /"nurInv":true/.test(gesp) && !/AlienTech|PetDog|MoldShark|"Melee":100/.test(gesp), gesp);
+          pruefe("Ring nur so oft wie im Besitz", !(lo.ring1 && lo.ring1 === lo.ring2 && R.besitz[lo.ring1].n < 2));
+          pruefe("Begleiter der Empfehlung im Besitz", !Z.empf.ex.pet || R.besitz[Z.empf.ex.pet.k], Z.empf.ex.pet);
+          pruefe("Gerichte der Empfehlung aus dem Inventar", Z.empf.ex.essen.every(function (e) { return R.gerichte.some(function (x) { return x.a === e.a && x.b === e.b && x.q === e.q; }); }), Z.empf.ex.essen);
+          pruefe("„im Besitz“-Markierung sichtbar", doc.querySelectorAll("#empfSlots .besitz-badge").length > 0, doc.querySelectorAll("#empfSlots .besitz-badge").length);
+          // Auswahlfenster
+          doc.getElementById("pick-head").click();
+          var pb = doc.getElementById("pickerBesitz"); pb.checked = true; pb.dispatchEvent(new W.Event("change"));
+          var karten = doc.querySelectorAll("#pickerListe .item-karte[data-k]:not([data-k=''])");
+          var alleMarkiert = Array.prototype.every.call(karten, function (k) { return k.querySelector(".besitz-badge"); });
+          pruefe("Auswahlfenster: nur im Besitz, alle markiert", karten.length >= 2 && alleMarkiert, karten.length);
+          W.document.dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape" }));
+          // Englisch
+          C.setzeSprache("en");
+          pruefe("Zusammenfassung auf Englisch", /Save loaded/.test(doc.getElementById("importMeldung").textContent));
+          C.setzeSprache("de");
+          // Entfernen
+          C.entferneImport();
+          pruefe("Spielstand entfernen stellt vorherigen Stand her", !Z.eigene.head && !C.importiert() && !doc.querySelector("#importMeldung .import-box"), Z.eigene);
+          cb.checked = false; cb.dispatchEvent(new W.Event("change"));
+          // Für das Bildschirmfoto wieder laden (bleibt angezeigt)
+          if (/foto/.test(location.hash)) C.importiereText(text, "0.json");
+          fertig();
+        });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

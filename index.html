@@ -34,6 +34,18 @@
 <main>
   <!-- ============ VERGLEICH ============ -->
   <section id="tab-vergleich" class="tabseite aktiv">
+    <div class="karte import-karte">
+      <div class="import-zeile">
+        <button id="importKnopf" class="knopf" type="button" data-i18n="btnImport">Spielstand laden</button>
+        <input id="importDatei" type="file" accept=".json,.pugbackup,application/json" hidden>
+        <div class="import-text">
+          <p class="klein" data-i18n="impDatenschutz">Die Datei wird nur hier im Browser gelesen. Nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg.</p>
+          <p class="klein"><span data-i18n="impPfadLbl">Deine Charakterdatei liegt meist hier:</span> <code class="pfad">%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\Steam\&lt;id&gt;\saves\&lt;n&gt;.json</code></p>
+          <p class="klein" data-i18n="impVersteckt">Der Ordner AppData ist versteckt: Pfad in die Adresszeile des Explorers kopieren oder „Ausgeblendete Elemente“ einschalten. Du kannst die Datei auch einfach auf die Seite ziehen.</p>
+        </div>
+      </div>
+      <div id="importMeldung" aria-live="polite"></div>
+    </div>
     <div class="karte einstellungen">
       <div class="feld">
         <label for="kategorie" data-i18n="lblKategorie">Schadenskategorie</label>
@@ -84,6 +96,8 @@
             <option value="Rare" data-i18n="q_Rare">Selten</option>
             <option value="Epic" data-i18n="q_Epic">Episch</option>
           </select></label>
+        <label><input type="checkbox" id="empfInv"> <span data-i18n="lblEmpfInv">Empfehlung nur aus meinem Inventar</span></label>
+        <span class="klein inv-hinweis" id="empfInvHinweis"></span>
       </fieldset>
     </div>
 
@@ -412,8 +426,10 @@
 
 <footer class="fuss" data-i18n="fuss">Fan-Projekt, nicht offiziell. Daten: Core Keeper Wiki (Fandom), Bloxodes, wikiwiki.jp und die Spieldateien (Namen, Talente). Nach einem Patch lassen sich die Daten in data/items.js neu erzeugen.</footer>
 
+<div class="zieh-overlay" aria-hidden="true"><div data-i18n="impZiehen">Spielstand hier loslassen</div></div>
 <script src="data/items.js"></script>
 <script src="data/bilder.js"></script>
+<script src="data/spielstand.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
