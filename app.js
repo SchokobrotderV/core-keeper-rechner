@@ -782,7 +782,7 @@
 
   function statischeTexte() {
     document.documentElement.lang = sprache;
-    document.title = t("titel");
+    document.title = "SchokobrotderV's " + t("titel");
     alle("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     alle("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     alle("[data-i18n-label]").forEach(function (el) { el.setAttribute("label", t(el.getAttribute("data-i18n-label"))); });

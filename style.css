@@ -1,52 +1,62 @@
+/* Farben im Stil von „Schokobrot“ (Profilbild + Twitch-Banner):
+   Schokolade #3b2214 / #6b3a1f, Brotkruste #c8915f, Brot #f4e9d8, Krone #f2b630, Umhang #d8392f, Banner-Lila #7d3c98 */
 :root {
-  --bg: #f4f1ea;
-  --flaeche: #ffffff;
-  --flaeche2: #f8f6f1;
-  --text: #1f1d1a;
-  --leise: #6b665e;
-  --rand: #ddd6c8;
-  --akzent: #b5651d;
+  --bg: #f4e9d8;
+  --flaeche: #fffaf1;
+  --flaeche2: #f8efe1;
+  --text: #2b1a10;
+  --leise: #6e5543;
+  --rand: #e2d0b6;
+  --akzent: #8a4b24;
   --akzent-text: #ffffff;
+  --akzent2: #7d3c98;
+  --gold: #f2b630;
+  --kopf-bg: #3b2214;
+  --kopf-text: #f8ecd9;
+  --kopf-leise: #e0c9a8;
   --gut: #1e7b3a;
   --gut-bg: #e3f3e7;
   --schlecht: #b3261e;
   --schlecht-bg: #fbe5e3;
   --unbekannt: #8a6d00;
-  --selten-common: #6b665e;
+  --selten-common: #6b5d52;
   --selten-uncommon: #2e7d32;
   --selten-rare: #1565c0;
   --selten-epic: #7b1fa2;
-  --selten-legendary: #c77700;
-  --schatten: 0 1px 3px rgba(0,0,0,.08);
+  --selten-legendary: #a35f00;
+  --schatten: 0 1px 3px rgba(59,34,20,.10);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #17150f;
-    --flaeche: #221f18;
-    --flaeche2: #2a261e;
-    --text: #ece6da;
-    --leise: #a59d8f;
-    --rand: #3a352b;
-    --akzent: #e08a3c;
-    --akzent-text: #1a1206;
-    --gut: #6fd08c;
+    --bg: #1c120b;
+    --flaeche: #2a1b11;
+    --flaeche2: #33231a;
+    --text: #f3e6d2;
+    --leise: #c4ad94;
+    --rand: #4a3526;
+    --akzent: #f2b630;
+    --akzent-text: #2a1708;
+    --akzent2: #c08ad8;
+    --kopf-bg: #140c07;
+    --gut: #7fd99a;
     --gut-bg: #183222;
-    --schlecht: #ff8a80;
+    --schlecht: #ff8f85;
     --schlecht-bg: #3a1c1a;
-    --unbekannt: #e6c35c;
-    --selten-common: #b5ad9f;
-    --selten-uncommon: #81c784;
-    --selten-rare: #64b5f6;
-    --selten-epic: #ce93d8;
-    --selten-legendary: #ffb74d;
+    --unbekannt: #f0cd60;
+    --selten-common: #c9b8a6;
+    --selten-uncommon: #8fd18f;
+    --selten-rare: #79bdf7;
+    --selten-epic: #d6a2ef;
+    --selten-legendary: #ffb84d;
     --schatten: none;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #17150f; --flaeche: #221f18; --flaeche2: #2a261e; --text: #ece6da; --leise: #a59d8f;
-  --rand: #3a352b; --akzent: #e08a3c; --akzent-text: #1a1206; --gut: #6fd08c; --gut-bg: #183222;
-  --schlecht: #ff8a80; --schlecht-bg: #3a1c1a; --unbekannt: #e6c35c; --selten-common: #b5ad9f;
-  --selten-uncommon: #81c784; --selten-rare: #64b5f6; --selten-epic: #ce93d8; --selten-legendary: #ffb74d; --schatten: none;
+  --bg: #1c120b; --flaeche: #2a1b11; --flaeche2: #33231a; --text: #f3e6d2; --leise: #c4ad94;
+  --rand: #4a3526; --akzent: #f2b630; --akzent-text: #2a1708; --akzent2: #c08ad8; --kopf-bg: #140c07;
+  --gut: #7fd99a; --gut-bg: #183222; --schlecht: #ff8f85; --schlecht-bg: #3a1c1a; --unbekannt: #f0cd60;
+  --selten-common: #c9b8a6; --selten-uncommon: #8fd18f; --selten-rare: #79bdf7; --selten-epic: #d6a2ef;
+  --selten-legendary: #ffb84d; --schatten: none;
 }
 
 * { box-sizing: border-box; }
@@ -61,15 +71,35 @@ h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; margin-top: 1.4em; }
 code { background: var(--flaeche2); padding: 0 .3em; border-radius: 4px; }
 
-.kopf { background: var(--flaeche); border-bottom: 1px solid var(--rand); }
-.kopf-inner { max-width: 1200px; margin: 0 auto; padding: 18px 16px 8px; }
-.untertitel { margin: 0; color: var(--leise); }
+.kopf {
+  color: var(--kopf-text); border-bottom: 4px solid var(--gold);
+  background:
+    linear-gradient(90deg, rgba(40,22,12,.96) 0%, rgba(40,22,12,.90) 50%, rgba(40,22,12,.62) 100%),
+    url("assets/brand/banner.jpg") right center / cover no-repeat,
+    var(--kopf-bg);
+}
+.kopf-inner { max-width: 1200px; margin: 0 auto; padding: 16px 16px 8px; }
+.untertitel { margin: 0; color: var(--kopf-leise); }
 .tabs { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; }
 .tab {
-  border: 0; background: none; color: var(--leise); font: inherit; font-weight: 600;
+  border: 0; background: none; color: var(--kopf-leise); font: inherit; font-weight: 600;
   padding: 10px 14px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap;
 }
-.tab.aktiv { color: var(--text); border-bottom-color: var(--akzent); }
+.tab:hover { color: var(--kopf-text); }
+.tab.aktiv { color: #fff; border-bottom-color: var(--gold); }
+.marke { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,.4); flex: 0 0 auto; background: #7d3c98; }
+.marke h1 { margin: 0; color: #fff; }
+.marke-name { display: block; font-size: .95rem; font-weight: 700; color: var(--gold); letter-spacing: .02em; }
+.kopf .sprache { border-color: rgba(255,255,255,.25); }
+.kopf .sprach-knopf { background: rgba(255,255,255,.08); color: var(--kopf-text); }
+.kopf .sprach-knopf.aktiv { background: var(--gold); color: #2a1708; }
+@media (max-width: 480px) {
+  .avatar { width: 52px; height: 52px; }
+  .marke { gap: 10px; }
+  .marke h1 { font-size: 1.2rem; }
+  .marke-name { font-size: .82rem; }
+}
 
 main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 .tabseite { display: none; }
@@ -151,7 +181,7 @@ td.zahl, th.zahl { text-align: right; font-variant-numeric: tabular-nums; white-
 
 /* ---------- v2: Sprache, Charakter, Auswahlfenster, Icons ---------- */
 .kopf-zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.kopf-zeile h1 { margin: 0 0 .3em; }
+.kopf-zeile { margin-bottom: 8px; }
 .sprache { display: inline-flex; border: 1px solid var(--rand); border-radius: 8px; overflow: hidden; }
 .sprach-knopf { font: inherit; font-weight: 700; border: 0; background: var(--flaeche2); color: var(--leise); padding: 6px 12px; cursor: pointer; min-width: 44px; min-height: 36px; }
 .sprach-knopf.aktiv { background: var(--akzent); color: var(--akzent-text); }
@@ -241,4 +271,12 @@ body.modal-offen { overflow: hidden; }
   .picker-hinter { padding: 0; }
   .picker { border-radius: 0; max-height: 100vh; height: 100vh; }
   .picker-liste { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kopf {
+    background:
+      linear-gradient(90deg, rgba(40,22,12,.94) 0%, rgba(40,22,12,.88) 100%),
+      url("assets/brand/banner.jpg") 70% center / cover no-repeat,
+      var(--kopf-bg);
+  }
 }
