@@ -9,6 +9,8 @@ Oben rechts schaltest du die Sprache um (DE/EN). Der Browser merkt sich die Wahl
 - **Dein Charakter**: Hier hakst du deine Seelen an, trägst deine Fähigkeitsstufen ein und verteilst Talentpunkte. Außerdem wählst du bis zu 3 Gerichte und deinen Begleiter (mit Stufe und Talenten). Das alles zählt im DPS mit.
 - **Gegenüberstellung**: Beide Varianten Wert für Wert, mit dem Unterschied in Prozent. Der Schaden des Begleiters steht in einer eigenen Zeile.
 - **Alle Gegenstände**: Liste aller 91 Waffen und 421 Rüstungs- und Accessoire-Teile mit Bild, Suche und Filtern.
+- **Ziel**: Oben wählst du, ob die Empfehlung den meisten Schaden (je Kategorie) oder die höchste Bewegungsgeschwindigkeit sucht. Beim Tempo werden alle Boni addiert (Ausrüstung, Sets, Fähigkeit Laufen, Talente, Essen, Begleiter); eine Obergrenze ist nicht bekannt.
+- **Begleiter**: Eigener Platz in beiden Spalten. Die Auswahl zeigt bei jedem Begleiter die Boni für dich, seinen eigenen Schaden und DPS, die Stufe und alle Talente mit Werten; die Talente kreuzt du danach an. In „Alle Gegenstände“ stehen alle Begleiter in einer eigenen Tabelle.
 - **So wird gerechnet**: Erklärt die Formeln, die Annahmen und die Quellen.
 
 Deine Eingaben merkt sich der Browser (lokal auf diesem Rechner).
@@ -28,7 +30,7 @@ Test: `werkzeuge/test/test.html` mit dem erfundenen Beispiel `werkzeuge/test/bei
 - `data/spielstand.js`: Zuordnungstabellen für den Spielstand-Import (erzeugt von `werkzeuge/spielstand-ids.pl`)
 - `data/bilder.js` und `assets/icons/`: Bilder der Gegenstände. Sie stammen von den Dateiseiten des Core-Keeper-Wikis (Fandom) und gehören dem Spielentwickler (Pugstorm / Fireshine Games).
 - `werkzeuge/`: Skripte, die die Daten nach einem Spiel-Patch neu erzeugen
-- `screenshot.png`: Bildschirmfoto der Seite
+- `screenshot.png`: Bildschirmfoto der Seite (Schaden), `screenshot-tempo.png`: Ziel Bewegungsgeschwindigkeit
 
 ## Daten aktualisieren (nach einem Patch)
 1. „Git Bash“ öffnen (bringt Perl und curl mit) und in diesen Ordner wechseln.

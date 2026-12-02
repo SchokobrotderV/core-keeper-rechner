@@ -109,6 +109,25 @@
           var alleMarkiert = Array.prototype.every.call(karten, function (k) { return k.querySelector(".besitz-badge"); });
           pruefe("Auswahlfenster: nur im Besitz, alle markiert", karten.length >= 2 && alleMarkiert, karten.length);
           W.document.dispatchEvent(new W.KeyboardEvent("keydown", { key: "Escape" }));
+          // Begleiter-Anzeige
+          pruefe("Begleiter-Platz in „Deine Ausrüstung“", /Subterrier/.test(doc.getElementById("pick-pet").textContent) && /Schaden pro Angriff/.test(doc.getElementById("det-pet").textContent), doc.getElementById("det-pet").textContent.slice(0, 120));
+          pruefe("Begleiter-Platz in der Empfehlung mit Werten", /Talente/.test(doc.getElementById("empfSlots").textContent) && /Begleiter/.test(doc.getElementById("empfSlots").textContent));
+          doc.getElementById("pick-pet").click();
+          var pb2 = doc.getElementById("pickerBesitz"); pb2.checked = false; pb2.dispatchEvent(new W.Event("change"));
+          var petKarten = doc.querySelectorAll("#pickerListe .pet-karte");
+          pruefe("Begleiter-Auswahl: alle 19 Karten mit Talenten", petKarten.length === 19 && Array.prototype.every.call(petKarten, function (k) { return /Mögliche Talente/.test(k.textContent); }), petKarten.length);
+          var eulux = doc.querySelector('#pickerListe .pet-karte[data-k="PetBird"]');
+          pruefe("Eulux-Karte zeigt Boni und Talentwerte", eulux && /Gibt dir/.test(eulux.textContent) && /Bewegungsgeschwindigkeit/.test(eulux.textContent) && /Flugsprint: \+5/.test(eulux.textContent.replace(/ /g, " ")), eulux && eulux.textContent.slice(0, 200));
+          eulux.click();
+          pruefe("Begleiter gewählt", Z.ex.pet.k === "PetBird", Z.ex.pet);
+          var talBoxen = doc.querySelectorAll("#begleiterBox [data-pet-tal-k]");
+          pruefe("Talent-Liste zum Ankreuzen (8 Talente mit Beschreibung)", talBoxen.length === 8 && /Bewegungsgeschwindigkeit/.test(doc.getElementById("begleiterBox").textContent), talBoxen.length);
+          var ms = doc.querySelector('#begleiterBox [data-pet-tal-k="MovementSpeed"]'); ms.checked = true; ms.dispatchEvent(new W.Event("change", { bubbles: true }));
+          pruefe("Talent ankreuzen übernimmt es", Z.ex.pet.tal.indexOf("MovementSpeed") >= 0 && /Flugsprint/.test(doc.getElementById("det-pet").textContent), Z.ex.pet.tal);
+          pruefe("Gegenüberstellung zeigt Begleiter-Boni", /Gibt dir/.test(doc.getElementById("vergleichTabelle").textContent) && /unterstützend/.test(doc.getElementById("vergleichTabelle").textContent));
+          doc.querySelector('.tab[data-tab="liste"]').click();
+          pruefe("„Alle Gegenstände“ listet 19 Begleiter", doc.querySelectorAll("#petTabelle tbody tr").length === 19, doc.querySelectorAll("#petTabelle tbody tr").length);
+          doc.querySelector('.tab[data-tab="vergleich"]').click();
           // Englisch
           C.setzeSprache("en");
           pruefe("Zusammenfassung auf Englisch", /Save loaded/.test(doc.getElementById("importMeldung").textContent));
@@ -117,9 +136,38 @@
           C.entferneImport();
           pruefe("Spielstand entfernen stellt vorherigen Stand her", !Z.eigene.head && !C.importiert() && !doc.querySelector("#importMeldung .import-box"), Z.eigene);
           cb.checked = false; cb.dispatchEvent(new W.Event("change"));
-          // Für das Bildschirmfoto wieder laden (bleibt angezeigt)
-          if (/foto/.test(location.hash)) C.importiereText(text, "0.json");
-          fertig();
+          // Ziel Bewegungsgeschwindigkeit
+          var ziel = doc.getElementById("ziel"), stufenSel = doc.getElementById("empfStufen");
+          stufenSel.value = "max"; stufenSel.dispatchEvent(new W.Event("change"));
+          var lauf = doc.querySelector('[data-sit="dauerlauf"]'); lauf.checked = true; lauf.dispatchEvent(new W.Event("change"));
+          ziel.value = "tempo"; ziel.dispatchEvent(new W.Event("change"));
+          warte(function () { return rechnetFertig() && Z.empf && Z.empf.lo && !Z.empf.lo.weapon && Z.ziel === "tempo"; }, function () {
+            var E2 = Z.empf;
+            pruefe("Tempo: keine Waffe empfohlen, Rüstung mit Tempo", !E2.lo.weapon && !!E2.lo.legs && !!E2.lo.ring1, E2.lo);
+            pruefe("Tempo: Eulux mit Flugsprint empfohlen", E2.ex.pet && E2.ex.pet.k === "PetBird" && E2.ex.pet.tal.indexOf("MovementSpeed") >= 0, E2.ex.pet);
+            pruefe("Tempo: Lauf-Talent „Bruder, muss los“ voll", E2.ex.talente.Running && E2.ex.talente.Running[2] === 5, E2.ex.talente.Running);
+            var essenTempo = E2.ex.essen.some(function (g) { var w = C.gerichtWirkung(g); return w && w.eff.MovementSpeedIncrease > 0; });
+            pruefe("Tempo: Essen mit Bewegungsgeschwindigkeit", essenTempo, E2.ex.essen);
+            var banner = doc.getElementById("dpsBanner").textContent;
+            pruefe("Tempo: Vergleich zeigt Bewegungsgeschwindigkeit", /Bewegungsgeschwindigkeit/.test(banner) && /Obergrenze/.test(doc.getElementById("vergleichTabelle").textContent), banner.slice(0, 120));
+            pruefe("Tempo: Schadens-Situationen ausgeblendet", doc.body.classList.contains("ziel-tempo") && getComputedStyle(doc.querySelector('[data-sit="boss"]').parentNode).display === "none");
+            // nur aus meinem Inventar
+            C.importiereText(text, "beispiel-spielstand.json");
+            cb.checked = true; cb.dispatchEvent(new W.Event("change"));
+            warte(function () { return rechnetFertig() && Z.empf && Z.empf.lo._inv && Z.ziel === "tempo"; }, function () {
+              var lo3 = Z.empf.lo, fremd3 = [];
+              ["head", "chest", "legs", "necklace", "ring1", "ring2", "offhand", "bag", "lantern"].forEach(function (s) { if (lo3[s] && !R.besitz[lo3[s]]) fremd3.push(lo3[s]); });
+              pruefe("Tempo nur aus dem Inventar", !fremd3.length && (!Z.empf.ex.pet || R.besitz[Z.empf.ex.pet.k]), { lo: lo3, fremd: fremd3, pet: Z.empf.ex.pet });
+              cb.checked = false; cb.dispatchEvent(new W.Event("change"));
+              C.entferneImport();
+              lauf.checked = false; lauf.dispatchEvent(new W.Event("change"));
+              stufenSel.value = "eigene"; stufenSel.dispatchEvent(new W.Event("change"));
+              ziel.value = "schaden"; ziel.dispatchEvent(new W.Event("change"));
+              // Für das Bildschirmfoto wieder laden (bleibt angezeigt)
+              if (/foto/.test(location.hash)) C.importiereText(text, "0.json");
+              fertig();
+            });
+          });
         });
       });
     });

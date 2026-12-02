@@ -60,6 +60,7 @@
     schadenUnbek: ["Schaden unbekannt", "Damage unknown"], nichtAufwertbar: ["(nicht aufwertbar)", "(not upgradable)"], koeder: ["(Köder)", "(bait)"],
     waffeKat: ["Waffe – {0}", "Weapon – {0}"], manaX: ["Mana: {0}", "Mana: {0}"], setBonusListe: ["Set „{0}“: {1}", "Set “{0}”: {1}"], teileX: ["{0} Teile", "{0} pieces"],
     frei: ["– frei (kein Teil erhöht den DPS) –", "– empty (no piece raises DPS) –"],
+    freiTempo: ["– frei (kein Teil erhöht das Tempo) –", "– empty (no piece raises speed) –"],
     empfFuer: ["für {0}, {1}", "for {0}, {1}"],
     empfHinweisSummon: ["Beschwörung: Die Empfehlung maximiert einen Vergleichswert (DPS-Index), weil die Schlagfrequenz der Diener nicht in den Daten steht.", "Summoning: the recommendation maximizes a comparison value (DPS index) because minion attack rates are not in the data."],
     empfHinweis: ["Die Empfehlung berücksichtigt nur die oben angehakten Situationen. Tränke zählen nicht mit.", "The recommendation only considers the situations ticked above. Potions are not included."],
@@ -99,6 +100,7 @@
     // Essen
     gerichtX: ["Gericht {0}", "Dish {0}"], zutatA: ["Zutat 1", "Ingredient 1"], zutatB: ["Zutat 2", "Ingredient 2"], qualitaet: ["Qualität", "Quality"],
     keineDps: ["keine schadensrelevanten Effekte", "no damage-relevant effects"], goldMarke: ["★ golden", "★ golden"],
+    keineTempo: ["keine Tempo-Effekte", "no speed effects"],
     essenRegel: ["Gleiche Effekte aus mehreren Gerichten zählen nur einmal (der höchste Wert).", "The same effect from several dishes only counts once (highest value)."],
     qualMind: ["mind. Selten (goldene Zutat)", "at least Rare (golden ingredient)"],
     // Begleiter
@@ -179,6 +181,35 @@
     empfInvAn: ["Nur Waffen, Ausrüstung, Begleiter und Gerichte aus dem Spielstand – jeweils mit ihrer Stufe dort.", "Only weapons, equipment, pets and dishes from the save – each at its level there."],
     empfInvOhne: ["Wirkt erst, wenn ein Spielstand geladen ist.", "Only takes effect once a save is loaded."],
     keineWaffeInv: ["In deinem Inventar gibt es keine Waffe dieser Kategorie.", "There is no weapon of this category in your inventory."],
+    // Begleiter (Anzeige)
+    slot_pet: ["Begleiter", "Pet"], petFrei: ["– kein Begleiter bringt etwas –", "– no pet helps –"],
+    petFuerBegleiter: ["für den Begleiter", "for the pet"], petImDps: ["im Begleiter-DPS", "in pet DPS"], imTempo: ["im Tempo", "in speed"],
+    petTalGewaehlt: ["Talente ({0} / {1}):", "Talents ({0} / {1}):"], petTalMoeglich: ["Mögliche Talente:", "Possible talents:"],
+    petTalWahl: ["Talente ankreuzen: {0} von {1} (1 Talent je 2 Stufen).", "Tick talents: {0} of {1} (1 talent per 2 levels)."],
+    petTalImport: ["Die Talente stehen nicht lesbar im Spielstand – bitte die deines Begleiters hier ankreuzen.", "Talents aren't readable from the save – please tick your pet's talents here."],
+    petTalLink: ["Talente wählen ↓", "Pick talents ↓"],
+    petPickerHinweis: ["Werte gelten für die angezeigte Stufe ohne Talente; Begleiter-DPS mit der Annahme 1 Angriff alle 2 Sek. Die Talente wählst du danach unten bei „Begleiter“.", "Values are for the shown level without talents; pet DPS assumes 1 attack every 2 s. Pick the talents afterwards under “Pet” below."],
+    petUnterst: ["unterstützend – kein eigener Schaden", "supporting – no own damage"],
+    petListeTitel: ["Begleiter ({0})", "Pets ({0})"],
+    petListeHinweis: ["Schaden und DPS bei Stufe 10 ohne Talente (Annahme: 1 Angriff alle 2 Sek.). Werte der Talente: unterstützende Begleiter geben sie dir, angreifende bekommen sie selbst.", "Damage and DPS at level 10 without talents (assumption: 1 attack every 2 s). Talent values: supporting pets give them to you, attacking pets get them themselves."],
+    th_petSchaden: ["Ø Schaden/Angriff", "Avg. damage/attack"], th_petDps: ["DPS", "DPS"], grpBegleiter: ["Begleiter", "Pets"],
+    // Ziel Bewegungsgeschwindigkeit
+    lblZiel: ["Ziel", "Goal"], ziel_schaden: ["Schaden (Kategorie)", "Damage (category)"], ziel_tempo: ["Höchste Bewegungsgeschwindigkeit", "Highest movement speed"],
+    sit_dauerlauf: ["Du läufst schon eine Weile am Stück (Talent „Bruder, muss los“)", "You have been running for a while (talent “Gotta go fast!”)"],
+    sit_nachAusweichen: ["Kurz nach dem Ausweichen (Talent „Ausweichsprinter“)", "Shortly after a dodge (talent “On your toes”)"],
+    sit_nachAbbau: ["Kurz nach dem Abbauen einer Wand (Talent „Nimm, was du kriegen kannst“, Bergmann-Set)", "Shortly after mining a wall (talent “Pick and run!”, Miner set)"],
+    sortTempo: ["Nach Tempo-Gewinn", "By speed gain"],
+    empfFuerTempo: ["für Bewegungsgeschwindigkeit, {0}", "for movement speed, {0}"],
+    empfHinweisTempo: ["Alle Tempo-Boni werden addiert; bedingte zählen nur mit der angehakten Situation. Eine Obergrenze ist nicht bekannt. Keine Waffe erhöht das Tempo, deshalb bleibt der Platz frei.", "All speed bonuses are added; conditional ones only count with the ticked situation. No upper cap is known. No weapon raises speed, so the slot stays empty."],
+    tempoDeine: ["Bewegungsgeschwindigkeit – deine Ausrüstung", "Movement speed – your equipment"], tempoEmpf: ["Bewegungsgeschwindigkeit – empfohlen", "Movement speed – recommended"],
+    tempoMal: ["= {0} normales Tempo", "= {0} normal speed"],
+    tempoMehrEmpf: ["So viel schneller bist du mit der Empfehlung.", "This much faster with the recommendation."], tempoDeineStaerker: ["Deine Ausrüstung ist (unter diesen Annahmen) schneller.", "Your equipment is faster (under these assumptions)."],
+    tz_gesamt: ["Bewegungsgeschwindigkeit gesamt", "Total movement speed"], tz_mult: ["Tempo-Faktor (mind. 0,1×, Obergrenze unbekannt)", "Speed factor (min. 0.1×, cap unknown)"],
+    tz_ausr: ["davon Ausrüstung", "of which equipment"], tz_sets: ["davon Set-Boni", "of which set bonuses"], tz_skill: ["davon Fähigkeit Laufen (0,1 % je Stufe)", "of which Running skill (0.1 % per level)"],
+    tz_talente: ["davon Talente", "of which talents"], tz_essen: ["davon Essen", "of which food"], tz_pet: ["davon Begleiter", "of which pet"],
+    tz_teile: ["Teile mit Tempo", "Pieces with speed"], tempoBedingtAus: ["zählt nur mit der passenden Situation", "only counts with the matching situation"],
+    tempoSeelen: ["keine Seele verändert das Tempo", "no soul changes movement speed"],
+    tz_grenze: ["Obergrenze", "Cap"], tempoGrenze: ["unbekannt – weder in den Spieldaten noch im Wiki; Untergrenze 0,1× (Wiki „Movement speed“)", "unknown – neither in the game data nor the wiki; lower limit 0.1× (wiki “Movement speed”)"],
     locInfo: ["Deutsche Namen gefunden: {0} von {1}; ohne offiziellen deutschen Namen (englisch angezeigt): {2}.", "German names found: {0} of {1}; without an official German name (shown in English): {2}."]
   };
   function t(k) {
@@ -622,12 +653,46 @@
   // =====================================================================
   // Empfehlung
   // =====================================================================
-  function empfehleGear(kat, wunsch, sit, P, inv) {
+  // =====================================================================
+  // Bewegungsgeschwindigkeit: alle Boni addieren, Abzüge abziehen; Tempo = max(0,1; 1 + Summe/100) × normal (Wiki „Movement speed“).
+  // Eine Obergrenze ist nicht bekannt. Bedingte Boni zählen nur mit der passenden Situation.
+  // =====================================================================
+  var TEMPO_IDS = { MovementSpeedIncrease: 1, MovementSpeedDecrease: 1, GainMovementSpeedFromRunningConsistently: 1, MovementSpeedBoostAfterDodge: 1, MovementSpeedBoostAfterMining: 1 };
+  function tempoBedingt(id, sit) {
+    if (id === "GainMovementSpeedFromRunningConsistently") return !!sit.dauerlauf;
+    if (id === "MovementSpeedBoostAfterDodge") return !!sit.nachAusweichen;
+    if (id === "MovementSpeedBoostAfterMining") return !!sit.nachAbbau;
+    return id === "MovementSpeedIncrease" || id === "MovementSpeedDecrease";
+  }
+  function tempoAus(sum, sit) { var x = 0; Object.keys(TEMPO_IDS).forEach(function (id) { if (sum[id] && tempoBedingt(id, sit)) x += sum[id]; }); return x; }
+  function tempoSumme(G, P, sit) { return tempoAus(G.sum, sit) + tempoAus(P.sum, sit); }
+  function tempoTeile(G, ex, sit) {
+    var P = vorbereiten(ex);
+    var r = { gesamt: tempoSumme(G, P, sit) };
+    r.mult = Math.max(0.1, 1 + r.gesamt / 100);
+    r.sets = 0;
+    (G.sets || []).forEach(function (s) { if (s.v !== null && TEMPO_IDS[s.id] && tempoBedingt(s.id, sit)) r.sets += s.v; });
+    r.ausr = tempoAus(G.sum, sit) - r.sets;
+    var lauf = skillNachKey.Running;
+    r.skill = lauf && lauf.pl ? ((ex.skills && ex.skills.Running) || 0) * lauf.pl : 0;
+    r.essen = tempoAus(essenWirkung(ex.essen).sum, sit);
+    r.pet = 0;
+    var pet = ex.pet && petNachKey[ex.pet.k];
+    if (pet && pet.typ === "Buff") {
+      pet.st.forEach(function (x) { if (TEMPO_IDS[x[0]] && tempoBedingt(x[0], sit)) r.pet += x[1] || 0; });
+      petTalente(ex.pet).forEach(function (k) { var pt = D.begleiterTalente[k]; if (pt && TEMPO_IDS[pt.c] && tempoBedingt(pt.c, sit)) r.pet += pt.bv || 0; });
+    }
+    r.talente = tempoAus(P.sum, sit) - r.skill - r.essen - r.pet;
+    return r;
+  }
+
+  function empfehleGear(kat, wunsch, sit, P, inv, ziel) {
     // inv: nur Gegenstände aus dem geladenen Spielstand, jeweils mit ihrer Stufe im Besitz
     var B = inv && importiert ? importiert.besitz : null;
+    var tempo = ziel === "tempo", REL = tempo ? TEMPO_IDS : KAMPF_IDS;
     function stufeVon(it) { return B ? B[it.k].lv : wunsch; }
-    var waffen = alleWaffen.filter(function (w) { return w.c === kat && w.dmg && (w.cd || kat === "summon") && !w.hinweis && (!B || B[w.k]) && !(sit.ohneNachteile && hatNachteil(w, stufeVon(w))); });
-    if (!waffen.length) return null;
+    var waffen = tempo ? [] : alleWaffen.filter(function (w) { return w.c === kat && w.dmg && (w.cd || kat === "summon") && !w.hinweis && (!B || B[w.k]) && !(sit.ohneNachteile && hatNachteil(w, stufeVon(w))); });
+    if (!waffen.length && !tempo) return null;
     var kand = {};
     GEAR_SLOTS.forEach(function (s) {
       var art = s.art || s.id;
@@ -635,11 +700,12 @@
         if (it.s !== art) return false;
         if (B && !B[it.k]) return false;
         if (sit.ohneNachteile && hatNachteil(it, stufeVon(it))) return false;
-        var kampf = (it.st || []).some(function (x) { return KAMPF_IDS[x[0]]; });
+        var kampf = (it.st || []).some(function (x) { return REL[x[0]]; });
+        if (tempo) return kampf || (it.set || []).some(function (sk) { return D.sets[sk] && D.sets[sk].bonuses.some(function (b) { return REL[b.id]; }); });
         return kampf || (it.set && it.set.length);
       }).map(function (it) { return it.k; }));
     });
-    function dps(lo) { return kern(gearSumme(lo, wunsch), P, kat, wunsch, sit).dps || 0; }
+    function dps(lo) { return tempo ? tempoSumme(gearSumme(lo, wunsch), P, sit) : (kern(gearSumme(lo, wunsch), P, kat, wunsch, sit).dps || 0); }
     function verbessere(lo) {
       var best = dps(lo);
       for (var runde = 0; runde < 8; runde++) {
@@ -658,15 +724,16 @@
       }
       return best;
     }
-    function startLo(k) { var lo = { weapon: k }; if (B) lo._inv = true; return lo; }
-    var vor = waffen.map(function (w) { return { w: w, d: dps(startLo(w.k)) }; })
+    function startLo(k) { var lo = k ? { weapon: k } : {}; if (B) lo._inv = true; return lo; }
+    var vor = tempo ? [{ w: null }] : waffen.map(function (w) { return { w: w, d: dps(startLo(w.k)) }; })
       .sort(function (a, b) { return b.d - a.d; }).slice(0, 6);
-    var setStarts = Object.keys(D.sets).filter(function (sk) { return D.sets[sk].bonuses.some(function (b) { return KAMPF_IDS[b.id]; }); });
+    var setStarts = Object.keys(D.sets).filter(function (sk) { return D.sets[sk].bonuses.some(function (b) { return REL[b.id]; }); });
     var bestLo = null, bestD = -1;
     vor.forEach(function (v) {
-      var starts = [startLo(v.w.k)];
+      var wk = v.w ? v.w.k : null;
+      var starts = [startLo(wk)];
       setStarts.forEach(function (sk) {
-        var lo = startLo(v.w.k), ok = true;
+        var lo = startLo(wk), ok = true;
         D.sets[sk].pieces.forEach(function (pk) {
           var p = nachKey[pk]; if (!p || !p.s) return;
           if (B && !B[pk]) { ok = false; return; }
@@ -690,10 +757,11 @@
 
   function kopie(x) { return JSON.parse(JSON.stringify(x)); }
 
-  function optTalente(G, ex, kat, wunsch, sit) {
+  function optTalente(G, ex, kat, wunsch, sit, ziel) {
     ex = kopie(ex); ex.talente = ex.talente || {};
-    var skills = (D.faehigkeiten || []).filter(function (s) { return s.t.some(function (tl) { return RECHNET_TAL[tl.c]; }); });
-    function bewerte() { return kern(G, vorbereiten(ex), kat, wunsch, sit).dps || 0; }
+    var tempo = ziel === "tempo", REL = tempo ? TEMPO_IDS : RECHNET_TAL;
+    var skills = (D.faehigkeiten || []).filter(function (s) { return s.t.some(function (tl) { return REL[tl.c]; }); });
+    function bewerte() { return tempo ? tempoSumme(G, vorbereiten(ex), sit) : (kern(G, vorbereiten(ex), kat, wunsch, sit).dps || 0); }
     for (var runde = 0; runde < 3; runde++) {
       var besser = false;
       skills.forEach(function (s) {
@@ -734,13 +802,14 @@
     var ps = begleiterSchaden(ex.pet, P, sit);
     return d + (ps ? ps.dps : 0);
   }
-  function optEssen(G, ex, kat, wunsch, sit, qual, eigeneGerichte) {
+  function optEssen(G, ex, kat, wunsch, sit, qual, eigeneGerichte, ziel) {
     ex = kopie(ex);
+    var tempo = ziel === "tempo";
     var kand = (D.zutaten || []).filter(function (z) {
       if (/\(old\)/i.test(z.n)) return false;
-      return z.gold || z.cc.some(function (c) { return c[2] && ESSEN_REL[c[0]]; });
+      return z.gold || z.cc.some(function (c) { return c[2] && (tempo ? TEMPO_IDS[c[0]] : ESSEN_REL[c[0]]); });
     });
-    function bewerte() { return gesamtWert(G, ex, kat, wunsch, sit); }
+    function bewerte() { return tempo ? tempoSumme(G, vorbereiten(ex), sit) : gesamtWert(G, ex, kat, wunsch, sit); }
     ex.essen = [];
     var aktuell = bewerte();
     if (eigeneGerichte) { // nur Gerichte, die im Spielstand liegen (fertig gekocht, mit ihrer Qualität)
@@ -770,11 +839,12 @@
     return ex.essen;
   }
 
-  function optPet(G, ex, kat, wunsch, sit, besitz) {
+  function optPet(G, ex, kat, wunsch, sit, besitz, ziel) {
     ex = kopie(ex);
     function wert(pe) {
       ex.pet = pe;
       var P = vorbereiten(ex);
+      if (ziel === "tempo") return { d: tempoSumme(G, P, sit), p: 0 };
       var d = kern(G, P, kat, wunsch, sit).dps || 0;
       var ps = begleiterSchaden(pe, P, sit);
       var pd = ps ? ps.dps : 0;
@@ -808,12 +878,12 @@
     var inv = !!(opt.inv && importiert);
     var lo = null;
     for (var runde = 0; runde < 2; runde++) {
-      lo = empfehleGear(kat, wunsch, sit, vorbereiten(ex), inv);
+      lo = empfehleGear(kat, wunsch, sit, vorbereiten(ex), inv, opt.ziel);
       if (!lo) return null;
       var G = gearSumme(lo, wunsch);
-      ex.talente = optTalente(G, ex, kat, wunsch, sit);
-      ex.essen = optEssen(G, ex, kat, wunsch, sit, opt.qual, inv ? importiert.gerichte : null);
-      ex.pet = optPet(G, ex, kat, wunsch, sit, inv ? importiert.besitz : null);
+      ex.talente = optTalente(G, ex, kat, wunsch, sit, opt.ziel);
+      ex.essen = optEssen(G, ex, kat, wunsch, sit, opt.qual, inv ? importiert.gerichte : null, opt.ziel);
+      ex.pet = optPet(G, ex, kat, wunsch, sit, inv ? importiert.besitz : null, opt.ziel);
     }
     return { lo: lo, ex: ex };
   }
@@ -824,10 +894,11 @@
   function leereExtras() {
     return { seelen: {}, skills: {}, talente: {}, essen: [{ q: "Common" }, { q: "Common" }, { q: "Common" }], pet: { k: "", lv: 10, tal: [] } };
   }
-  var zustand = { kat: "melee", stufe: 20, sit: { satt: true }, eigene: {}, ex: leereExtras(), opt: { seelen: "alle", stufen: "eigene", qual: "Rare", nurInv: false }, nurLate: true, empf: null };
+  var zustand = { ziel: "schaden", kat: "melee", stufe: 20, sit: { satt: true }, eigene: {}, ex: leereExtras(), opt: { seelen: "alle", stufen: "eigene", qual: "Rare", nurInv: false }, nurLate: true, empf: null };
   try {
     var gesp = JSON.parse(localStorage.getItem("ck-rechner") || "null");
     if (gesp) {
+      zustand.ziel = gesp.ziel === "tempo" ? "tempo" : "schaden";
       zustand.kat = gesp.kat || zustand.kat;
       zustand.stufe = gesp.stufe !== undefined ? gesp.stufe : 20;
       zustand.sit = gesp.sit || {};
@@ -848,7 +919,7 @@
     try {
       // Solange ein Spielstand geladen ist, bleiben Ausrüstung und Charakter von vorher gespeichert: Inhalte des Spielstands landen nie im Browser-Speicher.
       var basis = vorImport || zustand;
-      localStorage.setItem("ck-rechner", JSON.stringify({ kat: zustand.kat, stufe: zustand.stufe, sit: zustand.sit, eigene: basis.eigene, ex: basis.ex, opt: zustand.opt, nurLate: zustand.nurLate }));
+      localStorage.setItem("ck-rechner", JSON.stringify({ ziel: zustand.ziel, kat: zustand.kat, stufe: zustand.stufe, sit: zustand.sit, eigene: basis.eigene, ex: basis.ex, opt: zustand.opt, nurLate: zustand.nurLate }));
     } catch (e) { }
   }
   function empfOptionen() {
@@ -856,7 +927,7 @@
     SEELEN.forEach(function (s) { seelen[s.k] = zustand.opt.seelen === "alle" ? true : !!zustand.ex.seelen[s.k]; });
     var skills = {};
     (D.faehigkeiten || []).forEach(function (s) { skills[s.k] = zustand.opt.stufen === "max" ? 100 : (zustand.ex.skills[s.k] || 0); });
-    return { seelen: seelen, skills: skills, qual: zustand.opt.qual, inv: zustand.opt.nurInv && importiert ? importiert.nr : 0 };
+    return { seelen: seelen, skills: skills, qual: zustand.opt.qual, inv: zustand.opt.nurInv && importiert ? importiert.nr : 0, ziel: zustand.ziel };
   }
 
   // =====================================================================
@@ -923,14 +994,23 @@
       box.appendChild(div);
       div.querySelector("button").addEventListener("click", function () { oeffnePicker(s); });
     });
+    var pdiv = document.createElement("div");
+    pdiv.className = "slot";
+    pdiv.innerHTML = '<div class="slot-name">' + t("slot_pet") + '</div><button type="button" class="pick-knopf" id="pick-pet"></button><div class="slot-details" id="det-pet"></div>';
+    box.appendChild(pdiv);
+    pdiv.querySelector("button").addEventListener("click", function () { oeffnePicker({ id: "pet" }); });
     zeigeEigeneSlots();
   }
   function zeigeEigeneSlots() {
     SLOTS.forEach(function (s) {
       var k = zustand.eigene[s.id];
       $("pick-" + s.id).innerHTML = pickKnopfHtml(k);
-      $("det-" + s.id).innerHTML = k ? detailsText(k, slotStufe(zustand.eigene, s.id, k, zustand.stufe)) + (zustand.eigene._lv && zustand.eigene._lv[s.id] ? ' <span class="besitz-badge">' + t("ausSpielstand") + "</span>" : "") : "";
+      $("det-" + s.id).innerHTML = !k ? "" : detailsText(k, slotStufe(zustand.eigene, s.id, k, zustand.stufe)) + (zustand.eigene._lv && zustand.eigene._lv[s.id] ? ' <span class="besitz-badge">' + t("ausSpielstand") + "</span>" : "");
     });
+    if ($("pick-pet")) {
+      $("pick-pet").innerHTML = petKnopfHtml(zustand.ex.pet, true);
+      $("det-pet").innerHTML = petNachKey[zustand.ex.pet.k] ? petBeschreibung(zustand.ex.pet, vorbereiten(zustand.ex), zustand.sit) + ' <a href="#begleiterBox" class="klein">' + t("petTalLink") + "</a>" : "";
+    }
   }
 
   // ---------- Auswahlfenster ----------
@@ -963,6 +1043,11 @@
     $("pickerListe").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest(".item-karte") : null;
       if (!b || !picker.slot) return;
+      if (picker.slot.id === "pet") {
+        setzePet(b.getAttribute("data-k") || "");
+        speichern(); schliessePicker(); baueBegleiter(); zeigeEigeneSlots(); aktualisiere(false);
+        return;
+      }
       var neuK = b.getAttribute("data-k") || null;
       zustand.eigene[picker.slot.id] = neuK;
       setzeBesitzStufe(zustand.eigene, picker.slot.id, neuK);
@@ -986,7 +1071,7 @@
   function zeigePickerListe() {
     var s = picker.slot; if (!s) return;
     var istWaffe = s.id === "weapon";
-    $("pickerTitel").textContent = t("pickTitel", slotName(s.id));
+    $("pickerTitel").textContent = t("pickTitel", s.id === "pet" ? t("slot_pet") : slotName(s.id));
     $("pickerZu").textContent = t("schliessen");
     $("pickerSuche").placeholder = t("suchen");
     var lb = alle("#pickerLate button");
@@ -995,15 +1080,19 @@
     $("pickerLate").title = t("lateRegel", nachKey.GalaxiteSword ? name(nachKey.GalaxiteSword) : "Galaxite");
     var kb = alle("#pickerKat button");
     $("pickerKat").style.display = istWaffe ? "" : "none";
+    var istPet = s.id === "pet";
+    $("pickerLate").style.display = istPet ? "none" : "";
+    $("pickerSort").style.display = istPet ? "none" : "";
     kb[0].textContent = t("katGewaehlt", t("kat_" + zustand.kat)); kb[1].textContent = t("katAlle");
     kb[0].classList.toggle("aktiv", !picker.katAlle); kb[1].classList.toggle("aktiv", picker.katAlle);
     var so = $("pickerSort").options;
-    so[0].textContent = t("sortStufe"); so[1].textContent = t("sortDps"); so[2].textContent = t("sortName");
+    so[0].textContent = t("sortStufe"); so[1].textContent = t(zustand.ziel === "tempo" ? "sortTempo" : "sortDps"); so[2].textContent = t("sortName");
     $("pickerSort").value = picker.sort;
     $("pickerBesitzLbl").hidden = !importiert;
     $("pickerBesitzLbl").querySelector("span").textContent = t("nurBesitz");
     $("pickerBesitz").checked = !!picker.nurBesitz;
     var nurBesitz = !!(importiert && picker.nurBesitz);
+    if (istPet) { zeigePetPicker(); return; }
 
     var art = s.art || s.id;
     var aktuellK = zustand.eigene[s.id] || null;
@@ -1023,12 +1112,14 @@
     var ex = aktuelleExtras();
     var P = vorbereiten(ex);
     var basisLo = kopie(zustand.eigene);
-    var basisDps = kern(gearSumme(basisLo, zustand.stufe), P, zustand.kat, zustand.stufe, zustand.sit).dps || 0;
+    var istTempo = zustand.ziel === "tempo";
+    function wertLo(lo) { return istTempo ? tempoSumme(gearSumme(lo, zustand.stufe), P, zustand.sit) : kern(gearSumme(lo, zustand.stufe), P, zustand.kat, zustand.stufe, zustand.sit).dps; }
+    var basisDps = wertLo(basisLo) || 0;
     var gewinn = {};
     liste.forEach(function (it) {
       var lo = kopie(zustand.eigene); lo[s.id] = it.k; if (it.k !== aktuellK) setzeBesitzStufe(lo, s.id, it.k);
-      var d = kern(gearSumme(lo, zustand.stufe), P, zustand.kat, zustand.stufe, zustand.sit).dps;
-      gewinn[it.k] = { d: d, rel: (basisDps > 0 && d !== null) ? (d - basisDps) / basisDps * 100 : null };
+      var d = wertLo(lo);
+      gewinn[it.k] = { d: d, rel: istTempo ? d - basisDps : (basisDps > 0 && d !== null) ? (d - basisDps) / basisDps * 100 : null };
     });
     liste.sort(function (a, b) {
       if (picker.sort === "dps") {
@@ -1045,8 +1136,8 @@
       if (picker.sort === "stufe" && it.l !== letzteStufe) { h += '<div class="picker-gruppe">' + t("gruppeStufe", it.l) + "</div>"; letzteStufe = it.l; }
       var gw = gewinn[it.k], badge = "";
       if (it.k === aktuellK) badge = '<span class="ik-dps klein">' + t("aktuell") + "</span>";
-      else if (gw.rel !== null && Math.abs(gw.rel) >= 0.05) badge = '<span class="ik-dps ' + (gw.rel > 0 ? "gut" : "schlecht") + '">' + (gw.rel > 0 ? "+" : "") + fmt(gw.rel, 1) + " %</span>";
-      else if (istWaffe && gw.d) badge = '<span class="ik-dps klein">' + t("dpsX", fmt(gw.d)) + "</span>";
+      else if (gw.rel !== null && Math.abs(gw.rel) >= 0.05) badge = '<span class="ik-dps ' + (gw.rel > 0 ? "gut" : "schlecht") + '">' + (gw.rel > 0 ? "+" : "") + fmt(gw.rel, 1) + (istTempo ? t("pkt") : " %") + "</span>";
+      else if (istWaffe && gw.d && !istTempo) badge = '<span class="ik-dps klein">' + t("dpsX", fmt(gw.d)) + "</span>";
       h += '<button type="button" class="item-karte' + (it.k === aktuellK ? " gewaehlt" : "") + '" data-k="' + esc(it.k) + '">' + icon(it.k) +
         '<span class="ik-text"><span class="ik-name selten-' + esc(it.r) + '">' + esc(name(it)) + "</span>" + besitzBadge(it.k) + '<span class="ik-info">' +
         t("gruppeStufe", it.l) + " · " + esc(seltenName(it.r)) + (it.c ? " · " + t("kat_" + it.c) : "") + (it.miss ? " · " + t("werteUnvollst") : "") + (it.ks ? " · " + t("keineKampf") : "") +
@@ -1145,8 +1236,9 @@
     return h;
   }
   function wirkungText(eff, nurRel) {
-    var ids = Object.keys(eff).filter(function (id) { return !nurRel || ESSEN_REL[id]; });
-    if (!ids.length) return t("keineDps");
+    var tempo = zustand.ziel === "tempo";
+    var ids = Object.keys(eff).filter(function (id) { return !nurRel || (tempo ? TEMPO_IDS[id] : ESSEN_REL[id]); });
+    if (!ids.length) return t(tempo && nurRel ? "keineTempo" : "keineDps");
     return ids.map(function (id) { return esc(statText(id, eff[id])); }).join(" · ");
   }
   function baueEssen() {
@@ -1180,45 +1272,40 @@
   }
 
   // ---------- Begleiter ----------
-  function baueBegleiter() {
-    var pe = zustand.ex.pet;
-    var pet = petNachKey[pe.k];
-    var h = '<label class="zeile-label">' + t("petWahl") + ' <select id="petWahl"><option value="">' + t("keine") + "</option>";
-    ["Buff", "Melee", "Range"].forEach(function (ty) {
-      h += '<optgroup label="' + esc(t("petTyp_" + ty)) + '">';
-      (D.begleiter || []).filter(function (p) { return p.typ === ty; }).sort(function (a, b) { return name(a).localeCompare(name(b), locale()); }).forEach(function (p) {
-        h += '<option value="' + esc(p.k) + '"' + (p.k === pe.k ? " selected" : "") + ">" + esc(name(p)) + "</option>";
-      });
-      h += "</optgroup>";
-    });
-    h += "</select></label>";
-    if (pet) {
-      h += '<div class="pet-kopf">' + icon(pet.k, "gross") + '<label class="zeile-label">' + t("petStufe") + ' <select id="petStufe">';
-      for (var lv = 1; lv <= 10; lv++) h += '<option value="' + lv + '"' + (lv === (pe.lv || 10) ? " selected" : "") + ">" + lv + "</option>";
-      h += "</select></label></div>";
-      var n = Math.floor((pe.lv || 10) / 2);
-      for (var i = 0; i < n; i++) {
-        h += '<label class="zeile-label">' + t("petTalent", i + 1) + ' <select data-pet-tal="' + i + '"><option value="">' + t("keine") + "</option>";
-        pet.tal.forEach(function (tk) {
-          var v = petTalentWert(tk, pet.typ), pt = D.begleiterTalente[tk];
-          h += '<option value="' + esc(tk) + '"' + ((pe.tal || [])[i] === tk ? " selected" : "") + ">" + esc(petTalentName(tk, pet.typ)) + (pt && v ? " (" + esc(statText(pt.c, v)) + ")" : "") + "</option>";
-        });
-        h += "</select></label>";
-      }
-      h += '<div class="klein" id="petInfo"></div>';
+  // Talente, die der Rechner berücksichtigt: bei unterstützenden Begleitern für deinen DPS bzw. dein Tempo,
+  // bei angreifenden für den Schaden des Begleiters selbst.
+  var PET_DPS_IDS = { PhysicalMeleeDamageIncrease: 1, PhysicalRangeDamageIncrease: 1, CritChance: 1, CriticalDamagePercentageIncrease: 1,
+    ChanceToDealTripleDamage: 1, IncreasedDamageAgainstBosses: 1, MeleeAttackSpeedIncrease: 1, RangeAttackSpeedIncrease: 1 };
+  function petTalentZaehlt(k, pet) {
+    var pt = D.begleiterTalente[k]; if (!pt || !pet) return "";
+    if (pet.typ === "Buff") {
+      if (pt.c === "MovementSpeedIncrease") return "tempo";
+      return (KAMPF_IDS[pt.c] || pt.c === "ChanceToDealTripleDamage") ? "dps" : "";
     }
-    $("begleiterBox").innerHTML = h;
-    zeigePetInfo();
+    return PET_DPS_IDS[pt.c] ? "petdps" : "";
   }
-  function petBeschreibung(pe, P, sit) {
+  function petTalentText(k, pet, mitMarke) {
+    var pt = D.begleiterTalente[k]; if (!pt) return esc(k);
+    var v = petTalentWert(k, pet.typ);
+    var h = "<b>" + esc(petTalentName(k, pet.typ)) + "</b>" + (v ? ": " + esc(statText(pt.c, v)) : "");
+    if (pet.typ !== "Buff" && v) h += ' <span class="klein">(' + t("petFuerBegleiter") + ")</span>";
+    if (mitMarke) {
+      var z = petTalentZaehlt(k, pet);
+      h += " " + (z === "dps" ? '<span class="gut klein-marke">' + t("imDps") + "</span>" : z === "petdps" ? '<span class="gut klein-marke">' + t("petImDps") + "</span>" :
+        z === "tempo" ? '<span class="gut klein-marke">' + t("imTempo") + "</span>" : '<span class="klein">' + t("nichtGerechnet") + "</span>");
+    }
+    return h;
+  }
+  function petMaxTalente(pe) { return Math.floor(((pe && pe.lv) || 10) / 2); }
+  // Alle Angaben zu einem Begleiter: Art, Stufe, Boni für dich bzw. eigene Werte, Schaden und DPS, Talente
+  function petBeschreibung(pe, P, sit, alleTalente) {
     var pet = pe && petNachKey[pe.k]; if (!pet) return "";
     var teile = [];
+    teile.push(esc(t("petTyp_" + pet.typ)) + " · " + t("stK", pe.lv || 10));
     var st = pet.st.filter(function (x) { return x[1] !== null && x[1] !== undefined; }).map(function (x) { return esc(statText(x[0], x[1])); });
-    var tal = petTalente(pe).map(function (k) { var v = petTalentWert(k, pet.typ); var pt = D.begleiterTalente[k]; return esc(petTalentName(k, pet.typ)) + (v ? " (" + esc(statText(pt.c, v)) + ")" : ""); });
-    if (pet.typ === "Buff") {
-      teile.push("<b>" + t("petBuffHinweis") + "</b> " + st.concat(tal).join(" · "));
-    } else {
-      teile.push("<b>" + t("petEigen") + "</b> " + st.concat(tal).join(" · "));
+    if (pet.typ === "Buff") teile.push("<b>" + t("petBuffHinweis") + "</b> " + (st.join(" · ") || "–"));
+    else {
+      teile.push("<b>" + t("petEigen") + "</b> " + (st.join(" · ") || "–"));
       var ps = begleiterSchaden(pe, P, sit);
       if (ps) {
         teile.push(t("petSchaden", fmt(ps.treffer), fmt(ps.grund), fmt(ps.schnitt)));
@@ -1226,21 +1313,105 @@
         teile.push(t("petDpsZeile", fmt(ps.dps), fmt(ps.aps, 2), ps.tempo ? t("petTempoPlus", fmt(ps.tempo)) : ""));
       }
     }
+    var gew = petTalente(pe);
+    teile.push("<b>" + t("petTalGewaehlt", gew.length, petMaxTalente(pe)) + "</b> " + (gew.length ? gew.map(function (k) { return petTalentText(k, pet); }).join(" · ") : t("keine")));
+    if (alleTalente) teile.push("<b>" + t("petTalMoeglich") + "</b> " + pet.tal.map(function (k) { return petTalentText(k, pet); }).join(" · "));
     return teile.join("<br>");
+  }
+  function petKnopfHtml(pe, mitBesitz) {
+    var pet = pe && petNachKey[pe.k];
+    if (!pet) return '<span class="icon leer"></span><span class="pk-text"><span class="pk-name klein">' + t("keine") + "</span></span>";
+    return icon(pet.k) + '<span class="pk-text"><span class="pk-name">' + esc(name(pet)) + "</span>" + (mitBesitz ? besitzBadge(pet.k) : "") +
+      '<span class="pk-info">' + t("stK", pe.lv || 10) + " · " + esc(t("petTyp_" + pet.typ)) + "</span></span>";
+  }
+  function baueBegleiter() {
+    var pe = zustand.ex.pet;
+    pe.tal = (pe.tal || []).filter(Boolean);
+    var pet = petNachKey[pe.k];
+    var h = '<button type="button" class="pick-knopf" id="petPickKachel">' + petKnopfHtml(pe, true) + "</button>";
+    if (pet) {
+      h += '<div class="pet-kopf"><label class="zeile-label">' + t("petStufe") + ' <select id="petStufe">';
+      for (var lv = 1; lv <= 10; lv++) h += '<option value="' + lv + '"' + (lv === (pe.lv || 10) ? " selected" : "") + ">" + lv + "</option>";
+      h += "</select></label></div>";
+      var n = petMaxTalente(pe), gew = pe.tal.slice(0, n);
+      h += '<div class="pet-talente"><div class="klein">' + t("petTalWahl", gew.length, n) + (importiert && importiert.pet && importiert.pet.k === pe.k && !gew.length ? " " + t("petTalImport") : "") + "</div>";
+      pet.tal.forEach(function (tk) {
+        var an = gew.indexOf(tk) >= 0;
+        h += '<label class="pet-tal"><input type="checkbox" data-pet-tal-k="' + esc(tk) + '"' + (an ? " checked" : "") + (!an && gew.length >= n ? " disabled" : "") + "> <span>" + petTalentText(tk, pet, true) + "</span></label>";
+      });
+      h += "</div>";
+      h += '<div class="klein pet-info" id="petInfo"></div>';
+    }
+    $("begleiterBox").innerHTML = h;
+    $("petPickKachel").addEventListener("click", function () { oeffnePicker({ id: "pet" }); });
+    zeigePetInfo();
   }
   function zeigePetInfo() {
     var el = $("petInfo"); if (!el) return;
     el.innerHTML = petBeschreibung(zustand.ex.pet, vorbereiten(zustand.ex), zustand.sit);
   }
+  function setzePet(k) {
+    var pe = zustand.ex.pet;
+    var lv = besitzt(k) ? importiert.besitz[k].lv : (pe.lv || 10);
+    zustand.ex.pet = { k: k || "", lv: lv, tal: [] };
+  }
   function begleiterEvents() {
     $("begleiterBox").addEventListener("change", function (e) {
       var el = e.target, pe = zustand.ex.pet;
-      if (el.id === "petWahl") { pe.k = el.value; pe.tal = []; if (!pe.lv) pe.lv = 10; baueBegleiter(); }
-      else if (el.id === "petStufe") { pe.lv = +el.value; baueBegleiter(); }
-      else if (el.hasAttribute("data-pet-tal")) { pe.tal = pe.tal || []; pe.tal[+el.getAttribute("data-pet-tal")] = el.value || null; zeigePetInfo(); }
-      else return;
-      speichern(); aktualisiere(false);
+      if (el.id === "petStufe") { pe.lv = +el.value; pe.tal = (pe.tal || []).filter(Boolean).slice(0, petMaxTalente(pe)); }
+      else if (el.hasAttribute("data-pet-tal-k")) {
+        var k = el.getAttribute("data-pet-tal-k");
+        pe.tal = (pe.tal || []).filter(function (x) { return x && x !== k; });
+        if (el.checked && pe.tal.length < petMaxTalente(pe)) pe.tal.push(k);
+      } else return;
+      speichern(); baueBegleiter(); zeigeEigeneSlots(); aktualisiere(false);
     });
+  }
+  // Auswahlfenster für Begleiter (Karten mit allen Werten und Talenten)
+  function zeigePetPicker() {
+    var q = $("pickerSuche").value.trim().toLowerCase();
+    var nurBesitz = !!(importiert && picker.nurBesitz);
+    var aktuell = zustand.ex.pet;
+    var G = gearSumme(zustand.eigene, zustand.stufe);
+    function wertMit(pe) {
+      var ex = kopie(zustand.ex); ex.pet = pe;
+      if (zustand.ziel === "tempo") return tempoTeile(G, ex, zustand.sit).gesamt;
+      return gesamtWert(G, ex, zustand.kat, zustand.stufe, zustand.sit);
+    }
+    var basis = wertMit(aktuell);
+    var liste = (D.begleiter || []).filter(function (p) {
+      if (p.k === aktuell.k) return true;
+      if (nurBesitz && !besitzt(p.k)) return false;
+      if (q) {
+        var txt = (p.n + " " + (p.de || "") + " " + p.st.map(function (x) { return statText(x[0], x[1]); }).join(" ") + " " + p.tal.map(function (k) { return petTalentName(k, p.typ); }).join(" ")).toLowerCase();
+        if (txt.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var P = vorbereiten(zustand.ex);
+    var h = '<button type="button" class="item-karte" data-k=""><span class="icon leer"></span><span class="ik-text"><span class="ik-name">' + t("keine") + "</span></span></button>";
+    ["Buff", "Melee", "Range"].forEach(function (ty) {
+      var gruppe = liste.filter(function (p) { return p.typ === ty; }).sort(function (a, b) { return name(a).localeCompare(name(b), locale()); });
+      if (!gruppe.length) return;
+      h += '<div class="picker-gruppe">' + esc(t("petTyp_" + ty)) + "</div>";
+      gruppe.forEach(function (p) {
+        var istAkt = p.k === aktuell.k;
+        var pe = istAkt ? aktuell : { k: p.k, lv: besitzt(p.k) ? importiert.besitz[p.k].lv : (aktuell.lv || 10), tal: [] };
+        var badge = "";
+        if (istAkt) badge = '<span class="ik-dps klein">' + t("aktuell") + "</span>";
+        else {
+          var w = wertMit(pe);
+          if (zustand.ziel === "tempo") { var d = w - basis; if (Math.abs(d) >= 0.05) badge = '<span class="ik-dps ' + (d > 0 ? "gut" : "schlecht") + '">' + (d > 0 ? "+" : "") + fmt(d, 1) + t("pkt") + "</span>"; }
+          else if (basis > 0) { var rel = (w - basis) / basis * 100; if (Math.abs(rel) >= 0.05) badge = '<span class="ik-dps ' + (rel > 0 ? "gut" : "schlecht") + '">' + (rel > 0 ? "+" : "") + fmt(rel, 1) + " %</span>"; }
+        }
+        h += '<button type="button" class="item-karte pet-karte' + (istAkt ? " gewaehlt" : "") + '" data-k="' + esc(p.k) + '">' + icon(p.k) +
+          '<span class="ik-text"><span class="ik-name">' + esc(name(p)) + "</span>" + besitzBadge(p.k) +
+          '<span class="ik-werte">' + petBeschreibung(pe, P, zustand.sit, true) + "</span></span>" + badge + "</button>";
+      });
+    });
+    if (!liste.length) h += '<p class="klein">' + t("keineTreffer") + "</p>";
+    h += '<p class="klein picker-fuss">' + t("petPickerHinweis") + "</p>";
+    $("pickerListe").innerHTML = h;
   }
 
   // ---------- Empfehlung anzeigen ----------
@@ -1271,8 +1442,8 @@
     var pet = pe && petNachKey[pe.k]; if (!pet) return t("keinPet");
     var tal = petTalente(pe).map(function (k) { return esc(petTalentName(k, pet.typ)); });
     var ps = begleiterSchaden(pe, P, sit);
-    return icon(pet.k, "klein-icon") + "<b>" + esc(name(pet)) + "</b> (" + t("stK", pe.lv || 10) + ")" + (tal.length ? ": " + tal.join(" · ") : "") +
-      (ps ? "<br><span class='klein'>" + t("petSchaden", fmt(ps.treffer), fmt(ps.grund), fmt(ps.schnitt)) + "<br>" + t("petDpsZeile", fmt(ps.dps), fmt(ps.aps, 2), ps.tempo ? t("petTempoPlus", fmt(ps.tempo)) : "") + "</span>" : "");
+    return icon(pet.k, "klein-icon") + "<b>" + esc(name(pet)) + "</b> (" + t("stK", pe.lv || 10) + ")" + besitzBadge(pet.k) + (tal.length ? ": " + tal.join(" · ") : "") +
+      "<br><span class='klein'>" + petBeschreibung(pe, P, sit) + "</span>";
   }
 
   function zeigeEmpf() {
@@ -1285,7 +1456,7 @@
       var div = document.createElement("div");
       div.className = "slot";
       div.innerHTML = '<div class="slot-name">' + slotName(s.id) + '</div><div class="slot-wert">' +
-        (it ? '<span class="pick-anzeige">' + pickKnopfHtml(k, true) + "</span>" : '<span class="klein">' + t("frei") + "</span>") + "</div>" +
+        (it ? '<span class="pick-anzeige">' + pickKnopfHtml(k, true) + "</span>" : '<span class="klein">' + t(zustand.ziel === "tempo" ? "freiTempo" : "frei") + "</span>") + "</div>" +
         (it ? '<div class="slot-details">' + detailsText(k, slotStufe(lo, s.id, k, zustand.stufe)) + "</div>" : "");
       box.appendChild(div);
     });
@@ -1298,8 +1469,15 @@
       h += '<div class="extra-zeile"><div class="slot-name">' + t("ex_seelen") + "</div><div>" + seelenZusammenfassung(E.ex.seelen) + "</div></div>";
       h += '<div class="extra-zeile"><div class="slot-name">' + t("ex_talente") + "</div><div>" + (tz.length ? tz.join("<br>") : '<span class="klein">' + t("keineTalente") + "</span>") + "</div></div>";
       h += '<div class="extra-zeile"><div class="slot-name">' + t("ex_essen") + "</div><div>" + (ez.length ? ez.join("<br>") : '<span class="klein">' + t("keinEssen") + "</span>") + "</div></div>";
-      h += '<div class="extra-zeile"><div class="slot-name">' + t("ex_pet") + "</div><div>" + petZusammenfassung(E.ex.pet, P, zustand.sit) + "</div></div>";
     }
+    // Begleiter als eigener Platz mit allen Werten
+    var pdiv = document.createElement("div");
+    pdiv.className = "slot";
+    var epe = E && E.ex ? E.ex.pet : null;
+    pdiv.innerHTML = '<div class="slot-name">' + t("slot_pet") + '</div><div class="slot-wert">' +
+      (epe && petNachKey[epe.k] ? '<span class="pick-anzeige">' + petKnopfHtml(epe, true) + "</span>" : '<span class="klein">' + t(E ? "petFrei" : "keinPet") + "</span>") + "</div>" +
+      (epe && petNachKey[epe.k] ? '<div class="slot-details">' + petBeschreibung(epe, vorbereiten(E.ex), zustand.sit) + "</div>" : "");
+    box.appendChild(pdiv);
     $("empfExtras").innerHTML = h;
   }
 
@@ -1315,6 +1493,7 @@
     return '<span class="' + (gut ? "gut" : "schlecht") + '">' + txt + "</span>";
   }
   function zeigeVergleich() {
+    if (zustand.ziel === "tempo") { zeigeTempoVergleich(); return; }
     var a = eigeneRechnung();
     var E = zustand.empf;
     var b = E ? berechne(E.lo, zustand.kat, zustand.stufe, zustand.sit, E.ex) : null;
@@ -1378,10 +1557,12 @@
     var ea = essenZusammenfassung(zustand.ex.essen), eb = E ? essenZusammenfassung(E.ex.essen) : [];
     rows += textZeile(t("z_essen"), ea.join("<br>") || "–", eb.join("<br>") || "–");
     var pa = petNachKey[zustand.ex.pet.k], pb = E && E.ex.pet ? petNachKey[E.ex.pet.k] : null;
-    rows += textZeile(t("z_pet"), pa ? esc(name(pa)) + " (" + t("stK", zustand.ex.pet.lv || 10) + ")" : "–", pb ? esc(name(pb)) + " (" + t("stK", E.ex.pet.lv || 10) + ")" : "–");
+    function petZelle(pe, ex) { var p = pe && petNachKey[pe.k]; if (!p) return "–"; return esc(name(p)) + " (" + t("stK", pe.lv || 10) + ")" + "<br>" + petBeschreibung(pe, vorbereiten(ex), zustand.sit).split("<br>").slice(1).join("<br>"); }
+    rows += textZeile(t("z_pet"), petZelle(zustand.ex.pet, zustand.ex), E ? petZelle(E.ex.pet, E.ex) : "–");
     var psa = a.pet, psb = b ? b.pet : null;
-    rows += zeile(t("z_petDmg"), psa ? fmt(psa.schnitt) : "–", psb ? fmt(psb.schnitt) : "–", psa ? psa.schnitt : null, psb ? psb.schnitt : null, true, "rel");
-    rows += zeile(t("z_petDps") + (istIndex ? " <span class='klein'>(" + t("z_petNichtIndex") + ")</span>" : ""), psa ? fmt(psa.dps) : "–", psb ? fmt(psb.dps) : "–", psa ? psa.dps : null, psb ? psb.dps : null, true, "rel");
+    function petOhne(p) { return p && p.typ === "Buff" ? "<span class=\"klein\">" + t("petUnterst") + "</span>" : "–"; }
+    rows += zeile(t("z_petDmg"), psa ? fmt(psa.schnitt) : petOhne(pa), psb ? fmt(psb.schnitt) : petOhne(pb), psa ? psa.schnitt : null, psb ? psb.schnitt : null, true, "rel");
+    rows += zeile(t("z_petDps") + (istIndex ? " <span class='klein'>(" + t("z_petNichtIndex") + ")</span>" : ""), psa ? fmt(psa.dps) : petOhne(pa), psb ? fmt(psb.dps) : petOhne(pb), psa ? psa.dps : null, psb ? psb.dps : null, true, "rel");
     function setListe(r) {
       return r && r.sets && r.sets.length ? r.sets.map(function (s) { var set = D.sets[s.sk]; return esc(set ? set.name : s.sk) + " (" + t("teileX", s.n) + "): " + esc(s.v === null ? s.id : statText(s.id, s.v)); }).join("<br>") : "–";
     }
@@ -1714,6 +1895,68 @@
     el.textContent = zustand.opt.nurInv ? (importiert ? t("empfInvAn") : t("empfInvOhne")) : "";
   }
 
+  // ---------- Gegenüberstellung: Bewegungsgeschwindigkeit ----------
+  function zeigeTempoVergleich() {
+    var E = zustand.empf;
+    var Ga = gearSumme(zustand.eigene, zustand.stufe), Gb = E ? gearSumme(E.lo, zustand.stufe) : null;
+    var a = tempoTeile(Ga, zustand.ex, zustand.sit), b = E ? tempoTeile(Gb, E.ex, zustand.sit) : null;
+    function pct(x) { return x === undefined || x === null ? "–" : (x > 0 ? "+" : "") + fmt(x, 1) + " %"; }
+    function mal(r) { return r ? fmt(r.mult, 3) + "×" : "–"; }
+    var banner = '<div class="dps-box"><div class="titel">' + t("tempoDeine") + '</div><div class="wert">' + pct(a.gesamt) + '</div><div class="klein">' + t("tempoMal", mal(a)) + "</div></div>";
+    banner += '<div class="dps-box"><div class="titel">' + t("tempoEmpf") + '</div><div class="wert">' + (b ? pct(b.gesamt) : "–") + '</div><div class="klein">' + (b ? t("tempoMal", mal(b)) : "") + "</div></div>";
+    if (b) {
+      var d = b.gesamt - a.gesamt, cls = d > 0.05 ? "gut" : d < -0.05 ? "schlecht" : "";
+      banner += '<div class="dps-box diff ' + cls + '"><div class="titel">' + t("unterschied") + '</div><div class="wert">' + (d > 0 ? "+" : "") + fmt(d, 1) + t("pkt") + '</div><div class="klein">' +
+        (d > 0.05 ? t("tempoMehrEmpf") : d < -0.05 ? t("tempoDeineStaerker") : t("gleich")) + "</div></div>";
+    }
+    $("dpsBanner").innerHTML = banner;
+    var pk = t("pkt");
+    function zeile(nm, va, vb, einheit) {
+      return "<tr><td>" + nm + '</td><td class="zahl">' + (einheit === "x" ? mal(va) : pct(va)) + '</td><td class="zahl">' + (vb === null ? "–" : einheit === "x" ? mal(vb) : pct(vb)) + '</td><td class="zahl">' +
+        (vb === null ? "" : diffHtml(einheit === "x" ? va.mult : va, einheit === "x" ? vb.mult : vb, true, einheit === "x" ? "" : pk, einheit === "x" ? 3 : 1)) + "</td></tr>";
+    }
+    function textZeile(nm, fa, fb) { return "<tr><td>" + nm + '</td><td class="klein">' + fa + '</td><td class="klein">' + fb + "</td><td></td></tr>"; }
+    function teil(k) { return b ? b[k] : null; }
+    var rows = "<thead><tr><th>" + t("th_wert") + '</th><th class="zahl">' + t("th_deine") + '</th><th class="zahl">' + t("th_empf") + '</th><th class="zahl">' + t("th_diff") + "</th></tr></thead><tbody>";
+    rows += zeile("<b>" + t("tz_gesamt") + "</b>", a.gesamt, teil("gesamt"));
+    rows += zeile(t("tz_mult"), a, b, "x");
+    rows += zeile(t("tz_ausr"), a.ausr, teil("ausr"));
+    rows += zeile(t("tz_sets"), a.sets, teil("sets"));
+    rows += zeile(t("tz_skill"), a.skill, teil("skill"));
+    rows += zeile(t("tz_talente"), a.talente, teil("talente"));
+    rows += zeile(t("tz_essen"), a.essen, teil("essen"));
+    rows += zeile(t("tz_pet"), a.pet, teil("pet"));
+    function teileListe(lo) {
+      var z = [];
+      SLOTS.forEach(function (s) {
+        var k = lo && lo[s.id]; if (!k || !nachKey[k]) return;
+        var it = nachKey[k], lv = slotStufe(lo, s.id, k, zustand.stufe), v = 0;
+        (it.st || []).forEach(function (x) { if (TEMPO_IDS[x[0]] && tempoBedingt(x[0], zustand.sit)) v += wertBei(x[1], lv) || 0; });
+        if (v) z.push(esc(name(it)) + " " + pct(v) + besitzBadge(k));
+      });
+      return z.join("<br>") || "–";
+    }
+    rows += textZeile(t("tz_teile"), teileListe(zustand.eigene), E ? teileListe(E.lo) : "–");
+    function setListe(G) {
+      var z = (G.sets || []).filter(function (s) { return TEMPO_IDS[s.id]; }).map(function (s) {
+        var set = D.sets[s.sk]; return esc(set ? set.name : s.sk) + " (" + t("teileX", s.n) + "): " + esc(statText(s.id, s.v)) + (tempoBedingt(s.id, zustand.sit) ? "" : " <i>(" + t("tempoBedingtAus") + ")</i>");
+      });
+      return z.join("<br>") || "–";
+    }
+    rows += textZeile(t("z_sets"), setListe(Ga), Gb ? setListe(Gb) : "–");
+    var opt = empfOptionen();
+    var ta = talentZusammenfassung(zustand.ex.talente, zustand.ex.skills, false), tb = E ? talentZusammenfassung(E.ex.talente, opt.skills, false) : [];
+    rows += textZeile(t("z_talente"), ta.join("<br>") || "–", tb.join("<br>") || "–");
+    var ea = essenZusammenfassung(zustand.ex.essen), eb = E ? essenZusammenfassung(E.ex.essen) : [];
+    rows += textZeile(t("z_essen"), ea.join("<br>") || "–", eb.join("<br>") || "–");
+    function petZelle(pe, ex) { var p = pe && petNachKey[pe.k]; if (!p) return "–"; return esc(name(p)) + " (" + t("stK", pe.lv || 10) + ")<br>" + petBeschreibung(pe, vorbereiten(ex), zustand.sit).split("<br>").slice(1).join("<br>"); }
+    rows += textZeile(t("z_pet"), petZelle(zustand.ex.pet, zustand.ex), E ? petZelle(E.ex.pet, E.ex) : "–");
+    rows += textZeile(t("z_seelenListe"), t("tempoSeelen"), t("tempoSeelen"));
+    rows += textZeile(t("tz_grenze"), t("tempoGrenze"), "");
+    rows += "</tbody>";
+    $("vergleichTabelle").innerHTML = rows;
+  }
+
   // ---------- Aktualisieren ----------
   var empfCache = {};
   var rechnetGerade = false, nochmal = false;
@@ -1722,8 +1965,9 @@
     return [zustand.kat, zustand.stufe, JSON.stringify(zustand.sit), JSON.stringify(o)].join("|");
   }
   function zeigeAlles() {
-    $("empfKat").textContent = t("empfFuer", t("kat_" + zustand.kat), zustand.stufe ? t("stufeX", zustand.stufe) : t("grundstufe"));
-    $("empfHinweis").textContent = zustand.kat === "summon" ? t("empfHinweisSummon") : t("empfHinweis");
+    document.body.classList.toggle("ziel-tempo", zustand.ziel === "tempo");
+    $("empfKat").textContent = zustand.ziel === "tempo" ? t("empfFuerTempo", zustand.stufe ? t("stufeX", zustand.stufe) : t("grundstufe")) : t("empfFuer", t("kat_" + zustand.kat), zustand.stufe ? t("stufeX", zustand.stufe) : t("grundstufe"));
+    $("empfHinweis").textContent = zustand.ziel === "tempo" ? t("empfHinweisTempo") : zustand.kat === "summon" ? t("empfHinweisSummon") : t("empfHinweis");
     zeigeEmpf();
     zeigeEigeneSlots();
     zeigePetInfo();
@@ -1819,6 +2063,33 @@
     });
     h += "</tbody>";
     $("listeTabelle").innerHTML = h;
+    if (typ === "p:all") { $("listeTabelle").innerHTML = ""; $("listeAnzahl").textContent = ""; }
+    // Begleiter: eigene Tabelle (sie haben keine Seltenheit und keine Aufwertungsstufe wie Gegenstände)
+    var pets = (typ === "" || typ === "p:all") && !selten ? (D.begleiter || []).filter(function (p) {
+      if (!q) return true;
+      var txt = (p.n + " " + (p.de || "") + " " + t("petTyp_" + p.typ) + " " + p.st.map(function (x) { return statText(x[0], x[1]); }).join(" ") + " " +
+        p.tal.map(function (k) { var pt = D.begleiterTalente[k]; return petTalentName(k, p.typ) + " " + (pt ? statText(pt.c, petTalentWert(k, p.typ) || 0) : ""); }).join(" ")).toLowerCase();
+      return txt.indexOf(q) >= 0;
+    }).sort(function (a, b) { return ["Buff", "Melee", "Range"].indexOf(a.typ) - ["Buff", "Melee", "Range"].indexOf(b.typ) || name(a).localeCompare(name(b), locale()); }) : [];
+    $("petListeTitel").textContent = pets.length ? t("petListeTitel", pets.length) : "";
+    $("petListeHinweis").textContent = pets.length ? t("petListeHinweis") : "";
+    var ph = "";
+    if (pets.length) {
+      var P0 = vorbereiten({});
+      ph = "<thead><tr><th>" + t("th_name") + "</th><th>" + t("th_art") + '</th><th class="zahl">' + t("th_petSchaden") + '</th><th class="zahl">' + t("th_petDps") + "</th><th>" + t("th_werte") + "</th></tr></thead><tbody>";
+      pets.forEach(function (p) {
+        var ps = begleiterSchaden({ k: p.k, lv: 10, tal: [] }, P0, {});
+        var st = p.st.filter(function (x) { return x[1] !== null && x[1] !== undefined; }).map(function (x) { return esc(statText(x[0], x[1])); });
+        var werte = [(p.typ === "Buff" ? "<b>" + t("petBuffHinweis") + "</b> " : "<b>" + t("petEigen") + "</b> ") + (st.join(" · ") || "–")];
+        werte.push("<b>" + t("petTalMoeglich") + "</b><br>" + p.tal.map(function (k) { return petTalentText(k, p, true); }).join("<br>"));
+        var zweitname = (sprache === "de" && p.de && p.de !== p.n) ? '<br><span class="klein">' + esc(p.n) + "</span>" : "";
+        ph += '<tr><td class="name"><span class="name-zelle">' + icon(p.k) + "<span>" + esc(name(p)) + besitzBadge(p.k) + zweitname + "</span></span></td><td>" + esc(t("petTyp_" + p.typ)) +
+          '</td><td class="zahl">' + (ps ? fmt(ps.schnitt) : '<span class="klein">–</span>') + '</td><td class="zahl">' + (ps ? fmt(ps.dps) : '<span class="klein">–</span>') +
+          '</td><td class="werte">' + werte.join("<br>") + "</td></tr>";
+      });
+      ph += "</tbody>";
+    }
+    $("petTabelle").innerHTML = ph;
     alle("#listeTabelle th[data-sort]").forEach(function (th) {
       th.addEventListener("click", function () {
         var f = th.getAttribute("data-sort");
@@ -1886,6 +2157,8 @@
         if (b.getAttribute("data-tab") === "liste") baueListe();
       });
     });
+    $("ziel").value = zustand.ziel;
+    $("ziel").addEventListener("change", function () { zustand.ziel = this.value; speichern(); if ($("picker").hidden === false) zeigePickerListe(); aktualisiere(true); });
     $("kategorie").value = zustand.kat;
     $("stufe").value = String(zustand.stufe);
     $("kategorie").addEventListener("change", function () { zustand.kat = this.value; speichern(); aktualisiere(true); });
@@ -1901,9 +2174,12 @@
     $("empfQual").addEventListener("change", function () { zustand.opt.qual = this.value; speichern(); aktualisiere(true); });
     $("uebernehmen").addEventListener("click", function () {
       var E = zustand.empf; if (!E) return;
+      var altWaffe = zustand.eigene.weapon, altWaffeLv = zustand.eigene._lv ? zustand.eigene._lv.weapon : undefined;
       SLOTS.forEach(function (s) { zustand.eigene[s.id] = E.lo[s.id] || null; });
+      if (zustand.ziel === "tempo" && !E.lo.weapon) zustand.eigene.weapon = altWaffe || null; // Tempo-Empfehlung hat keine Waffe: deine bleibt
       delete zustand.eigene._lv;
       SLOTS.forEach(function (s) { if (E.lo[s.id]) setzeBesitzStufe(zustand.eigene, s.id, E.lo[s.id]); });
+      if (zustand.ziel === "tempo" && !E.lo.weapon && altWaffe && altWaffeLv) { zustand.eigene._lv = zustand.eigene._lv || {}; zustand.eigene._lv.weapon = altWaffeLv; }
       var ex = kopie(E.ex);
       zustand.ex.seelen = ex.seelen;
       zustand.ex.talente = ex.talente;

@@ -309,3 +309,17 @@ code.pfad { word-break: break-all; font-size: .78rem; }
 .zieh-overlay { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(59,34,20,.55); align-items: center; justify-content: center; pointer-events: none; }
 .zieh-overlay div { background: var(--flaeche); color: var(--text); border: 3px dashed var(--gold); border-radius: 14px; padding: 28px 36px; font-size: 1.2rem; font-weight: 700; }
 body.ziehen .zieh-overlay { display: flex; }
+
+/* ---------- Begleiter-Anzeige und Ziel Tempo ---------- */
+body.ziel-tempo .nur-schaden { display: none !important; }
+body:not(.ziel-tempo) .nur-tempo { display: none !important; }
+.pet-talente { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 8px; }
+.pet-tal { display: flex; gap: 6px; align-items: flex-start; font-size: .85rem; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 6px; padding: 4px 8px; }
+.pet-tal input { margin-top: 3px; }
+.pet-tal input:disabled + span { opacity: .55; }
+.klein-marke { font-size: .75rem; }
+.pet-info { margin-top: 6px; }
+.pet-karte { align-items: flex-start; }
+.pet-karte .ik-werte { font-size: .76rem; line-height: 1.4; margin-top: 2px; }
+.picker-fuss { grid-column: 1 / -1; margin: 6px 0 0; }
+#petPickKachel { margin-bottom: 6px; }

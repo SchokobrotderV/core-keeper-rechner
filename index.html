@@ -48,6 +48,13 @@
     </div>
     <div class="karte einstellungen">
       <div class="feld">
+        <label for="ziel" data-i18n="lblZiel">Ziel</label>
+        <select id="ziel">
+          <option value="schaden" data-i18n="ziel_schaden">Schaden (Kategorie)</option>
+          <option value="tempo" data-i18n="ziel_tempo">Höchste Bewegungsgeschwindigkeit</option>
+        </select>
+      </div>
+      <div class="feld nur-schaden">
         <label for="kategorie" data-i18n="lblKategorie">Schadenskategorie</label>
         <select id="kategorie">
           <option value="melee" data-i18n="kat_melee">Nahkampf</option>
@@ -67,15 +74,18 @@
       </div>
       <fieldset class="feld situationen">
         <legend data-i18n="sitLegend">Situation (zählt nur, wenn angehakt)</legend>
-        <label><input type="checkbox" data-sit="boss"> <span data-i18n="sit_boss">Gegner ist ein Boss</span></label>
-        <label><input type="checkbox" data-sit="vollesLeben"> <span data-i18n="sit_vollesLeben">Du hast volle Gesundheit</span></label>
-        <label><input type="checkbox" data-sit="nichtGetroffen"> <span data-i18n="sit_nichtGetroffen">Seit 5 Sek. nicht getroffen</span></label>
-        <label><input type="checkbox" data-sit="zielBrennt"> <span data-i18n="sit_zielBrennt">Gegner brennt</span></label>
-        <label><input type="checkbox" data-sit="stillstehen"> <span data-i18n="sit_stillstehen">Du stehst still (Fernkampf-Boni)</span></label>
-        <label><input type="checkbox" data-sit="selbstBrennt"> <span data-i18n="sit_selbstBrennt">Du brennst selbst</span></label>
-        <label><input type="checkbox" data-sit="satt"> <span data-i18n="sit_satt">Du bist wohlgenährt (Hunger-Leiste voll genug)</span></label>
-        <label><input type="checkbox" data-sit="dauerkampf"> <span data-i18n="sit_dauerkampf">Dauerkampf (Stapel-Talente voll aufgeladen)</span></label>
-        <label><input type="checkbox" data-sit="tornado"> <span data-i18n="sit_tornado">Ziel bleibt im Tornado (Omoroth-Seele)</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="boss"> <span data-i18n="sit_boss">Gegner ist ein Boss</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="vollesLeben"> <span data-i18n="sit_vollesLeben">Du hast volle Gesundheit</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="nichtGetroffen"> <span data-i18n="sit_nichtGetroffen">Seit 5 Sek. nicht getroffen</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="zielBrennt"> <span data-i18n="sit_zielBrennt">Gegner brennt</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="stillstehen"> <span data-i18n="sit_stillstehen">Du stehst still (Fernkampf-Boni)</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="selbstBrennt"> <span data-i18n="sit_selbstBrennt">Du brennst selbst</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="satt"> <span data-i18n="sit_satt">Du bist wohlgenährt (Hunger-Leiste voll genug)</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="dauerkampf"> <span data-i18n="sit_dauerkampf">Dauerkampf (Stapel-Talente voll aufgeladen)</span></label>
+        <label class="nur-schaden"><input type="checkbox" data-sit="tornado"> <span data-i18n="sit_tornado">Ziel bleibt im Tornado (Omoroth-Seele)</span></label>
+        <label class="nur-tempo"><input type="checkbox" data-sit="dauerlauf"> <span data-i18n="sit_dauerlauf">Du läufst schon eine Weile am Stück (Talent „Bruder, muss los“)</span></label>
+        <label class="nur-tempo"><input type="checkbox" data-sit="nachAusweichen"> <span data-i18n="sit_nachAusweichen">Kurz nach dem Ausweichen (Talent „Ausweichsprinter“)</span></label>
+        <label class="nur-tempo"><input type="checkbox" data-sit="nachAbbau"> <span data-i18n="sit_nachAbbau">Kurz nach dem Abbauen einer Wand (Talent „Nimm, was du kriegen kannst“, Bergmann-Set)</span></label>
         <label><input type="checkbox" data-sit="ohneNachteile"> <span data-i18n="sit_ohneNachteile">Keine Teile mit Nachteilen empfehlen (z. B. mehr erlittener Schaden, weniger Gesundheit)</span></label>
       </fieldset>
       <fieldset class="feld situationen">
@@ -192,6 +202,7 @@
             <option value="s:bag" data-i18n="slot_bag">Tasche/Beutel</option>
             <option value="s:lantern" data-i18n="slot_lantern">Laterne</option>
           </optgroup>
+          <option value="p:all" data-i18n="grpBegleiter">Begleiter</option>
         </select>
       </div>
       <div class="feld">
@@ -214,6 +225,11 @@
       <p class="klein" id="listeAnzahl"></p>
       <div class="tabelle-wrap">
         <table class="liste-tabelle" id="listeTabelle"></table>
+      </div>
+      <h3 id="petListeTitel"></h3>
+      <p class="klein" id="petListeHinweis"></p>
+      <div class="tabelle-wrap">
+        <table class="liste-tabelle" id="petTabelle"></table>
       </div>
     </div>
   </section>
@@ -313,6 +329,17 @@
 
       <h3>12. Wie die Empfehlung gefunden wird</h3>
       <p>Zuerst die Ausrüstung (für jede gute Waffe: Start mit jedem passenden Set, dann einzelne Teile tauschen, bis nichts mehr hilft), dann die Talente, dann das Essen, dann der Begleiter – und das Ganze zweimal, damit sich alles aufeinander abstimmt. Das ist nicht garantiert das absolute Optimum, liegt in der Praxis aber sehr nah dran.</p>
+
+      <h3>13. Ziel „Höchste Bewegungsgeschwindigkeit“</h3>
+      <ul>
+        <li>Alle Boni auf die Bewegungsgeschwindigkeit werden <b>addiert</b> (Ausrüstung, Set-Boni, Fähigkeit Laufen mit 0,1 % je Stufe, Talente, Essen, unterstützender Begleiter); Abzüge (z. B. Larven-Rüstung) werden abgezogen. Das Ergebnis ändert das normale Tempo um diesen Prozentsatz: <span class="formel">Tempo = max(0,1; 1 + Summe ÷ 100) × normal</span> (Wiki-Seite „Movement speed“, Spieldaten 1.3.0.6).</li>
+        <li><b>Obergrenze: unbekannt.</b> Das Wiki nennt nur die Untergrenze (10 % des normalen Tempos). Eine Obergrenze steht weder in den Daten noch im Wiki; der Rechner rechnet deshalb ohne.</li>
+        <li>Bedingte Boni zählen nur, wenn die passende Situation angehakt ist: „Bruder, muss los“ (Laufen, nach kurzem Dauerlauf), „Ausweichsprinter“ (Laufen, kurz nach dem Ausweichen), „Nimm, was du kriegen kannst“ (Bergbau) und der Set-Bonus des Bergmann-Sets (kurz nach dem Abbauen). Annahme: Sie addieren sich wie alle anderen Boni.</li>
+        <li>Essen: Die Tempo-Effekte von Bompaprika, Glitzerndem Tiefenjäger und Geist-Schleier halten nur 60–120 Sekunden; der Rechner zählt sie trotzdem wie Dauer-Boni. Gleiche Effekte aus mehreren Gerichten zählen nur einmal (höchster Wert).</li>
+        <li>Begleiter: Nur <b>unterstützende</b> Begleiter geben dir Tempo (Eulux +7,6 % und das Talent „Flugsprint“). Das Talent „Zoomies“ angreifender Begleiter macht nur den Begleiter schneller und zählt nicht.</li>
+        <li>Seelen: Keine Seele verändert das Tempo. Schleim, rutschiger Boden und Reittiere/Boote werden nicht gerechnet.</li>
+        <li>Die Empfehlung sucht wie beim Schaden: Ausrüstung (mit Sets), dann Talente, Essen und Begleiter. Eine Waffe wird nicht empfohlen, weil keine Waffe das Tempo erhöht. „Empfehlung nur aus meinem Inventar“ gilt auch hier.</li>
+      </ul>
 
       <h3>Namen</h3>
       <p>Die deutschen Namen von Gegenständen, Zutaten, Seelen, Talenten und Begleitern sowie die deutschen Effekt-Texte stammen aus der offiziellen Übersetzung in den Spieldateien (Version 1.3.1.0). <span class="locInfo"></span> Set-Namen gibt es dort nicht; sie bleiben englisch.</p>
@@ -414,6 +441,17 @@
 
       <h3>12. How the recommendation is found</h3>
       <p>First the equipment (for each good weapon: start with every fitting set, then swap single pieces until nothing helps), then talents, then food, then the pet – all of it twice so everything fits together. Not guaranteed to be the absolute optimum, but very close in practice.</p>
+
+      <h3>13. Goal "Highest movement speed"</h3>
+      <ul>
+        <li>All movement speed bonuses are <b>added up</b> (equipment, set bonuses, the Running skill at 0.1 % per level, talents, food, supporting pet); penalties (e.g. Larva armor) are subtracted. The result changes your normal speed by that percentage: <span class="formel">speed = max(0.1, 1 + total ÷ 100) × normal</span> (wiki page "Movement speed", game data 1.3.0.6).</li>
+        <li><b>Upper cap: unknown.</b> The wiki only gives the lower limit (10 % of normal speed). No upper cap is in the data or the wiki, so the calculator uses none.</li>
+        <li>Conditional bonuses only count when the matching situation is ticked: "Gotta go fast!" (Running, after running for a short while), "On your toes" (Running, shortly after a dodge), "Pick and run!" (Mining) and the Miner set bonus (shortly after mining). Assumption: they add up like all other bonuses.</li>
+        <li>Food: the speed effects of Bomb Pepper, Deepstalker and Spirit Veil only last 60–120 seconds; the calculator still counts them like permanent bonuses. The same effect from several dishes only counts once (highest value).</li>
+        <li>Pets: only <b>supporting</b> pets give you speed (Owlux +7.6 % and the talent "Avian Run"). The "Zoomies" talent of attacking pets only makes the pet faster and doesn't count.</li>
+        <li>Souls: no soul changes movement speed. Slime, slippery ground and mounts/boats are not included.</li>
+        <li>The recommendation works like the damage one: equipment (with sets), then talents, food and pet. No weapon is recommended because no weapon raises movement speed. "Recommend only from my inventory" works here too.</li>
+      </ul>
 
       <h3>Names</h3>
       <p>Item, ingredient, soul, talent and pet names and the effect texts come from the official localization in the game files (version 1.3.1.0). <span class="locInfo"></span> Set names are not in it; they stay English.</p>
