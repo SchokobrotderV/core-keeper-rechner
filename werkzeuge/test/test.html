@@ -174,6 +174,12 @@
       var ch = C.berechne({ weapon: "GalaxiteChakram" }, "range", 20, { gruppe: true, gegner: 3 }, exLeer), ch1 = C.berechne({ weapon: "GalaxiteChakram" }, "range", 20, {}, exLeer);
       var bo = C.berechne({ weapon: "OctarineBow" }, "range", 20, { gruppe: true, gegner: 3 }, exLeer);
       pruefe("Gruppe: Chakram trifft 3 von 3, Bogen 1, DPS pro Gegner", ch.ziele.k === 3 && bo.ziele.k === 1 && Math.abs(ch.dps / ch1.dps - 3) < 1e-6 && Math.abs(ch.proZiel - ch1.dps) < 1e-6, { ch: ch.ziele, bo: bo.ziele });
+      var wd5 = C.berechne({ weapon: "ThrowingDaggers" }, "range", 20, { gruppe: true, gegner: 5 }, exLeer), ch5 = C.berechne({ weapon: "GalaxiteChakram" }, "range", 20, { gruppe: true, gegner: 5 }, exLeer);
+      pruefe("Gruppe: Wurfdolche normaler Wurf 1 Ziel, Chakram 5 von 5", wd5.ziele.k === 1 && ch5.ziele.k === 5, { wd: wd5.ziele, ch: ch5.ziele });
+      var sk100 = {}; W.CK_DATA.faehigkeiten.forEach(function (x) { sk100[x.k] = 100; });
+      var oF = { seelen: {}, skills: sk100, qual: "Rare", inv: false, ziel: "schaden" };
+      var eA = C.empfehleAlles("range", 20, { dauer: 10, gruppe: true, gegner: 5 }, oF), eB = C.empfehleAlles("range", 20, { dauer: 10, gruppe: true, gegner: 5, manaFrei: true }, oF);
+      pruefe("Mana unbegrenzt ändert Fernkampf-Empfehlung nicht; Zweitbeste Waffe bekannt", JSON.stringify(eA.lo) === JSON.stringify(eB.lo) && eA.alt && eA.alt.k !== eA.lo.weapon && eA.alt.d <= eA.alt.best, [eA.lo, eA.alt]);
       var omo1 = C.berechne({ weapon: "OctarineBow" }, "range", 20, { tornado: true, dauer: 10 }, { seelen: { omoroth: true }, skills: {}, talente: {}, essen: [], pet: null });
       var omo3 = C.berechne({ weapon: "OctarineBow" }, "range", 20, { tornado: true, dauer: 10, gruppe: true, gegner: 3 }, { seelen: { omoroth: true }, skills: {}, talente: {}, essen: [], pet: null });
       pruefe("Omoroth: 10 Treffer je Tornado bei 10 Sek., Gruppe ×3", Math.abs(omo1.procs.omorothTreffer - 10) < 1e-9 && Math.abs(omo3.procs.omoroth / omo1.procs.omoroth - 3) < 1e-6, [omo1.procs, omo3.procs]);

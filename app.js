@@ -87,6 +87,8 @@
     empfHinweisSummon: ["Beschwörung: Die Empfehlung maximiert einen Vergleichswert (DPS-Index), weil die Schlagfrequenz der Diener nicht in den Daten steht.", "Summoning: the recommendation maximizes a comparison value (DPS index) because minion attack rates are not in the data."],
     empfHinweis: ["Die Empfehlung berücksichtigt nur die oben angehakten Situationen. Tränke zählen nicht mit.", "The recommendation only considers the situations ticked above. Potions are not included."],
     berechne: ["Berechne die Empfehlung …", "Calculating the recommendation …"],
+    gleichaufTitel: ["Gleichauf", "Tied"],
+    gleichauf: ["fast gleichauf mit {0} ({1} %) – schon kleine Änderungen an den Einstellungen können die Empfehlung umdrehen. Bei exaktem Gleichstand gewinnt immer dieselbe Waffe.", "nearly tied with {0} ({1} %) – small changes to the settings can flip the recommendation. On an exact tie the same weapon always wins."],
     keineWaffeKat: ["Für diese Kategorie gibt es keine Waffe mit vollständigen Werten.", "No weapon with complete stats in this category."],
     // Vergleich
     dpsName: ["DPS", "DPS"], dpsIndexName: ["DPS-Index (Diener)", "DPS index (minions)"],
@@ -777,7 +779,8 @@
   // Gegnergruppe: Anzahl Gegner (sonst 1)
   function gegnerZahl(sit) { if (!sit || !sit.gruppe) return 1; var n = Math.round(+sit.gegner); return n >= 2 ? Math.min(20, n) : 3; }
   // Wie viele Gegner ein Angriff trifft, wenn N Gegner nah beieinander stehen. q: "wiki" = Spieldaten/Wiki, "annahme" = geschätzt.
-  var ZIELE_FEST = { GalaxiteChakram: [5, "wiki"], ThrowingDaggers: [11, "wiki"], Burnzooka: [99, "wiki"], LightningGun: [4, "wiki"] };
+  // Wurfdolche: normaler Wurf bleibt am ersten Gegner hängen; nur der 1 Sek. aufgeladene Zweitangriff „Abprallschuss“ prallt bis zu 10-mal ab (Wiki).
+  var ZIELE_FEST = { GalaxiteChakram: [5, "wiki"], Burnzooka: [99, "wiki"], LightningGun: [4, "wiki"] };
   function zieleProAngriff(w, N, pierce) {
     if (N <= 1) return { k: 1, q: "", z: 1 };
     var f = ZIELE_FEST[w.k], z, q, flaeche = false;
@@ -902,6 +905,8 @@
     return r;
   }
 
+  var letzteAlternative = null;
+  var PRUEF = { vollSuche: false };   // nur für Tests: alle Waffen statt der 6 besten durchsuchen
   function empfehleGear(kat, wunsch, sit, P, inv, ziel) {
     // inv: nur Gegenstände aus dem geladenen Spielstand, jeweils mit ihrer Stufe im Besitz
     var B = inv && importiert ? importiert.besitz : null;
@@ -942,9 +947,15 @@
     }
     function startLo(k) { var lo = k ? { weapon: k } : {}; if (B) lo._inv = true; return lo; }
     var vor = tempo ? [{ w: null }] : waffen.map(function (w) { return { w: w, d: dps(startLo(w.k)) }; })
-      .sort(function (a, b) { return b.d - a.d; }).slice(0, 6);
+      .sort(function (a, b) { return b.d - a.d || (a.w.k < b.w.k ? -1 : 1); }).slice(0, PRUEF.vollSuche ? 999 : 6);
     var setStarts = Object.keys(D.sets).filter(function (sk) { return D.sets[sk].bonuses.some(function (b) { return REL[b.id]; }); });
-    var bestLo = null, bestD = -1;
+    var bestLo = null, bestD = -1, proWaffe = {};
+    // Gleichstand (bis 1e-9 relativ): fest nach Waffen-Kennung entscheiden, damit das Ergebnis nicht von der Reihenfolge abhängt
+    function besserAls(d, wk) {
+      var tol = 1e-9 * Math.max(1, bestD);
+      if (d > bestD + tol) return true;
+      return Math.abs(d - bestD) <= tol && bestLo && wk && bestLo.weapon && wk < bestLo.weapon;
+    }
     vor.forEach(function (v) {
       var wk = v.w ? v.w.k : null;
       var starts = [startLo(wk)];
@@ -960,13 +971,20 @@
       });
       starts.forEach(function (lo) {
         var d = verbessere(lo);
-        if (d > bestD) { bestD = d; bestLo = JSON.parse(JSON.stringify(lo)); }
+        if (wk && !(proWaffe[wk] >= d)) proWaffe[wk] = d;
+        if (besserAls(d, wk)) { bestD = d; bestLo = JSON.parse(JSON.stringify(lo)); }
       });
     });
     GEAR_SLOTS.forEach(function (s) {
       if (!bestLo[s.id]) return;
       var ohne = JSON.parse(JSON.stringify(bestLo)); ohne[s.id] = null;
       if (dps(ohne) >= bestD - 1e-9) bestLo[s.id] = null;
+    });
+    // Zweitbeste Waffe (jeweils mit ihrer besten Ausrüstung) für den Hinweis „fast gleichauf“
+    letzteAlternative = null;
+    Object.keys(proWaffe).forEach(function (k) {
+      if (k === bestLo.weapon) return;
+      if (!letzteAlternative || proWaffe[k] > letzteAlternative.d) letzteAlternative = { k: k, d: proWaffe[k], best: bestD };
     });
     return bestLo;
   }
@@ -1092,16 +1110,17 @@
   function empfehleAlles(kat, wunsch, sit, opt) {
     var ex = { seelen: opt.seelen, skills: opt.skills, talente: {}, essen: [], pet: null };
     var inv = !!(opt.inv && importiert);
-    var lo = null;
+    var lo = null, alt = null;
     for (var runde = 0; runde < 2; runde++) {
       lo = empfehleGear(kat, wunsch, sit, vorbereiten(ex), inv, opt.ziel);
+      alt = letzteAlternative;
       if (!lo) return null;
       var G = gearSumme(lo, wunsch);
       ex.talente = optTalente(G, ex, kat, wunsch, sit, opt.ziel);
       ex.essen = optEssen(G, ex, kat, wunsch, sit, opt.qual, inv ? importiert.gerichte : null, opt.ziel);
       ex.pet = optPet(G, ex, kat, wunsch, sit, inv ? importiert.besitz : null, opt.ziel);
     }
-    return { lo: lo, ex: ex };
+    return { lo: lo, ex: ex, alt: alt };
   }
 
   // =====================================================================
@@ -1678,6 +1697,11 @@
       box.appendChild(div);
     });
     var h = "";
+    if (E && E.alt && E.lo && E.lo.weapon && E.alt.best > 0 && E.alt.d >= E.alt.best * 0.99 && nachKey[E.alt.k]) {
+      var proz = (1 - E.alt.d / E.alt.best) * 100;
+      h += '<div class="extra-zeile gleichauf"><div class="slot-name">' + t("gleichaufTitel") + "</div><div>" +
+        t("gleichauf", esc(name(nachKey[E.alt.k])), proz < 0.05 ? "±0" : "−" + fmt(proz, 1)) + "</div></div>";
+    }
     if (E && E.ex) {
       var opt = empfOptionen();
       var P = vorbereiten(E.ex);
@@ -2444,16 +2468,16 @@
     zeigeAlles();
     setTimeout(function () {
       try {
-        var o = empfOptionen();
-        empfCache[sk] = empfehleAlles(zustand.kat, zustand.stufe, zustand.sit, o);
-        zustand.empf = empfCache[sk];
+        var o = empfOptionen(), skJetzt = empfSchluessel();
+        empfCache[skJetzt] = empfehleAlles(zustand.kat, zustand.stufe, kopie(zustand.sit), o);
+        zustand.empf = empfCache[skJetzt];
         $("empfStatus").textContent = zustand.empf ? "" : t(o.inv ? "keineWaffeInv" : "keineWaffeKat");
       } finally {
         rechnetGerade = false;
         document.body.classList.remove("rechnet");
       }
       zeigeAlles();
-      if (nochmal) { nochmal = false; aktualisiere(true); }
+      if (nochmal || !(empfSchluessel() in empfCache)) { nochmal = false; aktualisiere(true); }
     }, 30);
   }
 
@@ -2670,7 +2694,7 @@
   }
 
   // Für Tests von außen erreichbar
-  window.CK_RECHNER = { berechne: berechne, empfehleAlles: empfehleAlles, gerichtWirkung: gerichtWirkung, vorbereiten: vorbereiten, kern: kern, gearSumme: gearSumme, begleiterSchaden: begleiterSchaden, zustand: zustand, setzeSprache: setzeSprache,
+  window.CK_RECHNER = { pruef: PRUEF, berechne: berechne, empfehleAlles: empfehleAlles, gerichtWirkung: gerichtWirkung, vorbereiten: vorbereiten, kern: kern, gearSumme: gearSumme, begleiterSchaden: begleiterSchaden, zustand: zustand, setzeSprache: setzeSprache,
     leseSpielstand: leseSpielstand, importiereText: function (text, nm) { var R = leseSpielstand(text); if (R.fehler) zeigeImportFehler(R.fehler); else wendeImportAn(R, nm); return R; },
     importiert: function () { return importiert; }, entferneImport: entferneImport,
     charName: charName, gemerkt: function () { return gemerkt; }, idbHole: idbHole, idbSetze: idbSetze, idbLoesche: idbLoesche, PFAD_STEAM: PFAD_STEAM };
