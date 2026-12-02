@@ -323,3 +323,42 @@ body:not(.ziel-tempo) .nur-tempo { display: none !important; }
 .pet-karte .ik-werte { font-size: .76rem; line-height: 1.4; margin-top: 2px; }
 .picker-fuss { grid-column: 1 / -1; margin: 6px 0 0; }
 #petPickKachel { margin-bottom: 6px; }
+/* Spielstand laden: Knöpfe, Schritte, Bildanleitung, Charakterwahl */
+.import-knoepfe { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; flex: 0 0 auto; }
+.import-knoepfe #importGemerkt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.import-knoepfe #importGemerkt[hidden], .import-knoepfe [hidden] { display: none; }
+.link-knopf { font: inherit; font-size: .85rem; background: none; border: 0; padding: 0; color: var(--akzent); text-decoration: underline; cursor: pointer; }
+.klein-knopf { padding: 2px 8px; font-size: .8rem; min-height: 0 !important; }
+.import-schritte { margin: 4px 0; padding-left: 20px; }
+.import-schritte li { margin-bottom: 3px; }
+.import-schritte code { overflow-wrap: anywhere; }
+.kopiert { color: var(--gut); font-weight: 600; }
+.import-anleitung { margin-top: 4px; font-size: .85rem; }
+.import-anleitung summary { cursor: pointer; color: var(--akzent); font-weight: 600; }
+.anleitung-bilder { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.anleitung-bilder figure { margin: 0; flex: 1 1 260px; max-width: 360px; }
+.anleitung-bilder figcaption { font-size: .8rem; color: var(--leise); margin-top: 4px; }
+.anl-svg { width: 100%; height: auto; display: block; }
+.anl-fenster { fill: var(--flaeche2); stroke: var(--rand); }
+.anl-leiste { fill: var(--rand); }
+.anl-titel { font-size: 10px; font-weight: 700; fill: var(--text); }
+.anl-feld { fill: var(--flaeche); stroke: var(--rand); }
+.anl-grau { fill: var(--rand); }
+.anl-ordner { fill: #e7b84c; }
+.anl-datei { fill: var(--flaeche); stroke: var(--leise); }
+.anl-text { font-size: 10px; fill: var(--text); }
+.anl-fett { font-weight: 700; }
+.anl-klein { font-size: 8.5px; fill: var(--leise); }
+.anl-eingabe { fill: var(--flaeche); stroke: var(--akzent); stroke-width: 1.5; }
+.anl-pfad { font: 7.4px ui-monospace, Consolas, monospace; fill: var(--text); }
+.anl-knopf { fill: var(--akzent); }
+.anl-knopftext { font-size: 8px; font-weight: 700; fill: var(--akzent-text); }
+.anl-nr { fill: var(--akzent2); }
+.anl-nrtext { font-size: 10px; font-weight: 700; fill: #fff; }
+.anl-linie { fill: none; stroke: var(--leise); stroke-width: 1.2; }
+.anl-markiert { fill: none; stroke: var(--akzent); stroke-width: 1.5; }
+#charWahl:empty { display: none; }
+#charWahl { margin-top: 10px; }
+.char-wahl { background: var(--flaeche2); border: 1px solid var(--rand); border-radius: 8px; padding: 10px 12px; font-size: .9rem; }
+.char-liste { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.char-liste .knopf.aktiv { background: var(--akzent); color: var(--akzent-text); }

@@ -12,6 +12,8 @@
     "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --allow-file-access-from-files \
       --user-data-dir="$TEMP/ck-test" --virtual-time-budget=60000 --dump-dom "file:///$(pwd -W)/werkzeuge/test/test.html" | grep -o 'ERGEBNIS.*'
   Oder die Datei im Browser öffnen (Chrome braucht dafür --allow-file-access-from-files).
+  Mit --virtual-time-budget antwortet IndexedDB in headless Chrome nicht; dieser eine Schritt wird dann als „nicht geprüft“
+  übersprungen. Im normalen Browser (oder headless über einen lokalen http-Server ohne virtual-time-budget) läuft er mit.
 -->
 <h1>Test Spielstand-Import</h1>
 <pre id="ergebnis">läuft …</pre>
@@ -19,7 +21,7 @@
 <script>
 (function () {
   var log = [], fehler = 0;
-  function pruefe(name, ok, info) { log.push((ok ? "OK    " : "FEHLER") + "  " + name + (info !== undefined ? "  → " + JSON.stringify(info) : "")); if (!ok) fehler++; }
+  function pruefe(name, ok, info) { log.push((ok ? "OK    " : "FEHLER") + "  " + name + (info !== undefined ? "  → " + JSON.stringify(info) : "")); if (!ok) fehler++; document.getElementById("ergebnis").textContent = "läuft …\n" + log.join("\n"); }
   function fertig() {
     log.push("");
     log.push("ERGEBNIS: " + (fehler ? fehler + " Fehler" : "alle Prüfungen bestanden") + " (" + log.filter(function (l) { return /^(OK|FEHLER)/.test(l); }).length + " Prüfungen)");
@@ -34,6 +36,108 @@
   function lade(url, cb) {
     var x = new XMLHttpRequest(); x.open("GET", url); x.overrideMimeType("text/plain; charset=utf-8");
     x.onload = function () { cb(x.responseText); }; x.onerror = function () { pruefe("Beispieldatei laden", false); fertig(); }; x.send();
+  }
+  // --- Spielstand bequemer laden: Pfad kopieren, Datei merken (File System Access API, gestubbt), Ordner mit mehreren Charakteren ---
+  function testeLaden(W, doc, C, text, dann) {
+    var Z = C.zustand;
+    // Name im Format des Spiels (FixedString32Bytes) – erfunden
+    function nameFeld(s) {
+      var b = { offset0000: {} };
+      for (var i = 0; i < s.length; i++) { var k = "byte" + ("000" + i).slice(-4); if (i < 16) b.offset0000[k] = s.charCodeAt(i); else b[k] = s.charCodeAt(i); }
+      return { bytes: b, utf8LengthInBytes: s.length };
+    }
+    pruefe("Name aus dem Spielstand lesen", C.charName({ characterCustomizationNew: { name: nameFeld("Testheldin Nr. 2") } }) === "Testheldin Nr. 2" && C.charName({}) === "");
+    // Pfad kopieren
+    var kopiert = null;
+    try { Object.defineProperty(W.navigator, "clipboard", { configurable: true, value: { writeText: function (s) { kopiert = s; return W.Promise.resolve(); } } }); } catch (e) { }
+    doc.getElementById("pfadKopieren").click();
+    pruefe("Pfad-Text ohne persönliche Daten", doc.getElementById("pfadText").textContent === "%USERPROFILE%\\AppData\\LocalLow\\Pugstorm\\Core Keeper\\Steam");
+    pruefe("Bildanleitung ist zugeklappt", !doc.getElementById("importAnleitung").open && doc.querySelectorAll("#importAnleitung svg").length === 2);
+    // Gestubbte Datei-API
+    var aufrufe = { open: 0, dir: 0, perm: 0, getFile: 0 }, optsGesehen = null;
+    function dateiHandle(nm, inhalt) {
+      return { kind: "file", name: nm,
+        getFile: function () { aufrufe.getFile++; return W.Promise.resolve(new W.File([inhalt], nm, { type: "application/json" })); },
+        queryPermission: function () { return W.Promise.resolve("prompt"); },
+        requestPermission: function () { aufrufe.perm++; return W.Promise.resolve("granted"); } };
+    }
+    var mitName = text.replace(/^\s*\{/, '{"characterCustomizationNew":{"name":' + JSON.stringify(nameFeld("Probe")) + '},');
+    W.showOpenFilePicker = function (o) { aufrufe.open++; optsGesehen = o; return W.Promise.resolve([dateiHandle("0.json", text)]); };
+    var dateiKlick = 0; doc.getElementById("importDatei").click = function () { dateiKlick++; };
+    doc.getElementById("importKnopf").click();
+    warte(function () { return !!C.importiert(); }, function () {
+      pruefe("Pfad kopieren schreibt in die Zwischenablage", kopiert === C.PFAD_STEAM && /kopiert/.test(doc.getElementById("pfadMeldung").textContent), kopiert);
+      pruefe("Dateiauswahl mit id (öffnet im selben Ordner)", aufrufe.open === 1 && optsGesehen && optsGesehen.id === "ck-spielstand" && dateiKlick === 0, optsGesehen);
+      pruefe("Spielstand über die Datei-API geladen", C.importiert() && C.importiert().datei === "0.json");
+      var g = C.gemerkt();
+      pruefe("„Spielstand neu laden“ erscheint", g && g.art === "datei" && !doc.getElementById("importGemerkt").hidden && /neu laden \(0\.json\)/.test(doc.getElementById("importNeu").textContent));
+      pruefe("Nichts vom Spielstand im localStorage", !/inventory|Infinity|objectID/.test(JSON.stringify(W.localStorage)));
+      C.entferneImport();
+      var vorher = aufrufe.getFile;
+      doc.getElementById("importNeu").click();
+      warte(function () { return !!C.importiert(); }, function () {
+        pruefe("Neu laden liest die Datei mit einem Klick (Erlaubnis wird gefragt)", aufrufe.getFile === vorher + 1 && aufrufe.perm === 1 && C.importiert());
+        // vergessen
+        doc.getElementById("importVergessen").click();
+        pruefe("„vergessen“ blendet den Knopf aus", !C.gemerkt() && doc.getElementById("importGemerkt").hidden);
+        // IndexedDB: speichert und löscht (mit einem klonbaren Platzhalter statt echtem Datei-Verweis)
+        // Mit --virtual-time-budget antwortet IndexedDB in headless Chrome nicht: dann nach 3 Sek. als „nicht geprüft“ weiter
+        // (voll prüfen: Seite über http ohne virtual-time-budget laden, siehe Kopf).
+        var idbFertig = false;
+        function idbWeiter(r2, geprueft) {
+          if (idbFertig) return; idbFertig = true;
+          if (geprueft) pruefe("IndexedDB vergisst ihn wieder", !r2, r2); else log.push("–       IndexedDB nicht geprüft (antwortet hier nicht)");
+          weiterNachIdb();
+        }
+        setTimeout(function () { idbWeiter(null, false); }, 3000);
+        C.idbSetze({ art: "test", datei: "9.json" }).then(function () { return C.idbHole(); }).then(function (r) {
+          if (idbFertig) return;
+          pruefe("IndexedDB speichert den Verweis", r && r.datei === "9.json", r);
+          return C.idbLoesche().then(function () { return C.idbHole(); }).then(function (r2) { idbWeiter(r2, true); });
+        });
+        function weiterNachIdb() {
+          // Abbruch des Dialogs: keine Fehlermeldung, keine Ersatz-Auswahl
+          C.entferneImport();
+          W.showOpenFilePicker = function () { return W.Promise.reject(new W.DOMException("abgebrochen", "AbortError")); };
+          doc.getElementById("importKnopf").click();
+          setTimeout(function () {
+            pruefe("Abbrechen im Dialog bleibt still", dateiKlick === 0 && !doc.querySelector("#importMeldung .import-fehler"));
+            // Ordner mit mehreren Charakteren
+            function ordner(nm, kinder) {
+              return { kind: "directory", name: nm,
+                values: function () { var i = 0; return { next: function () { return W.Promise.resolve(i < kinder.length ? { done: false, value: kinder[i++] } : { done: true }); } }; },
+                getFileHandle: function (n) { var h = kinder.filter(function (k) { return k.name === n; })[0]; return h ? W.Promise.resolve(h) : W.Promise.reject(new W.DOMException("fehlt", "NotFoundError")); },
+                queryPermission: function () { return W.Promise.resolve("granted"); } };
+            }
+            var saves = ordner("saves", [dateiHandle("1.json", mitName), dateiHandle("0.json", text), dateiHandle("0.json.pugbackup", "x")]);
+            var steam = ordner("Steam", [ordner("12345", [ordner("backups", []), saves, dateiHandle("prefs.json", "{}")])]);
+            W.showDirectoryPicker = function () { aufrufe.dir++; return W.Promise.resolve(steam); };
+            C.setzeSprache("de");
+            pruefe("Ordner-Knopf nur mit Ordner-API", !doc.getElementById("ordnerKnopf").hidden);
+            doc.getElementById("ordnerKnopf").click();
+            warte(function () { return doc.querySelectorAll("#charWahl [data-char]").length > 0; }, function () {
+              var kn = doc.querySelectorAll("#charWahl [data-char]");
+              pruefe("Charaktere aus dem Steam-Ordner gefunden, mit Namen", kn.length === 2 && /Charakter 1/.test(kn[0].textContent) && /0\.json/.test(kn[0].textContent) && /Probe/.test(kn[1].textContent), Array.prototype.map.call(kn, function (k) { return k.textContent; }));
+              kn[1].click();
+              warte(function () { return C.importiert() && C.importiert().datei === "1.json"; }, function () {
+                var g2 = C.gemerkt();
+                pruefe("Gewählter Charakter geladen und als Ordner gemerkt", g2 && g2.art === "ordner" && g2.datei === "1.json");
+                // Firefox/Safari: ohne API normale Dateiauswahl
+                W.showOpenFilePicker = undefined; W.showDirectoryPicker = undefined;
+                doc.getElementById("importVergessen").click();
+                C.setzeSprache("de");
+                doc.getElementById("importKnopf").click();
+                pruefe("Ohne Datei-API: normale Dateiauswahl, kein Ordner-Knopf", dateiKlick === 1 && doc.getElementById("ordnerKnopf").hidden);
+                delete doc.getElementById("importDatei").click;
+                doc.getElementById("charWahl").innerHTML = "";
+                C.entferneImport();
+                dann();
+              });
+            });
+          }, 300);
+        }
+      });
+    });
   }
   var f = document.getElementById("seite");
   f.addEventListener("load", function () {
@@ -163,9 +267,11 @@
               lauf.checked = false; lauf.dispatchEvent(new W.Event("change"));
               stufenSel.value = "eigene"; stufenSel.dispatchEvent(new W.Event("change"));
               ziel.value = "schaden"; ziel.dispatchEvent(new W.Event("change"));
-              // Für das Bildschirmfoto wieder laden (bleibt angezeigt)
-              if (/foto/.test(location.hash)) C.importiereText(text, "0.json");
-              fertig();
+              testeLaden(W, doc, C, text, function () {
+                // Für das Bildschirmfoto wieder laden (bleibt angezeigt)
+                if (/foto/.test(location.hash)) C.importiereText(text, "0.json");
+                fertig();
+              });
             });
           });
         });

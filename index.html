@@ -36,14 +36,74 @@
   <section id="tab-vergleich" class="tabseite aktiv">
     <div class="karte import-karte">
       <div class="import-zeile">
-        <button id="importKnopf" class="knopf" type="button" data-i18n="btnImport">Spielstand laden</button>
+        <div class="import-knoepfe">
+          <button id="importKnopf" class="knopf" type="button" data-i18n="btnImport">Spielstand laden</button>
+          <span id="importGemerkt" hidden>
+            <button id="importNeu" class="knopf leise" type="button">Spielstand neu laden</button>
+            <button id="importVergessen" class="link-knopf" type="button" data-i18n="impVergessen">vergessen</button>
+          </span>
+          <button id="ordnerKnopf" class="knopf leise" type="button" data-i18n="btnOrdner" hidden>Ordner mit mehreren Charakteren wählen</button>
+        </div>
         <input id="importDatei" type="file" accept=".json,.pugbackup,application/json" hidden>
         <div class="import-text">
-          <p class="klein" data-i18n="impDatenschutz">Die Datei wird nur hier im Browser gelesen. Nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg.</p>
-          <p class="klein"><span data-i18n="impPfadLbl">Deine Charakterdatei liegt meist hier:</span> <code class="pfad">%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\Steam\&lt;id&gt;\saves\&lt;n&gt;.json</code></p>
-          <p class="klein" data-i18n="impVersteckt">Der Ordner AppData ist versteckt: Pfad in die Adresszeile des Explorers kopieren oder „Ausgeblendete Elemente“ einschalten. Du kannst die Datei auch einfach auf die Seite ziehen.</p>
+          <p class="klein" id="impDatenschutzText">Die Datei wird nur hier im Browser gelesen. Nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg.</p>
+          <ol class="import-schritte klein">
+            <li><span data-i18n="impSchritt1">Pfad kopieren:</span> <code class="pfad" id="pfadText">%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\Steam</code> <button id="pfadKopieren" class="knopf leise klein-knopf" type="button" data-i18n="btnPfad">Pfad kopieren</button> <span id="pfadMeldung" class="kopiert" aria-live="polite"></span></li>
+            <li data-i18n="impSchritt2">Auf „Spielstand laden“ klicken, den Pfad unten im Feld „Dateiname“ einfügen (Strg+V) und Enter drücken.</li>
+            <li data-i18n="impSchritt3">Den Ordner mit deiner Steam-ID öffnen, dann „saves“ und dort 0.json wählen (die Zahl ist der Charakter-Platz: 0 = erster Charakter).</li>
+          </ol>
+          <p class="klein" data-i18n="impZiehenHinweis">Du kannst die Datei auch einfach auf die Seite ziehen.</p>
+          <details class="import-anleitung" id="importAnleitung">
+            <summary data-i18n="impBildTitel">Bildanleitung anzeigen</summary>
+            <div class="anleitung-bilder">
+              <figure>
+                <svg viewBox="0 0 320 170" role="img" aria-labelledby="anlTitel1" class="anl-svg">
+                  <title id="anlTitel1">Windows-Dialog „Öffnen“: Pfad im Feld Dateiname einfügen</title>
+                  <rect x="1" y="1" width="318" height="168" rx="8" class="anl-fenster"/>
+                  <rect x="1" y="1" width="318" height="22" rx="8" class="anl-leiste"/>
+                  <text x="12" y="16" class="anl-titel" data-i18n="anlOeffnen">Öffnen</text>
+                  <rect x="10" y="30" width="70" height="92" rx="4" class="anl-feld"/>
+                  <rect x="18" y="40" width="50" height="6" rx="3" class="anl-grau"/>
+                  <rect x="18" y="54" width="42" height="6" rx="3" class="anl-grau"/>
+                  <rect x="18" y="68" width="54" height="6" rx="3" class="anl-grau"/>
+                  <rect x="88" y="30" width="222" height="92" rx="4" class="anl-feld"/>
+                  <rect x="98" y="42" width="14" height="10" rx="2" class="anl-ordner"/><rect x="118" y="44" width="80" height="6" rx="3" class="anl-grau"/>
+                  <rect x="98" y="60" width="14" height="10" rx="2" class="anl-ordner"/><rect x="118" y="62" width="64" height="6" rx="3" class="anl-grau"/>
+                  <rect x="98" y="78" width="14" height="10" rx="2" class="anl-ordner"/><rect x="118" y="80" width="90" height="6" rx="3" class="anl-grau"/>
+                  <text x="10" y="143" class="anl-text" data-i18n="anlDateiname">Dateiname:</text>
+                  <rect x="70" y="131" width="188" height="18" rx="3" class="anl-eingabe"/>
+                  <text x="75" y="144" class="anl-pfad">%USERPROFILE%\AppData\LocalLow\…\Steam</text>
+                  <rect x="264" y="131" width="46" height="18" rx="3" class="anl-knopf"/>
+                  <text x="287" y="144" class="anl-knopftext" text-anchor="middle">Enter ↵</text>
+                  <circle cx="70" cy="131" r="9" class="anl-nr"/><text x="70" y="135" class="anl-nrtext" text-anchor="middle">2</text>
+                </svg>
+                <figcaption data-i18n="anlBild1">Schritt 2: Pfad ins Feld „Dateiname“ einfügen, Enter.</figcaption>
+              </figure>
+              <figure>
+                <svg viewBox="0 0 320 170" role="img" aria-labelledby="anlTitel2" class="anl-svg">
+                  <title id="anlTitel2">Ordner: Steam, dann deine Steam-ID, dann saves, dann 0.json</title>
+                  <rect x="1" y="1" width="318" height="168" rx="8" class="anl-fenster"/>
+                  <rect x="12" y="14" width="18" height="13" rx="2" class="anl-ordner"/><text x="38" y="25" class="anl-text">Steam</text>
+                  <path d="M21 30 v20 h14" class="anl-linie"/>
+                  <rect x="40" y="42" width="18" height="13" rx="2" class="anl-ordner"/><text x="66" y="53" class="anl-text" data-i18n="anlSteamId">7656119… (deine Steam-ID)</text>
+                  <path d="M49 58 v20 h14" class="anl-linie"/>
+                  <rect x="68" y="70" width="18" height="13" rx="2" class="anl-ordner"/><text x="94" y="81" class="anl-text">saves</text>
+                  <path d="M77 86 v20 h14 M77 106 v22 h14" class="anl-linie"/>
+                  <rect x="94" y="96" width="150" height="20" rx="4" class="anl-markiert"/>
+                  <rect x="98" y="99" width="12" height="14" rx="2" class="anl-datei"/><text x="116" y="110" class="anl-text anl-fett">0.json</text>
+                  <text x="160" y="110" class="anl-klein" data-i18n="anlChar1">1. Charakter</text>
+                  <rect x="98" y="121" width="12" height="14" rx="2" class="anl-datei"/><text x="116" y="132" class="anl-text">1.json</text>
+                  <text x="160" y="132" class="anl-klein" data-i18n="anlChar2">2. Charakter</text>
+                  <circle cx="250" cy="106" r="9" class="anl-nr"/><text x="250" y="110" class="anl-nrtext" text-anchor="middle">3</text>
+                  <text x="12" y="158" class="anl-klein" data-i18n="anlBackup">*.pugbackup = Sicherungskopie, nicht nötig</text>
+                </svg>
+                <figcaption data-i18n="anlBild2">Schritt 3: Steam-ID-Ordner › saves › 0.json.</figcaption>
+              </figure>
+            </div>
+          </details>
         </div>
       </div>
+      <div id="charWahl" aria-live="polite"></div>
       <div id="importMeldung" aria-live="polite"></div>
     </div>
     <div class="karte einstellungen">

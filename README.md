@@ -18,7 +18,10 @@ Deine Eingaben merkt sich der Browser (lokal auf diesem Rechner).
 ## Spielstand laden
 Mit „Spielstand laden“ (oder indem du die Datei auf die Seite ziehst) liest die Seite deine Charakterdatei ein:
 `%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\Steam\<id>\saves\<n>.json` (der Ordner AppData ist versteckt).
-Die Datei wird nur im Browser gelesen, nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg (kein Speichern im Browser).
+Am einfachsten: „Pfad kopieren“, dann „Spielstand laden“, den Pfad im Windows-Dialog ins Feld „Dateiname“ einfügen und Enter drücken (der Dialog löst %USERPROFILE% selbst auf), dann Steam-ID-Ordner › saves › 0.json. Eine Bildanleitung lässt sich aufklappen.
+Die Datei wird nur im Browser gelesen, nichts wird hochgeladen; der Inhalt wird nicht gespeichert.
+
+In Chrome und Edge (File System Access API) merkt sich der Browser nur den Verweis auf die gewählte Datei in IndexedDB, nie ihren Inhalt. Beim nächsten Besuch liest „Spielstand neu laden“ die Datei mit einem Klick neu (der Browser fragt einmal nach der Erlaubnis); „vergessen“ löscht den Verweis. Der Dialog öffnet sich beim nächsten Mal im selben Ordner. Mit „Ordner mit mehreren Charakteren wählen“ kannst du den Ordner „saves“, den Steam-ID-Ordner oder „Steam“ wählen; die Seite listet dann alle Charaktere mit ihrem Namen aus dem Spielstand. In Firefox und Safari gibt es das nicht, dort bleiben Dateiauswahl und Ziehen.
 
 Übernommen werden: angelegte Ausrüstung mit Aufwertungsstufe (Set 1 bis 3 umschaltbar), die stärkste Waffe aus der Schnellleiste, Fähigkeitsstufen, Talentpunkte, gesammelte Seelen (ohne abgeschaltete), der Begleiter mit Stufe und aktive Essens-Effekte, soweit ein passendes Gericht im Inventar liegt. Begleiter-Talente lassen sich nicht zuordnen. Mit „Empfehlung nur aus meinem Inventar“ empfiehlt der Rechner nur Teile, Begleiter und Gerichte, die du schon hast; solche Teile tragen die Markierung „im Besitz“.
 

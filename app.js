@@ -136,8 +136,25 @@
     // Spielstand-Import
     btnImport: ["Spielstand laden", "Load save"],
     impDatenschutz: ["Die Datei wird nur hier im Browser gelesen. Nichts wird hochgeladen, und nach dem Neuladen der Seite ist alles wieder weg.", "The file is only read here in your browser. Nothing is uploaded, and it is gone once you reload the page."],
-    impPfadLbl: ["Deine Charakterdatei liegt meist hier:", "Your character file is usually here:"],
-    impVersteckt: ["Der Ordner AppData ist versteckt: Pfad in die Adresszeile des Explorers kopieren oder „Ausgeblendete Elemente“ einschalten. Du kannst die Datei auch einfach auf die Seite ziehen.", "The AppData folder is hidden: paste the path into the Explorer address bar or turn on “Hidden items”. You can also just drag the file onto the page."],
+    impDatenschutzGriff: ["Die Datei wird nur hier im Browser gelesen, nichts wird hochgeladen. Der Browser merkt sich nur, welche Datei du gewählt hast (nicht ihren Inhalt), damit du sie mit einem Klick neu laden kannst.", "The file is only read here in your browser, nothing is uploaded. The browser only remembers which file you picked (not its content), so you can reload it with one click."],
+    impSchritt1: ["Pfad kopieren:", "Copy the path:"], btnPfad: ["Pfad kopieren", "Copy path"],
+    impKopiert: ["kopiert ✓", "copied ✓"], impNichtKopiert: ["Kopieren ging nicht – bitte den Pfad markieren und mit Strg+C kopieren.", "Copying failed – please select the path and press Ctrl+C."],
+    impSchritt2: ["Auf „Spielstand laden“ klicken, den Pfad unten im Feld „Dateiname“ einfügen (Strg+V) und Enter drücken.", "Click “Load save”, paste the path into the “File name” box at the bottom (Ctrl+V) and press Enter."],
+    impSchritt3: ["Den Ordner mit deiner Steam-ID öffnen, dann „saves“ und dort 0.json wählen (die Zahl ist der Charakter-Platz: 0 = erster Charakter).", "Open the folder named after your Steam ID, then “saves”, and pick 0.json (the number is the character slot: 0 = first character)."],
+    impZiehenHinweis: ["Du kannst die Datei auch einfach auf die Seite ziehen.", "You can also just drag the file onto the page."],
+    impBildTitel: ["Bildanleitung anzeigen", "Show picture guide"],
+    anlOeffnen: ["Öffnen", "Open"], anlDateiname: ["Dateiname:", "File name:"], anlSteamId: ["7656119… (deine Steam-ID)", "7656119… (your Steam ID)"],
+    anlChar1: ["1. Charakter", "1st character"], anlChar2: ["2. Charakter", "2nd character"], anlBackup: ["*.pugbackup = Sicherungskopie, nicht nötig", "*.pugbackup = backup copy, not needed"],
+    anlBild1: ["Schritt 2: Pfad ins Feld „Dateiname“ einfügen, Enter.", "Step 2: paste the path into “File name”, press Enter."],
+    anlBild2: ["Schritt 3: Steam-ID-Ordner › saves › 0.json.", "Step 3: Steam ID folder › saves › 0.json."],
+    btnNeuLaden: ["Spielstand neu laden ({0})", "Reload save ({0})"], impVergessen: ["vergessen", "forget"],
+    btnOrdner: ["Ordner mit mehreren Charakteren wählen", "Pick folder with several characters"],
+    impSuche: ["Suche Charaktere …", "Looking for characters …"],
+    impCharWahl: ["{0} Charaktere gefunden – welchen laden?", "{0} characters found – which one?"], impCharOhneName: ["Charakter {0}", "Character {0}"],
+    impKeineChars: ["In diesem Ordner gibt es keine Charakterdateien (0.json, 1.json …). Wähle den Ordner „saves“, den Ordner mit deiner Steam-ID oder „Steam“.", "No character files (0.json, 1.json …) in this folder. Pick the “saves” folder, the folder named after your Steam ID, or “Steam”."],
+    impOrdnerFehler: ["Der Ordner konnte nicht gelesen werden.", "The folder could not be read."],
+    impKeineErlaubnis: ["Ohne deine Erlaubnis kann der Browser die Datei nicht neu lesen. Klicke nochmal und erlaube den Zugriff – oder wähle die Datei über „Spielstand laden“.", "Without your permission the browser can't read the file again. Click again and allow access – or pick the file via “Load save”."],
+    impNichtMehrDa: ["Die gemerkte Datei gibt es nicht mehr:", "The remembered file no longer exists:"],
     impZiehen: ["Spielstand hier loslassen", "Drop your save here"],
     impKeinJson: ["Das ist keine Core-Keeper-Charakterdatei (kein lesbares JSON). Nimm die Datei …\saves\<Nummer>.json – nicht die Welt (…\worlds\…).", "This is not a Core Keeper character file (no readable JSON). Use …\saves\<number>.json – not the world (…\worlds\…)."],
     impKeinChar: ["Die Datei ist lesbar, aber kein Core-Keeper-Charakter: Inventar und Fähigkeiten fehlen. Nimm die Datei …\saves\<Nummer>.json.", "The file is readable but not a Core Keeper character: inventory and skills are missing. Use …\saves\<number>.json."],
@@ -1815,6 +1832,216 @@
     fr.readAsText(datei);
   }
 
+
+  // ---------- Spielstand merken (Chrome/Edge: File System Access API) ----------
+  // Gespeichert wird nur der Datei- bzw. Ordner-Verweis (FileSystemHandle) in IndexedDB, nie der Inhalt des Spielstands.
+  // Firefox/Safari haben die API nicht: dort bleibt es bei Dateiauswahl und Ziehen.
+  var PFAD_STEAM = "%USERPROFILE%\\AppData\\LocalLow\\Pugstorm\\Core Keeper\\Steam";
+  var PICKER_ID = "ck-spielstand";
+  var IDB_NAME = "ck-rechner-griffe", IDB_STORE = "griffe", IDB_KEY = "spielstand";
+  var gemerkt = null; // { handle, art: "datei" | "ordner", datei }
+  function hatDateiApi() { return typeof window.showOpenFilePicker === "function"; }
+  function hatOrdnerApi() { return typeof window.showDirectoryPicker === "function"; }
+  function idbOeffnen() {
+    return new Promise(function (ok, nein) {
+      try {
+        var rq = window.indexedDB.open(IDB_NAME, 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore(IDB_STORE); };
+        rq.onsuccess = function () { ok(rq.result); };
+        rq.onerror = function () { nein(rq.error); };
+      } catch (e) { nein(e); }
+    });
+  }
+  function idbTun(modus, fn) {
+    return idbOeffnen().then(function (db) {
+      return new Promise(function (ok, nein) {
+        try {
+          var tx = db.transaction(IDB_STORE, modus), st = tx.objectStore(IDB_STORE), rq = fn(st);
+          tx.oncomplete = function () { db.close(); ok(rq && rq.result); };
+          tx.onerror = tx.onabort = function () { db.close(); nein(tx.error); };
+        } catch (e) { db.close(); nein(e); }
+      });
+    }).catch(function () { return null; });
+  }
+  function idbHole() { return idbTun("readonly", function (st) { return st.get(IDB_KEY); }); }
+  function idbSetze(wert) { return idbTun("readwrite", function (st) { return st.put(wert, IDB_KEY); }); }
+  function idbLoesche() { return idbTun("readwrite", function (st) { return st.delete(IDB_KEY); }); }
+
+  function merke(handle, art, datei) {
+    gemerkt = { handle: handle, art: art, datei: datei };
+    try { idbSetze({ handle: handle, art: art, datei: datei }); } catch (e) { /* nur für diese Sitzung */ }
+    zeigeGemerkt();
+  }
+  function vergiss() {
+    gemerkt = null;
+    try { idbLoesche(); } catch (e) { }
+    zeigeGemerkt();
+  }
+  function zeigeGemerkt() {
+    var box = $("importGemerkt"); if (!box) return;
+    box.hidden = !gemerkt;
+    if (gemerkt) $("importNeu").textContent = t("btnNeuLaden", gemerkt.datei || "");
+    $("ordnerKnopf").hidden = !hatOrdnerApi();
+    $("impDatenschutzText").textContent = t(hatDateiApi() ? "impDatenschutzGriff" : "impDatenschutz");
+  }
+  function istAbbruch(e) { return e && (e.name === "AbortError"); }
+  function dateiAusHandle(h) {
+    return h.getFile().then(function (f) { ladeDatei(f); return f; });
+  }
+  function erlaubnis(h) {
+    // Nach dem Neuladen der Seite fragt der Browser einmal nach (Klick ist eine Nutzeraktion, das reicht)
+    if (!h.queryPermission) return Promise.resolve(true);
+    return h.queryPermission({ mode: "read" }).then(function (p) {
+      if (p === "granted") return true;
+      return h.requestPermission({ mode: "read" }).then(function (q) { return q === "granted"; });
+    });
+  }
+  function neuLaden() {
+    if (!gemerkt) return;
+    var g = gemerkt;
+    erlaubnis(g.handle).then(function (ok) {
+      if (!ok) { zeigeImportFehler("impKeineErlaubnis"); return null; }
+      if (g.art === "ordner") return g.handle.getFileHandle(g.datei).then(dateiAusHandle);
+      return dateiAusHandle(g.handle);
+    }).catch(function (e) {
+      if (istAbbruch(e)) return;
+      zeigeImportFehler(e && e.name === "NotFoundError" ? "impNichtMehrDa" : "impLesefehler", g.datei || "");
+    });
+  }
+  function dateiWaehlen() {
+    if (!hatDateiApi()) { $("importDatei").click(); return; }
+    var opts = { id: PICKER_ID, multiple: false, types: [{ description: "Core Keeper", accept: { "application/json": [".json"], "application/octet-stream": [".pugbackup"] } }] };
+    var p;
+    try { p = window.showOpenFilePicker(opts); } catch (e) { $("importDatei").click(); return; }
+    p.then(function (hs) {
+      var h = hs && hs[0]; if (!h) return;
+      return h.getFile().then(function (f) { merke(h, "datei", f.name); ladeDatei(f); });
+    }).catch(function (e) {
+      if (istAbbruch(e)) return;
+      $("importDatei").click(); // z. B. Sicherheitsfehler: normale Dateiauswahl
+    });
+  }
+
+  // Name des Charakters (Unity FixedString32Bytes: utf8LengthInBytes + bytes.offset0000.byte0000… und bytes.byte0016…)
+  function charName(j) {
+    function ausFeld(n) {
+      if (!n || typeof n !== "object" || !n.bytes) return "";
+      var len = +n.utf8LengthInBytes || 0; if (len <= 0) return "";
+      var b = [];
+      (function sammle(o) {
+        Object.keys(o).forEach(function (k) {
+          var v = o[k];
+          if (v && typeof v === "object") sammle(v);
+          else { var m = /^byte(\d+)$/.exec(k); if (m) b[+m[1]] = (+v) & 255; }
+        });
+      })(n.bytes);
+      var arr = new Uint8Array(len);
+      for (var i = 0; i < len; i++) arr[i] = b[i] || 0;
+      try { return new TextDecoder("utf-8").decode(arr).replace(/[\u0000-\u001f]/g, "").trim(); }
+      catch (e) { return String.fromCharCode.apply(null, Array.prototype.slice.call(arr)); }
+    }
+    return ausFeld(j && j.characterCustomizationNew && j.characterCustomizationNew.name) ||
+      ausFeld(j && j.characterCustomization && j.characterCustomization.name) || "";
+  }
+  function charKurzinfo(text) {
+    var j; try { j = JSON.parse(bereinigeJson(text)); } catch (e) { return null; }
+    if (!j || typeof j !== "object" || !Array.isArray(j.inventory)) return null;
+    return { name: charName(j) };
+  }
+  // Im gewählten Ordner die Charakterdateien finden: saves selbst, der Steam-ID-Ordner oder der Steam-Ordner
+  function istCharDatei(n) { return /^\d+\.json$/i.test(n); }
+  function eintraege(dir) {
+    var liste = [];
+    var it = dir.values();
+    function weiter() {
+      return it.next().then(function (r) { if (r.done) return liste; liste.push(r.value); return weiter(); });
+    }
+    return weiter();
+  }
+  function findeSaves(dir, tiefe) {
+    return eintraege(dir).then(function (es) {
+      if (es.some(function (e) { return e.kind === "file" && istCharDatei(e.name); })) return { dir: dir, dateien: es.filter(function (e) { return e.kind === "file" && istCharDatei(e.name); }) };
+      var saves = es.filter(function (e) { return e.kind === "directory" && e.name.toLowerCase() === "saves"; })[0];
+      if (saves) return findeSaves(saves, tiefe + 1);
+      if (tiefe > 0) return null;
+      var unter = es.filter(function (e) { return e.kind === "directory"; });
+      return unter.reduce(function (p, u) {
+        return p.then(function (gef) { return gef || findeSaves(u, tiefe + 1); });
+      }, Promise.resolve(null));
+    });
+  }
+  function ordnerWaehlen() {
+    if (!hatOrdnerApi()) return;
+    var p;
+    try { p = window.showDirectoryPicker({ id: PICKER_ID, mode: "read" }); } catch (e) { return; }
+    p.then(function (dir) {
+      $("charWahl").innerHTML = '<p class="klein">' + t("impSuche") + "</p>";
+      return findeSaves(dir, 0).then(function (gef) {
+        if (!gef || !gef.dateien.length) { $("charWahl").innerHTML = ""; zeigeImportFehler("impKeineChars"); return; }
+        gef.dateien.sort(function (a, b) { return parseInt(a.name, 10) - parseInt(b.name, 10); });
+        return Promise.all(gef.dateien.map(function (h) {
+          return h.getFile().then(function (f) {
+            if (f.size > IMP_MAX_BYTES) return { h: h, f: f, info: null };
+            return f.text().then(function (txt) { return { h: h, f: f, info: charKurzinfo(txt) }; });
+          }).catch(function () { return { h: h, f: null, info: null }; });
+        })).then(function (chars) {
+          chars = chars.filter(function (c) { return c.f && c.info; });
+          if (!chars.length) { $("charWahl").innerHTML = ""; zeigeImportFehler("impKeineChars"); return; }
+          if (chars.length === 1) { $("charWahl").innerHTML = ""; merke(gef.dir, "ordner", chars[0].h.name); ladeDatei(chars[0].f); return; }
+          zeigeCharWahl(gef.dir, chars);
+        });
+      });
+    }).catch(function (e) {
+      if (istAbbruch(e)) return;
+      $("charWahl").innerHTML = "";
+      zeigeImportFehler("impOrdnerFehler");
+    });
+  }
+  function zeigeCharWahl(dir, chars) {
+    var h = '<div class="char-wahl"><b>' + t("impCharWahl", chars.length) + "</b><div class='char-liste'>";
+    chars.forEach(function (c, i) {
+      var nr = parseInt(c.h.name, 10);
+      h += '<button type="button" class="knopf leise" data-char="' + i + '">' + esc(c.info.name || t("impCharOhneName", nr + 1)) +
+        ' <span class="klein">(' + esc(c.h.name) + ")</span></button>";
+    });
+    h += "</div></div>";
+    $("charWahl").innerHTML = h;
+    alle("[data-char]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var c = chars[+b.getAttribute("data-char")];
+        merke(dir, "ordner", c.h.name);
+        alle("[data-char]").forEach(function (x) { x.classList.toggle("aktiv", x === b); });
+        ladeDatei(c.f);
+      });
+    });
+  }
+  function pfadKopieren() {
+    var meld = $("pfadMeldung");
+    function gut() { meld.textContent = t("impKopiert"); setTimeout(function () { meld.textContent = ""; }, 4000); }
+    function alt() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = PFAD_STEAM; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy"); document.body.removeChild(ta);
+        if (ok) gut(); else meld.textContent = t("impNichtKopiert");
+      } catch (e) { meld.textContent = t("impNichtKopiert"); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PFAD_STEAM).then(gut, alt);
+      else alt();
+    } catch (e) { alt(); }
+  }
+  function gemerktEvents() {
+    $("pfadText").textContent = PFAD_STEAM;
+    $("pfadKopieren").addEventListener("click", pfadKopieren);
+    $("importNeu").addEventListener("click", neuLaden);
+    $("importVergessen").addEventListener("click", vergiss);
+    $("ordnerKnopf").addEventListener("click", ordnerWaehlen);
+    zeigeGemerkt();
+    if (hatDateiApi()) idbHole().then(function (r) { if (r && r.handle && !gemerkt) { gemerkt = r; zeigeGemerkt(); } });
+  }
+
   function importZusammenfassung() {
     var R = importiert, box = $("importMeldung");
     if (!box) return;
@@ -1874,7 +2101,8 @@
   }
 
   function importEvents() {
-    $("importKnopf").addEventListener("click", function () { $("importDatei").click(); });
+    $("importKnopf").addEventListener("click", dateiWaehlen);
+    gemerktEvents();
     $("importDatei").addEventListener("change", function () { ladeDatei(this.files && this.files[0]); this.value = ""; });
     var tiefe = 0;
     function istDatei(e) { var ty = e.dataTransfer && e.dataTransfer.types; return ty && Array.prototype.indexOf.call(ty, "Files") >= 0; }
@@ -2118,6 +2346,7 @@
     sprache = sp;
     try { localStorage.setItem("ck-sprache", sp); } catch (e) { }
     renderAlles();
+    zeigeGemerkt();
   }
   function fuelleSeltenFilter() {
     var sel = $("filterSelten"), alt = sel.value;
@@ -2203,6 +2432,7 @@
   // Für Tests von außen erreichbar
   window.CK_RECHNER = { berechne: berechne, empfehleAlles: empfehleAlles, gerichtWirkung: gerichtWirkung, vorbereiten: vorbereiten, kern: kern, gearSumme: gearSumme, begleiterSchaden: begleiterSchaden, zustand: zustand, setzeSprache: setzeSprache,
     leseSpielstand: leseSpielstand, importiereText: function (text, nm) { var R = leseSpielstand(text); if (R.fehler) zeigeImportFehler(R.fehler); else wendeImportAn(R, nm); return R; },
-    importiert: function () { return importiert; }, entferneImport: entferneImport };
+    importiert: function () { return importiert; }, entferneImport: entferneImport,
+    charName: charName, gemerkt: function () { return gemerkt; }, idbHole: idbHole, idbSetze: idbSetze, idbLoesche: idbLoesche, PFAD_STEAM: PFAD_STEAM };
   start();
 })();
